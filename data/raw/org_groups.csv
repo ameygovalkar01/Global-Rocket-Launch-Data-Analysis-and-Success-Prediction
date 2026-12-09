@@ -1,0 +1,76 @@
+organisation_code,parent_org
+AE,Arianespace / ESA (Europe)
+AVIO,Arianespace / ESA (Europe)
+ELDO,Arianespace / ESA (Europe)
+ESA,Arianespace / ESA (Europe)
+ESA/AE,Arianespace / ESA (Europe)
+CALT,CASC (China)
+CGWIC/CALT,CASC (China)
+CGWIC/SAST,CASC (China)
+SAST,CASC (China)
+ZHSH/CALT,CASC (China)
+ZHSH/SAST,CASC (China)
+ISRO,ISRO (India)
+ISRO/NSIL,ISRO (India)
+NSIL,ISRO (India)
+ISAS,"JAXA (Japan, incl. NASDA, ISAS, MHI)"
+JAXA,"JAXA (Japan, incl. NASDA, ISAS, MHI)"
+MHI,"JAXA (Japan, incl. NASDA, ISAS, MHI)"
+NASDA,"JAXA (Japan, incl. NASDA, ISAS, MHI)"
+ILSK,Khrunichev / ILS Proton (Russia)
+KHRU,Khrunichev / ILS Proton (Russia)
+GSFC,NASA (USA)
+JSC/MSFC,NASA (USA)
+LARCN,NASA (USA)
+LERC,NASA (USA)
+MSFC,NASA (USA)
+NGIS,Northrop Grumman / Orbital Sciences (USA)
+NGISC,Northrop Grumman / Orbital Sciences (USA)
+NGISD,Northrop Grumman / Orbital Sciences (USA)
+OSC,Northrop Grumman / Orbital Sciences (USA)
+OSCC,Northrop Grumman / Orbital Sciences (USA)
+OSCC/RSLP,Northrop Grumman / Orbital Sciences (USA)
+RLABN,Rocket Lab (USA/NZ)
+RLABU,Rocket Lab (USA/NZ)
+FKA,Roscosmos (Russia)
+GKLS/FKA,Roscosmos (Russia)
+RAKA,Roscosmos (Russia)
+RKA,Roscosmos (Russia)
+ELUS,Sea Launch
+SEALC,Sea Launch
+SEALP,Sea Launch
+SIS/ELUS,Sea Launch
+GKLS,Soviet / Russian military space forces
+KVR,Soviet / Russian military space forces
+KVR?,Soviet / Russian military space forces
+RVSN,Soviet / Russian military space forces
+RVSNR,Soviet / Russian military space forces
+UNKS,Soviet / Russian military space forces
+UNKSR,Soviet / Russian military space forces
+VKSR,Soviet / Russian military space forces
+VVKO,Soviet / Russian military space forces
+VVKO/GKLS,Soviet / Russian military space forces
+SPX,SpaceX (USA)
+ULAB,ULA (USA)
+ULAD,ULA (USA)
+ULAL,ULA (USA)
+10ADS,USAF space and missile commands (USA)
+2SLS/AFSMC,USAF space and missile commands (USA)
+3SLS/AFSMC,USAF space and missile commands (USA)
+4SLS/AFSMC,USAF space and missile commands (USA)
+AFBMD,USAF space and missile commands (USA)
+AFSC,USAF space and missile commands (USA)
+AFSD,USAF space and missile commands (USA)
+AFSMC,USAF space and missile commands (USA)
+AFSPC,USAF space and missile commands (USA)
+AFSSD,USAF space and missile commands (USA)
+AFSSD/MSC,USAF space and missile commands (USA)
+AFSSD/STG,USAF space and missile commands (USA)
+AFSSD/STGL,USAF space and missile commands (USA)
+AFSSD2,USAF space and missile commands (USA)
+LERC/AFSMC,USAF space and missile commands (USA)
+LERC/AFSSD,USAF space and missile commands (USA)
+LERC/SAMSO,USAF space and missile commands (USA)
+MSC/AFSSD,USAF space and missile commands (USA)
+MSFC/AFSSD,USAF space and missile commands (USA)
+SAMSO,USAF space and missile commands (USA)

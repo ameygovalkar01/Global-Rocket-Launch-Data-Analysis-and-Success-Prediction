@@ -1,0 +1,30 @@
+{
+  "fetched_at": "2026-12-09T10:42:37Z",
+  "note": "Fallback snapshot",
+  "data": [
+    {
+      "name": "Falcon 1",
+      "height_m": 22.25,
+      "mass_kg": 30146,
+      "stages": 2,
+      "first_flight": "2006-03-24",
+      "success_rate": 0.4
+    },
+    {
+      "name": "Falcon 9",
+      "height_m": 70,
+      "mass_kg": 549054,
+      "stages": 2,
+      "first_flight": "2010-06-04",
+      "success_rate": 0.99
+    },
+    {
+      "name": "Falcon Heavy",
+      "height_m": 70,
+      "mass_kg": 1420788,
+      "stages": 2,
+      "first_flight": "2018-02-06",
+      "success_rate": 1.0
+    }
+  ]
+}

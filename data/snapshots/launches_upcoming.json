@@ -1,0 +1,150 @@
+{
+  "fetched_at": "2026-12-09T12:38:15Z",
+  "note": "Fetched from Launch Library 2",
+  "data": [
+    {
+      "name": "Long March 4B | Unknown Payload",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 4B",
+      "pad": "Launch Area 94 (SLS-2 / 603)",
+      "orbit": "N/A",
+      "status": "Go",
+      "net": "2026-12-09T23:25:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | NROL-53",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "N/A",
+      "status": "Go",
+      "net": "2026-12-10T14:00:00Z"
+    },
+    {
+      "name": "Long March 4B | Unknown Payload",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 4B",
+      "pad": "Launch Complex 9",
+      "orbit": "N/A",
+      "status": "Go",
+      "net": "2026-12-11T03:10:00Z"
+    },
+    {
+      "name": "Electron | BlackSky Gen-3 6",
+      "provider": "Rocket Lab",
+      "rocket": "Electron",
+      "pad": "Unknown Pad",
+      "orbit": "LEO",
+      "status": "TBC",
+      "net": "2026-12-11T06:00:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | USSF-321",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "PO",
+      "status": "Go",
+      "net": "2026-12-13T00:20:00Z"
+    },
+    {
+      "name": "Long March 12 | SatNet LEO Group TBD?",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 12",
+      "pad": "Commercial LC-2",
+      "orbit": "LEO",
+      "status": "Go",
+      "net": "2026-12-14T07:25:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "LEO",
+      "status": "TBC",
+      "net": "2026-12-16T02:35:00Z"
+    },
+    {
+      "name": "Ariane 62 | Metop-SG B1",
+      "provider": "Arianespace",
+      "rocket": "Ariane 62",
+      "pad": "Ariane Launch Area 4",
+      "orbit": "SSO",
+      "status": "Go",
+      "net": "2026-12-18T00:36:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | Starlink Group 15-21",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "LEO",
+      "status": "Go",
+      "net": "2026-12-18T21:14:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | Starlink Group 15-19",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "LEO",
+      "status": "Go",
+      "net": "2026-12-21T20:30:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Unknown Pad",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2026-12-31T00:00:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 40",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2026-12-31T00:00:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | NROL-195",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2026-12-31T00:00:00Z"
+    },
+    {
+      "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+      "provider": "SpaceX",
+      "rocket": "Starship",
+      "pad": "Orbital Launch Pad 2",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2026-12-31T00:00:00Z"
+    },
+    {
+      "name": "Vega-C | IRIDE 1",
+      "provider": "Avio S.p.A",
+      "rocket": "Vega-C",
+      "pad": "Ariane Launch Area 1 (ELV)",
+      "orbit": "SSO",
+      "status": "TBD",
+      "net": "2026-12-31T00:00:00Z"
+    },
+    {
+      "name": "Electron | BlackSky Gen-3 7",
+      "provider": "Rocket Lab",
+      "rocket": "Electron",
+      "pad": "Unknown Pad",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2026-12-31T00:00:00Z"
+    }
+  ]
+}

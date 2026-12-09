@@ -1,0 +1,14 @@
+{
+  "best_model": "Random Forest",
+  "trained_on": "2026-12-09",
+  "data_range": [
+    1957,
+    2026
+  ],
+  "test_split": "Newest 20% of launches",
+  "target": "1 = failed (partial and prelaunch failures included)",
+  "dataset_kind": "gcat_csv",
+  "rows_total": 7468,
+  "include_year": false,
+  "threshold": 0.525
+}

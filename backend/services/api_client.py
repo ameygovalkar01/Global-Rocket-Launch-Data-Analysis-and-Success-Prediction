@@ -1,0 +1,735 @@
+"""Unified external API client: cache -> circuit breaker -> rate guard -> HTTP (10s timeout, 2 retries) -> disk snapshot fallback."""
+from __future__ import annotations
+
+import html
+import json
+import math
+import re
+import time
+import xml.etree.ElementTree as ET
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from typing import Any, Awaitable, Callable
+
+import httpx
+
+from backend.config import DATA_SNAPSHOTS_DIR, NASA_API_KEY, SAMPLE_EXTERNAL_PATH
+from backend.services.cache import TTLCache
+from backend.services.circuit_breaker import CircuitBreaker
+from backend.services.rate_limit import RateLimiter
+
+USER_AGENT = "rocket-launch-analytics/1.0"
+HTTP_TIMEOUT = httpx.Timeout(10.0, connect=5.0)
+MAX_RETRIES = 2
+
+CACHE = TTLCache()
+RATE_LIMITER = RateLimiter()
+BREAKER = CircuitBreaker(failure_threshold=3, cooldown_seconds=600)
+
+# Configure per-provider hourly call budgets
+RATE_LIMITER.configure("ll2", max_calls=12, window_seconds=3600)       # LL2 limit is 15/hour
+RATE_LIMITER.configure("nasa", max_calls=24, window_seconds=3600)      # DEMO_KEY is 30/hour
+RATE_LIMITER.configure("iss", max_calls=120, window_seconds=60)        # gentle per-second cap
+RATE_LIMITER.configure("open_notify", max_calls=20, window_seconds=3600)
+RATE_LIMITER.configure("spacex", max_calls=12, window_seconds=3600)
+RATE_LIMITER.configure("news", max_calls=24, window_seconds=3600)
+
+_SOURCE_STATUS: dict[str, dict[str, Any]] = {}
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def utc_iso(dt: datetime | None = None) -> str:
+    return (dt or utc_now()).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def make_meta(source: str, fetched_at: str | None = None, age_seconds: int = 0, note: str = "") -> dict[str, Any]:
+    return {
+        "source": source,
+        "fetched_at": fetched_at or utc_iso(),
+        "age_seconds": max(0, int(age_seconds)),
+        "note": note,
+    }
+
+
+def _register_default_sources() -> None:
+    nasa_limit = "DEMO_KEY 30/h" if NASA_API_KEY == "DEMO_KEY" else "1000 / hour"
+    defaults = [
+        ("spacex", "SpaceX API", "Static snapshot (archive)"),
+        ("ll2", "Launch Library 2", "15 / hour (guard 12)"),
+        ("nasa_apod", "NASA APOD", nasa_limit),
+        ("nasa_neows", "NASA NeoWs", nasa_limit),
+        ("nasa_donki", "NASA DONKI", nasa_limit),
+        ("iss_pos", "ISS position", "5s TTL"),
+        ("iss_crew", "Open Notify crew", "6h TTL"),
+        ("news", "Spaceflight News", "30m TTL"),
+    ]
+    for sid, name, limit in defaults:
+        _SOURCE_STATUS.setdefault(
+            sid,
+            {
+                "name": name,
+                "status": "ok",
+                "mode": "snapshot",
+                "updated": utc_iso(),
+                "limit": limit,
+            },
+        )
+
+
+_register_default_sources()
+
+
+def source_statuses() -> list[dict[str, Any]]:
+    return list(_SOURCE_STATUS.values())
+
+
+def _resolve_sample_timestamps(obj: Any) -> Any:
+    if isinstance(obj, list):
+        return [_resolve_sample_timestamps(item) for item in obj]
+    if isinstance(obj, dict):
+        out = {k: _resolve_sample_timestamps(v) for k, v in obj.items()}
+        now = utc_now()
+        if "in_hours" in obj and obj["in_hours"] is not None:
+            out["net"] = utc_iso(now + timedelta(hours=float(obj["in_hours"])))
+        elif "ago_hours" in obj and obj["ago_hours"] is not None:
+            out["net"] = utc_iso(now - timedelta(hours=float(obj["ago_hours"])))
+        return out
+    return obj
+
+
+def _snapshot_path(cache_key: str) -> Path:
+    return DATA_SNAPSHOTS_DIR / f"{cache_key}.json"
+
+
+def read_disk_snapshot(cache_key: str) -> tuple[Any, str, str] | None:
+    path = _snapshot_path(cache_key)
+    if not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return payload["data"], payload.get("fetched_at", utc_iso()), payload.get("note", "Disk snapshot")
+    except Exception:
+        return None
+
+
+def write_disk_snapshot(cache_key: str, data: Any, fetched_at: str, note: str = "") -> None:
+    DATA_SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    _snapshot_path(cache_key).write_text(
+        json.dumps({"fetched_at": fetched_at, "note": note, "data": data}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
+def _load_bundled_sample(sample_key: str) -> Any:
+    if not SAMPLE_EXTERNAL_PATH.exists():
+        return None
+    raw = json.loads(SAMPLE_EXTERNAL_PATH.read_text(encoding="utf-8"))
+    entry = raw.get(sample_key)
+    if not entry:
+        return None
+    return _resolve_sample_timestamps(entry.get("data"))
+
+
+async def _get_json(
+    url: str,
+    params: dict[str, Any] | None = None,
+    timeout: httpx.Timeout | None = None,
+) -> Any:
+    """HTTP GET with 10s timeout (or custom timeout) and 2 retries."""
+    last_exc: Exception | None = None
+    async with httpx.AsyncClient(
+        timeout=timeout or HTTP_TIMEOUT,
+        headers={"User-Agent": USER_AGENT},
+        follow_redirects=True,
+    ) as client:
+        for attempt in range(MAX_RETRIES + 1):
+            try:
+                resp = await client.get(url, params=params)
+                resp.raise_for_status()
+                return resp.json()
+            except Exception as exc:
+                last_exc = exc
+                if attempt >= MAX_RETRIES:
+                    break
+    assert last_exc is not None
+    raise last_exc
+
+
+async def call_external(
+    *,
+    cache_key: str,
+    sample_key: str,
+    source_id: str,
+    source_name: str,
+    limit_desc: str,
+    ttl_seconds: int,
+    guard_key: str,
+    fetcher: Callable[[], Awaitable[Any]],
+    live_mode: str = "cache",
+    snapshot_only: bool = False,
+) -> dict[str, Any]:
+    """Pipeline: in-memory TTL cache -> circuit breaker -> rate guard -> HTTP fetch -> disk snapshot -> bundled fallback."""
+    # 1. Fresh in-memory cache
+    fresh = CACHE.get_fresh(cache_key)
+    if fresh is not None:
+        return {
+            "data": fresh.value,
+            "meta": make_meta(live_mode, fresh.fetched_at_iso, fresh.age_seconds, f"Cached ({source_name})"),
+        }
+
+    # Static snapshot-only sources (e.g. SpaceX archive since 2024) prefer disk snapshot before network
+    if snapshot_only:
+        snap = read_disk_snapshot(cache_key)
+        if snap is not None:
+            data, fetched_at, note = snap
+            CACHE.set(cache_key, data, fetched_at, ttl_seconds)
+            _SOURCE_STATUS[source_id] = {
+                "name": source_name,
+                "status": "ok",
+                "mode": "snapshot",
+                "updated": fetched_at,
+                "limit": limit_desc,
+            }
+            return {"data": data, "meta": make_meta("snapshot", fetched_at, 0, note or "Saved snapshot")}
+
+    # 2. Circuit breaker + 3. Rate guard
+    note = ""
+    if BREAKER.is_open(guard_key):
+        note = "Circuit breaker open (cooling down)"
+    elif not RATE_LIMITER.allow(guard_key):
+        note = "Rate-limit guard active"
+    else:
+        # 4. Call with timeout & retries
+        try:
+            data = await fetcher()
+            BREAKER.record_success(guard_key)
+            fetched_at = utc_iso()
+            CACHE.set(cache_key, data, fetched_at, ttl_seconds)
+            write_disk_snapshot(cache_key, data, fetched_at, f"Fetched from {source_name}")
+            _SOURCE_STATUS[source_id] = {
+                "name": source_name,
+                "status": "ok",
+                "mode": live_mode,
+                "updated": fetched_at,
+                "limit": limit_desc,
+            }
+            return {
+                "data": data,
+                "meta": make_meta(
+                    "live" if live_mode == "live" else "cache",
+                    fetched_at,
+                    0,
+                    f"Fetched from {source_name}",
+                ),
+            }
+        except Exception as exc:
+            BREAKER.record_failure(guard_key)
+            note = f"Fallback ({type(exc).__name__})"
+
+    # 5a. Stale in-memory cache
+    stale = CACHE.get(cache_key)
+    if stale is not None:
+        _SOURCE_STATUS[source_id] = {
+            "name": source_name,
+            "status": "degraded",
+            "mode": "cache",
+            "updated": stale.fetched_at_iso,
+            "limit": limit_desc,
+        }
+        return {"data": stale.value, "meta": make_meta("cache", stale.fetched_at_iso, stale.age_seconds, note)}
+
+    # 5b. Last disk snapshot copy
+    snap = read_disk_snapshot(cache_key)
+    if snap is not None:
+        data, fetched_at, snap_note = snap
+        _SOURCE_STATUS[source_id] = {
+            "name": source_name,
+            "status": "ok" if "hand-made" not in snap_note.lower() else "degraded",
+            "mode": "snapshot",
+            "updated": fetched_at,
+            "limit": limit_desc,
+        }
+        return {"data": data, "meta": make_meta("snapshot", fetched_at, 0, f"{snap_note}; {note}".strip("; "))}
+
+    # 5c. Bundled sample external.json fallback
+    bundled = _load_bundled_sample(sample_key)
+    fetched_at = utc_iso()
+    _SOURCE_STATUS[source_id] = {
+        "name": source_name,
+        "status": "degraded",
+        "mode": "snapshot",
+        "updated": fetched_at,
+        "limit": limit_desc,
+    }
+    return {"data": bundled, "meta": make_meta("snapshot", fetched_at, 0, f"Bundled snapshot ({note})")}
+
+
+# ---------------- Endpoint-specific external API wrappers ----------------
+
+def map_ll2_launch(item: dict[str, Any]) -> dict[str, Any]:
+    provider = (item.get("launch_service_provider") or {}).get("name") or "Unknown"
+    rocket = ((item.get("rocket") or {}).get("configuration") or {}).get("name") or "Unknown"
+    pad = (item.get("pad") or {}).get("name") or "Unknown"
+    orbit = ((item.get("mission") or {}).get("orbit") or {}).get("abbrev") or ""
+    status_obj = item.get("status") or {}
+    abbrev = status_obj.get("abbrev") or status_obj.get("name") or "TBD"
+    return {
+        "name": str(item.get("name") or f"{rocket} Mission"),
+        "provider": str(provider),
+        "rocket": str(rocket),
+        "pad": str(pad),
+        "orbit": str(orbit),
+        "status": str(abbrev),
+        "net": str(item.get("net") or utc_iso()),
+    }
+
+
+async def fetch_upcoming_launches() -> dict[str, Any]:
+    async def _fetch() -> list[dict[str, Any]]:
+        payload = await _get_json(
+            "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+            {"limit": 16, "mode": "normal"},
+        )
+        return [map_ll2_launch(item) for item in payload.get("results") or []]
+
+    return await call_external(
+        cache_key="launches_upcoming",
+        sample_key="/launches/upcoming",
+        source_id="ll2",
+        source_name="Launch Library 2",
+        limit_desc="15 / hour (guard 12)",
+        ttl_seconds=1800,
+        guard_key="ll2",
+        fetcher=_fetch,
+        live_mode="cache",
+    )
+
+
+async def fetch_recent_launches() -> dict[str, Any]:
+    async def _fetch() -> list[dict[str, Any]]:
+        payload = await _get_json(
+            "https://ll.thespacedevs.com/2.2.0/launch/previous/",
+            {"limit": 12, "mode": "normal"},
+        )
+        return [map_ll2_launch(item) for item in payload.get("results") or []]
+
+    return await call_external(
+        cache_key="launches_recent",
+        sample_key="/launches/recent",
+        source_id="ll2",
+        source_name="Launch Library 2",
+        limit_desc="15 / hour (guard 12)",
+        ttl_seconds=3600,
+        guard_key="ll2",
+        fetcher=_fetch,
+        live_mode="cache",
+    )
+
+
+async def fetch_next_launch() -> dict[str, Any]:
+    res = await fetch_upcoming_launches()
+    items = res.get("data") or []
+    ordered = sorted(items, key=lambda x: x.get("net", ""))
+    return {"data": ordered[0] if ordered else None, "meta": res["meta"]}
+
+
+async def fetch_nasa_apod() -> dict[str, Any]:
+    async def _fetch() -> dict[str, Any]:
+        try:
+            payload = await _get_json(
+                "https://api.nasa.gov/planetary/apod",
+                {"api_key": NASA_API_KEY, "thumbs": "true"},
+                timeout=httpx.Timeout(4.0, connect=3.0),
+            )
+            url = payload.get("url") or ""
+            if payload.get("media_type") != "image":
+                url = payload.get("thumbnail_url") or url
+            if url:
+                return {
+                    "title": str(payload.get("title") or "Astronomy Picture of the Day"),
+                    "date": str(payload.get("date") or date.today().isoformat()),
+                    "url": str(url),
+                    "explanation": str(payload.get("explanation") or ""),
+                }
+        except Exception:
+            pass
+
+        # Fallback 1: Official NASA Image of the Day RSS feed (current, up-to-date images, no key required)
+        try:
+            async with httpx.AsyncClient(
+                timeout=HTTP_TIMEOUT,
+                headers={"User-Agent": USER_AGENT},
+                follow_redirects=True,
+            ) as client:
+                rss_resp = await client.get("https://www.nasa.gov/feeds/iotd-feed/")
+                rss_resp.raise_for_status()
+            root = ET.fromstring(rss_resp.text)
+            for item in root.findall(".//item"):
+                enc = item.find("enclosure")
+                href = str(enc.attrib.get("url") or "") if enc is not None else ""
+                if not href.startswith("https://"):
+                    continue
+                title = html.unescape(item.findtext("title") or "NASA Image of the Day").strip()
+                raw_desc = item.findtext("description") or ""
+                desc = html.unescape(re.sub(r"<[^>]+>", "", raw_desc)).strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                iso_date = date.today().isoformat()
+                if pub:
+                    try:
+                        iso_date = parsedate_to_datetime(pub).date().isoformat()
+                    except Exception:
+                        pass
+                return {
+                    "title": title,
+                    "date": iso_date,
+                    "url": href,
+                    "explanation": desc,
+                }
+        except Exception:
+            pass
+
+        # Fallback 2: Official NASA Image & Video Library search
+        img_payload = await _get_json(
+            "https://images-api.nasa.gov/search",
+            {"q": "Webb galaxy", "media_type": "image", "year_start": "2024"},
+        )
+        items = (img_payload.get("collection") or {}).get("items") or []
+        for it in items:
+            meta = (it.get("data") or [{}])[0]
+            link = (it.get("links") or [{}])[0]
+            href = str(link.get("href") or "")
+            if href.startswith("https://"):
+                desc = str(meta.get("description") or "").strip()
+                if len(desc) > 550:
+                    desc = desc[:547].rsplit(" ", 1)[0] + "..."
+                return {
+                    "title": str(meta.get("title") or "NASA Space Telescope Image"),
+                    "date": str(meta.get("date_created") or date.today().isoformat())[:10],
+                    "url": href,
+                    "explanation": desc,
+                }
+        raise RuntimeError("No NASA APOD or Image of the Day item available")
+
+    return await call_external(
+        cache_key="nasa_apod",
+        sample_key="/nasa/apod",
+        source_id="nasa_apod",
+        source_name="NASA APOD",
+        limit_desc="DEMO_KEY 30/h" if NASA_API_KEY == "DEMO_KEY" else "1000 / hour",
+        ttl_seconds=21600,
+        guard_key="nasa",
+        fetcher=_fetch,
+        live_mode="cache",
+    )
+
+
+async def fetch_nasa_asteroids() -> dict[str, Any]:
+    async def _fetch() -> list[dict[str, Any]]:
+        start = date.today()
+        end = start + timedelta(days=6)
+        payload = await _get_json(
+            "https://api.nasa.gov/neo/rest/v1/feed",
+            {"start_date": start.isoformat(), "end_date": end.isoformat(), "api_key": NASA_API_KEY},
+        )
+        rows: list[dict[str, Any]] = []
+        for day, neos in (payload.get("near_earth_objects") or {}).items():
+            for neo in neos or []:
+                est = (neo.get("estimated_diameter") or {}).get("meters") or {}
+                d_min = float(est.get("estimated_diameter_min") or 0)
+                d_max = float(est.get("estimated_diameter_max") or 0)
+                approach = (neo.get("close_approach_data") or [{}])[0]
+                vel = float((approach.get("relative_velocity") or {}).get("kilometers_per_hour") or 0)
+                miss = float((approach.get("miss_distance") or {}).get("kilometers") or 0)
+                rows.append(
+                    {
+                        "name": str(neo.get("name") or "").strip("() "),
+                        "date": str(approach.get("close_approach_date") or day),
+                        "diameter_m": round((d_min + d_max) / 2.0),
+                        "velocity_kmh": round(vel),
+                        "miss_km": round(miss),
+                        "hazardous": bool(neo.get("is_potentially_hazardous_asteroid")),
+                    }
+                )
+        rows.sort(key=lambda r: (r["date"], r["miss_km"]))
+        return rows[:12]
+
+    return await call_external(
+        cache_key="nasa_asteroids",
+        sample_key="/nasa/asteroids",
+        source_id="nasa_neows",
+        source_name="NASA NeoWs",
+        limit_desc="DEMO_KEY 30/h" if NASA_API_KEY == "DEMO_KEY" else "1000 / hour",
+        ttl_seconds=21600,
+        guard_key="nasa",
+        fetcher=_fetch,
+        live_mode="cache",
+    )
+
+
+async def fetch_nasa_flares() -> dict[str, Any]:
+    async def _fetch() -> list[dict[str, Any]]:
+        end = date.today()
+        start = end - timedelta(days=30)
+        payload = await _get_json(
+            "https://api.nasa.gov/DONKI/FLR",
+            {"startDate": start.isoformat(), "endDate": end.isoformat(), "api_key": NASA_API_KEY},
+        )
+        rows: list[dict[str, Any]] = []
+        for item in payload or []:
+            reg = item.get("activeRegionNum")
+            rows.append(
+                {
+                    "class": str(item.get("classType") or "Unknown"),
+                    "net": str(item.get("peakTime") or item.get("beginTime") or utc_iso()),
+                    "region": f"AR{reg}" if reg else "",
+                }
+            )
+        rows.sort(key=lambda r: r["net"], reverse=True)
+        return rows[:12]
+
+    return await call_external(
+        cache_key="nasa_flares",
+        sample_key="/nasa/flares",
+        source_id="nasa_donki",
+        source_name="NASA DONKI",
+        limit_desc="DEMO_KEY 30/h" if NASA_API_KEY == "DEMO_KEY" else "1000 / hour",
+        ttl_seconds=21600,
+        guard_key="nasa",
+        fetcher=_fetch,
+        live_mode="cache",
+    )
+
+
+async def fetch_iss_position() -> dict[str, Any]:
+    async def _fetch() -> dict[str, Any]:
+        try:
+            payload = await _get_json(
+                "https://api.wheretheiss.at/v1/satellites/25544",
+                timeout=httpx.Timeout(3.5, connect=2.5),
+            )
+            return {
+                "latitude": round(float(payload.get("latitude") or 0.0), 4),
+                "longitude": round(float(payload.get("longitude") or 0.0), 4),
+                "velocity_kmh": round(float(payload.get("velocity") or 27580)),
+                "altitude_km": round(float(payload.get("altitude") or 420), 1),
+            }
+        except Exception:
+            payload = await _get_json("http://api.open-notify.org/iss-now.json")
+            pos = payload.get("iss_position") or {}
+            return {
+                "latitude": round(float(pos.get("latitude") or 0.0), 4),
+                "longitude": round(float(pos.get("longitude") or 0.0), 4),
+                "velocity_kmh": 27580,
+                "altitude_km": 420.0,
+            }
+
+    res = await call_external(
+        cache_key="iss_position",
+        sample_key="/iss/position",
+        source_id="iss_pos",
+        source_name="ISS position",
+        limit_desc="5s TTL",
+        ttl_seconds=5,
+        guard_key="iss",
+        fetcher=_fetch,
+        live_mode="live",
+    )
+    if res["data"] is None:
+        t = time.time()
+        res = {
+            "data": {
+                "latitude": round(51.6 * math.sin(2 * math.pi * t / 5560.0), 4),
+                "longitude": round(((t / 5560.0 * 360.0 - t / 86164.0 * 360.0) % 360.0 + 540.0) % 360.0 - 180.0, 4),
+                "velocity_kmh": 27580,
+                "altitude_km": 420,
+            },
+            "meta": make_meta("snapshot", note="Orbital estimate (ISS API offline)"),
+        }
+    return res
+
+
+async def fetch_iss_crew() -> dict[str, Any]:
+    async def _fetch() -> dict[str, Any]:
+        payload = await _get_json("http://api.open-notify.org/astros.json")
+        people = payload.get("people") or []
+        iss_names = [str(p["name"]) for p in people if p.get("craft") == "ISS" and p.get("name")]
+        if not iss_names:
+            iss_names = [str(p["name"]) for p in people if p.get("name")]
+        return {"count": len(iss_names) or int(payload.get("number") or 0), "names": iss_names}
+
+    return await call_external(
+        cache_key="iss_crew",
+        sample_key="/iss/crew",
+        source_id="iss_crew",
+        source_name="Open Notify crew",
+        limit_desc="6h TTL",
+        ttl_seconds=21600,
+        guard_key="open_notify",
+        fetcher=_fetch,
+        live_mode="cache",
+    )
+
+
+async def fetch_spacex_overview(force_refresh: bool = False) -> dict[str, Any]:
+    async def _fetch() -> list[dict[str, Any]]:
+        rockets = await _get_json("https://api.spacexdata.com/v4/rockets")
+        rows = []
+        for r in rockets or []:
+            name = r.get("name") or ""
+            if name not in {"Falcon 1", "Falcon 9", "Falcon Heavy"}:
+                continue
+            rows.append(
+                {
+                    "name": name,
+                    "height_m": (r.get("height") or {}).get("meters"),
+                    "mass_kg": (r.get("mass") or {}).get("kg"),
+                    "stages": r.get("stages"),
+                    "first_flight": r.get("first_flight") or "",
+                    "success_rate": round(float(r.get("success_rate_pct") or 0) / 100.0, 4),
+                }
+            )
+        rows.sort(key=lambda x: x.get("first_flight") or "")
+        return rows
+
+    return await call_external(
+        cache_key="spacex_overview",
+        sample_key="/spacex/overview",
+        source_id="spacex",
+        source_name="SpaceX API",
+        limit_desc="Static snapshot (archive)",
+        ttl_seconds=86400,
+        guard_key="spacex",
+        fetcher=_fetch,
+        live_mode="snapshot",
+        snapshot_only=not force_refresh,
+    )
+
+
+async def fetch_spacex_launches(force_refresh: bool = False) -> dict[str, Any]:
+    async def _fetch() -> dict[str, Any]:
+        launches = await _get_json("https://api.spacexdata.com/v4/launches")
+        pads_raw = await _get_json("https://api.spacexdata.com/v4/launchpads")
+        pad_names = {p["id"]: p.get("name") or p.get("full_name") or "Unknown" for p in pads_raw or []}
+
+        by_year_ok: dict[int, int] = defaultdict(int)
+        by_year_fail: dict[int, int] = defaultdict(int)
+        pad_counts: dict[str, int] = defaultdict(int)
+
+        for l in launches or []:
+            if l.get("upcoming"):
+                continue
+            date_utc = l.get("date_utc") or ""
+            if len(date_utc) < 4:
+                continue
+            yr = int(date_utc[:4])
+            if l.get("success") is True:
+                by_year_ok[yr] += 1
+            elif l.get("success") is False:
+                by_year_fail[yr] += 1
+            pad_id = l.get("launchpad")
+            if pad_id in pad_names:
+                pad_counts[pad_names[pad_id]] += 1
+
+        all_years = sorted(set(by_year_ok) | set(by_year_fail))
+        return {
+            "years": all_years,
+            "success": [by_year_ok[y] for y in all_years],
+            "failure": [by_year_fail[y] for y in all_years],
+            "pads": [
+                {"pad": k, "launches": v}
+                for k, v in sorted(pad_counts.items(), key=lambda kv: kv[1], reverse=True)
+            ],
+        }
+
+    return await call_external(
+        cache_key="spacex_launches",
+        sample_key="/spacex/launches",
+        source_id="spacex",
+        source_name="SpaceX API",
+        limit_desc="Static snapshot (archive)",
+        ttl_seconds=86400,
+        guard_key="spacex",
+        fetcher=_fetch,
+        live_mode="snapshot",
+        snapshot_only=not force_refresh,
+    )
+
+
+async def fetch_spacex_landings(force_refresh: bool = False) -> dict[str, Any]:
+    async def _fetch() -> dict[str, Any]:
+        launches = await _get_json("https://api.spacexdata.com/v4/launches")
+        attempts: dict[int, int] = defaultdict(int)
+        landed: dict[int, int] = defaultdict(int)
+        reused: dict[int, int] = defaultdict(int)
+
+        for l in launches or []:
+            if l.get("upcoming"):
+                continue
+            date_utc = l.get("date_utc") or ""
+            if len(date_utc) < 4:
+                continue
+            yr = int(date_utc[:4])
+            if yr < 2013:
+                continue
+            for core in l.get("cores") or []:
+                if core.get("landing_attempt"):
+                    attempts[yr] += 1
+                    if core.get("landing_success"):
+                        landed[yr] += 1
+                if core.get("reused"):
+                    reused[yr] += 1
+
+        years = sorted(set(attempts) | set(landed) | set(reused))
+        return {
+            "years": years,
+            "attempts": [attempts[y] for y in years],
+            "landed": [landed[y] for y in years],
+            "reused": [reused[y] for y in years],
+        }
+
+    return await call_external(
+        cache_key="spacex_landings",
+        sample_key="/spacex/landings",
+        source_id="spacex",
+        source_name="SpaceX API",
+        limit_desc="Static snapshot (archive)",
+        ttl_seconds=86400,
+        guard_key="spacex",
+        fetcher=_fetch,
+        live_mode="snapshot",
+        snapshot_only=not force_refresh,
+    )
+
+
+async def fetch_spaceflight_news() -> dict[str, Any]:
+    async def _fetch() -> list[dict[str, Any]]:
+        payload = await _get_json("https://api.spaceflightnewsapi.net/v4/articles/", {"limit": 6})
+        rows = []
+        for art in payload.get("results") or []:
+            rows.append(
+                {
+                    "title": str(art.get("title") or ""),
+                    "url": str(art.get("url") or ""),
+                    "news_site": str(art.get("news_site") or ""),
+                    "published_at": str(art.get("published_at") or utc_iso()),
+                    "summary": str(art.get("summary") or ""),
+                }
+            )
+        return rows
+
+    return await call_external(
+        cache_key="news",
+        sample_key="/news",
+        source_id="news",
+        source_name="Spaceflight News",
+        limit_desc="30m TTL",
+        ttl_seconds=1800,
+        guard_key="news",
+        fetcher=_fetch,
+        live_mode="cache",
+    )

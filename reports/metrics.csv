@@ -1,0 +1,7 @@
+model,precision,recall,f1,roc_auc,pr_auc
+Baseline: always success,0.0,0.0,0.0,0.5,0.0382
+Baseline: low org rate,0.3279,0.3509,0.339,0.8463,0.2587
+Logistic Regression,0.281,0.5965,0.382,0.8847,0.2571
+Random Forest,0.378,0.5439,0.446,0.8742,0.3541
+XGBoost,0.4259,0.4035,0.4144,0.8468,0.3099
+Soft-voting ensemble,0.3951,0.5614,0.4638,0.8858,0.3332

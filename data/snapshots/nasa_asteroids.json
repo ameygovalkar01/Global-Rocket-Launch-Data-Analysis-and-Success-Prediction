@@ -1,0 +1,102 @@
+{
+  "fetched_at": "2026-12-09T12:36:29Z",
+  "note": "Fetched from NASA NeoWs",
+  "data": [
+    {
+      "name": "494690 (2004 JQ1",
+      "date": "2026-12-09",
+      "diameter_m": 411,
+      "velocity_kmh": 76555,
+      "miss_km": 9040540,
+      "hazardous": true
+    },
+    {
+      "name": "2008 YN2",
+      "date": "2026-12-09",
+      "diameter_m": 24,
+      "velocity_kmh": 13905,
+      "miss_km": 16765576,
+      "hazardous": false
+    },
+    {
+      "name": "2019 XQ1",
+      "date": "2026-12-09",
+      "diameter_m": 37,
+      "velocity_kmh": 50123,
+      "miss_km": 24368708,
+      "hazardous": false
+    },
+    {
+      "name": "528807 (2009 BL71",
+      "date": "2026-12-09",
+      "diameter_m": 166,
+      "velocity_kmh": 71488,
+      "miss_km": 56124961,
+      "hazardous": false
+    },
+    {
+      "name": "871399 (2017 RD15",
+      "date": "2026-12-10",
+      "diameter_m": 515,
+      "velocity_kmh": 32221,
+      "miss_km": 21652179,
+      "hazardous": false
+    },
+    {
+      "name": "2017 RD15",
+      "date": "2026-12-10",
+      "diameter_m": 515,
+      "velocity_kmh": 32221,
+      "miss_km": 21652202,
+      "hazardous": false
+    },
+    {
+      "name": "2018 XW2",
+      "date": "2026-12-10",
+      "diameter_m": 35,
+      "velocity_kmh": 38701,
+      "miss_km": 31702092,
+      "hazardous": false
+    },
+    {
+      "name": "2016 RJ20",
+      "date": "2026-12-10",
+      "diameter_m": 80,
+      "velocity_kmh": 39924,
+      "miss_km": 33217524,
+      "hazardous": false
+    },
+    {
+      "name": "2017 UR4",
+      "date": "2026-12-10",
+      "diameter_m": 326,
+      "velocity_kmh": 37241,
+      "miss_km": 60837436,
+      "hazardous": true
+    },
+    {
+      "name": "2017 WY14",
+      "date": "2026-12-10",
+      "diameter_m": 153,
+      "velocity_kmh": 62702,
+      "miss_km": 68691882,
+      "hazardous": false
+    },
+    {
+      "name": "2014 QF33",
+      "date": "2026-12-11",
+      "diameter_m": 78,
+      "velocity_kmh": 65888,
+      "miss_km": 26848347,
+      "hazardous": false
+    },
+    {
+      "name": "2017 HL1",
+      "date": "2026-12-11",
+      "diameter_m": 19,
+      "velocity_kmh": 38694,
+      "miss_km": 27004413,
+      "hazardous": false
+    }
+  ]
+}
