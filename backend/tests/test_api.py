@@ -155,5 +155,3 @@ def test_all_external_wrapper_endpoints_with_offline_fallback(monkeypatch):
         assert "pads" in spx_l
         spx_land = _assert_envelope(client.get("/api/spacex/landings"))
         assert "reused" in spx_land
-        news = _assert_envelope(client.get("/api/news"))
-        assert isinstance(news, list) and len(news) > 0

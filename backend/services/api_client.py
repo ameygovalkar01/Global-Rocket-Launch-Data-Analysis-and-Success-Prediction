@@ -34,7 +34,6 @@ RATE_LIMITER.configure("nasa", max_calls=24, window_seconds=3600)      # DEMO_KE
 RATE_LIMITER.configure("iss", max_calls=120, window_seconds=60)        # gentle per-second cap
 RATE_LIMITER.configure("iss_crew", max_calls=20, window_seconds=3600)
 RATE_LIMITER.configure("spacex", max_calls=12, window_seconds=3600)
-RATE_LIMITER.configure("news", max_calls=24, window_seconds=3600)
 
 _SOURCE_STATUS: dict[str, dict[str, Any]] = {}
 
@@ -768,33 +767,4 @@ async def fetch_spacex_landings(force_refresh: bool = False) -> dict[str, Any]:
         fetcher=_fetch,
         live_mode="snapshot",
         snapshot_only=not force_refresh,
-    )
-
-
-async def fetch_spaceflight_news() -> dict[str, Any]:
-    async def _fetch() -> list[dict[str, Any]]:
-        payload = await _get_json("https://api.spaceflightnewsapi.net/v4/articles/", {"limit": 6})
-        rows = []
-        for art in payload.get("results") or []:
-            rows.append(
-                {
-                    "title": str(art.get("title") or ""),
-                    "url": str(art.get("url") or ""),
-                    "news_site": str(art.get("news_site") or ""),
-                    "published_at": str(art.get("published_at") or utc_iso()),
-                    "summary": str(art.get("summary") or ""),
-                }
-            )
-        return rows
-
-    return await call_external(
-        cache_key="news",
-        sample_key="/news",
-        source_id="news",
-        source_name="Spaceflight News",
-        limit_desc="30m TTL",
-        ttl_seconds=1800,
-        guard_key="news",
-        fetcher=_fetch,
-        live_mode="cache",
     )

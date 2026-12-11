@@ -22,7 +22,7 @@ jobs:
       - name: Refresh snapshots from external APIs
         env:
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
-        run: python scripts/refresh_snapshots.py
+        run: python backend/scripts/refresh_snapshots.py
 
       - name: Commit updated snapshots if changed
         run: |

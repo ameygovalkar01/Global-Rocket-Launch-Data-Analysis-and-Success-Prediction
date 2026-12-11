@@ -3,10 +3,9 @@
 const SAMPLE=(()=>{
   let R,X,ready,SRC='sample';
   const getJSON=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(new Error(u)));
-  /* Launch history: data/kaggle/launches.json (converted Kaggle CSV, see tools/) wins over the synthetic sample */
-  const loadRows=()=>getJSON('data/kaggle/launches.json').then(d=>(SRC='kaggle',d),()=>getJSON('data/sample/launches.json').then(d=>(SRC='sample',d)));
+  const loadRows=()=>getJSON('data/sample/launches.json').then(d=>(SRC='sample',d));
   const load=()=>ready||(ready=Promise.all([loadRows(),getJSON('data/sample/external.json')]).then(([a,b])=>{R=a.rows.map(([d,o,r,s,c,f])=>({d,y:+d.slice(0,4),o,r,s,c,f}));X=b}));
-  const M=(source='snapshot',age=0)=>({source,fetched_at:new Date().toISOString(),age_seconds:age,note:SRC==='kaggle'?'Kaggle file':'Sample data'});
+  const M=(source='snapshot',age=0)=>({source,fetched_at:new Date().toISOString(),age_seconds:age,note:'Sample data'});
   const rate=a=>a.length?1-a.reduce((n,x)=>n+x.f,0)/a.length:0;
   const by=(a,k)=>a.reduce((m,x)=>((m[x[k]]=m[x[k]]||[]).push(x),m),{});
   const top=(a,k)=>Object.entries(by(a,k)).sort((p,q)=>q[1].length-p[1].length).map(e=>e[0]);

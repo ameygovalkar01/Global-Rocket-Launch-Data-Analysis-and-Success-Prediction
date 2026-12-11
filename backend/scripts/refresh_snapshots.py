@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[2]  # repo root from backend/scripts/
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -19,7 +19,6 @@ from backend.services.api_client import (
     fetch_nasa_asteroids,
     fetch_nasa_flares,
     fetch_recent_launches,
-    fetch_spaceflight_news,
     fetch_spacex_landings,
     fetch_spacex_launches,
     fetch_spacex_overview,
@@ -56,8 +55,6 @@ async def main() -> None:
     await _print_one_raw_record("NASA APOD", "https://api.nasa.gov/planetary/apod", {"api_key": NASA_API_KEY})
     await _print_one_raw_record("SpaceX rockets", "https://api.spacexdata.com/v4/rockets")
     await _print_one_raw_record("ISS crew", "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json")
-    await _print_one_raw_record("Spaceflight News", "https://api.spaceflightnewsapi.net/v4/articles/", {"limit": 1})
-
     print("\n=== Saving normalized snapshots to data/snapshots/ ===")
     jobs = [
         ("launches_upcoming", fetch_upcoming_launches),
@@ -70,7 +67,6 @@ async def main() -> None:
         ("spacex_overview", lambda: fetch_spacex_overview(force_refresh=True)),
         ("spacex_launches", lambda: fetch_spacex_launches(force_refresh=True)),
         ("spacex_landings", lambda: fetch_spacex_landings(force_refresh=True)),
-        ("news", fetch_spaceflight_news),
     ]
     for name, fn in jobs:
         res = await fn()
@@ -83,20 +79,6 @@ async def main() -> None:
             if not path.exists():
                 write_disk_snapshot(name, res["data"], utc_iso(), "Fallback snapshot")
         print(f"  {name:20s} -> source={src} ({res['meta'].get('note', '')})")
-
-    # Ensure SpaceX snapshots exist even when snapshot_only=True initially
-    if not (DATA_SNAPSHOTS_DIR / "news.json").exists():
-        sample_news = [
-            {
-                "title": "Orbital launch cadence reaches new annual record",
-                "url": "https://www.spaceflightnewsapi.net/",
-                "news_site": "Spaceflight News Snapshot",
-                "published_at": utc_iso(),
-                "summary": "Offline snapshot placeholder for Spaceflight News API v4.",
-            }
-        ]
-        write_disk_snapshot("news", sample_news, utc_iso(), "Hand-made fallback snapshot")
-        print("  wrote hand-made snapshot for news")
 
 
 if __name__ == "__main__":

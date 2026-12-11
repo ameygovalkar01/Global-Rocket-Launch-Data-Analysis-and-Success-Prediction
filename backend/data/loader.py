@@ -13,7 +13,6 @@ import pandas as pd
 
 from backend.config import (
     DATA_RAW_DIR,
-    KAGGLE_JSON_PATH,
     LAUNCHES_CLEAN_PATH,
     LAUNCH_CSV_PATH,
     SAMPLE_LAUNCHES_PATH,
@@ -115,7 +114,7 @@ def load_compact_json(json_path: Path) -> pd.DataFrame:
 
 
 def resolve_dataset_source() -> tuple[str, Path]:
-    """Return (source_kind, path): env CSV -> data/launches_clean.csv -> data/raw/*.csv -> kaggle.json -> sample.json."""
+    """Return (source_kind, path): env CSV -> data/launches_clean.csv -> data/raw/*.csv -> sample.json."""
     if LAUNCH_CSV_PATH:
         explicit = Path(LAUNCH_CSV_PATH)
         if explicit.exists():
@@ -129,13 +128,10 @@ def resolve_dataset_source() -> tuple[str, Path]:
         if csvs:
             return "kaggle_csv", csvs[0]
 
-    if KAGGLE_JSON_PATH.exists():
-        return "kaggle_json", KAGGLE_JSON_PATH
-
     if SAMPLE_LAUNCHES_PATH.exists():
         return "sample", SAMPLE_LAUNCHES_PATH
 
-    raise FileNotFoundError("No launch dataset found in data/, data/raw/, frontend/data/kaggle/, or frontend/data/sample/")
+    raise FileNotFoundError("No launch dataset found in data/, data/raw/, or frontend/data/sample/")
 
 
 @lru_cache(maxsize=1)

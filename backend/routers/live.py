@@ -13,7 +13,6 @@ from backend.services.api_client import (
     fetch_nasa_flares,
     fetch_next_launch,
     fetch_recent_launches,
-    fetch_spaceflight_news,
     fetch_spacex_landings,
     fetch_spacex_launches,
     fetch_spacex_overview,
@@ -76,8 +75,3 @@ async def spacex_launches() -> dict[str, Any]:
 @router.get("/spacex/landings")
 async def spacex_landings() -> dict[str, Any]:
     return await fetch_spacex_landings()
-
-
-@router.get("/news")
-async def news() -> dict[str, Any]:
-    return await fetch_spaceflight_news()

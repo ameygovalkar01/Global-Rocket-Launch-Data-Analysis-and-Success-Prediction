@@ -19,7 +19,6 @@ LAUNCHES_CLEAN_PATH = DATA_DIR / "launches_clean.csv"
 ORG_GROUPS_PATH = DATA_RAW_DIR / "org_groups.csv"
 SITES_RAW_PATH = DATA_RAW_DIR / "sites_raw.csv"
 SAMPLE_LAUNCHES_PATH = FRONTEND_DIR / "data" / "sample" / "launches.json"
-KAGGLE_JSON_PATH = FRONTEND_DIR / "data" / "kaggle" / "launches.json"
 SAMPLE_EXTERNAL_PATH = FRONTEND_DIR / "data" / "sample" / "external.json"
 
 NASA_API_KEY = os.getenv("NASA_API_KEY", "DEMO_KEY").strip() or "DEMO_KEY"
