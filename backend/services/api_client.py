@@ -32,7 +32,7 @@ BREAKER = CircuitBreaker(failure_threshold=3, cooldown_seconds=600)
 RATE_LIMITER.configure("ll2", max_calls=12, window_seconds=3600)       # LL2 limit is 15/hour
 RATE_LIMITER.configure("nasa", max_calls=24, window_seconds=3600)      # DEMO_KEY is 30/hour
 RATE_LIMITER.configure("iss", max_calls=120, window_seconds=60)        # gentle per-second cap
-RATE_LIMITER.configure("open_notify", max_calls=20, window_seconds=3600)
+RATE_LIMITER.configure("iss_crew", max_calls=20, window_seconds=3600)
 RATE_LIMITER.configure("spacex", max_calls=12, window_seconds=3600)
 RATE_LIMITER.configure("news", max_calls=24, window_seconds=3600)
 
@@ -65,15 +65,14 @@ def _register_default_sources() -> None:
         ("nasa_neows", "NASA NeoWs", nasa_limit),
         ("nasa_donki", "NASA DONKI", nasa_limit),
         ("iss_pos", "ISS position", "5s TTL"),
-        ("iss_crew", "Open Notify crew", "6h TTL"),
-        ("news", "Spaceflight News", "30m TTL"),
+        ("iss_crew", "ISS Crew (People in Space)", "6h TTL"),
     ]
     for sid, name, limit in defaults:
         _SOURCE_STATUS.setdefault(
             sid,
             {
                 "name": name,
-                "status": "ok",
+                "status": "ok" if sid == "spacex" else "idle",
                 "mode": "snapshot",
                 "updated": utc_iso(),
                 "limit": limit,
@@ -139,25 +138,48 @@ async def _get_json(
     url: str,
     params: dict[str, Any] | None = None,
     timeout: httpx.Timeout | None = None,
+    retry_guard_key: str | None = None,
+    max_retries: int = MAX_RETRIES,
 ) -> Any:
-    """HTTP GET with 10s timeout (or custom timeout) and 2 retries."""
+    """HTTP GET with 10s timeout (or custom timeout) and up to `max_retries` retries (never retrying 4xx)."""
     last_exc: Exception | None = None
     async with httpx.AsyncClient(
         timeout=timeout or HTTP_TIMEOUT,
         headers={"User-Agent": USER_AGENT},
         follow_redirects=True,
     ) as client:
-        for attempt in range(MAX_RETRIES + 1):
+        for attempt in range(max_retries + 1):
+            if attempt > 0 and retry_guard_key and not RATE_LIMITER.allow(retry_guard_key):
+                break
             try:
                 resp = await client.get(url, params=params)
                 resp.raise_for_status()
                 return resp.json()
+            except httpx.HTTPStatusError as exc:
+                last_exc = exc
+                if 400 <= exc.response.status_code < 500 or attempt >= max_retries:
+                    break
             except Exception as exc:
                 last_exc = exc
-                if attempt >= MAX_RETRIES:
+                if attempt >= max_retries:
                     break
     assert last_exc is not None
     raise last_exc
+
+
+async def _get_text(
+    url: str,
+    timeout: httpx.Timeout | None = None,
+) -> str:
+    """HTTP GET returning text with timeout (no 4xx retries)."""
+    async with httpx.AsyncClient(
+        timeout=timeout or HTTP_TIMEOUT,
+        headers={"User-Agent": USER_AGENT},
+        follow_redirects=True,
+    ) as client:
+        resp = await client.get(url)
+        resp.raise_for_status()
+        return resp.text
 
 
 async def call_external(
@@ -177,9 +199,10 @@ async def call_external(
     # 1. Fresh in-memory cache
     fresh = CACHE.get_fresh(cache_key)
     if fresh is not None:
+        cached_source = "snapshot" if live_mode == "snapshot" else "cache"
         return {
             "data": fresh.value,
-            "meta": make_meta(live_mode, fresh.fetched_at_iso, fresh.age_seconds, f"Cached ({source_name})"),
+            "meta": make_meta(cached_source, fresh.fetched_at_iso, fresh.age_seconds, f"Cached ({source_name})"),
         }
 
     # Static snapshot-only sources (e.g. SpaceX archive since 2024) prefer disk snapshot before network
@@ -249,7 +272,7 @@ async def call_external(
         data, fetched_at, snap_note = snap
         _SOURCE_STATUS[source_id] = {
             "name": source_name,
-            "status": "ok" if "hand-made" not in snap_note.lower() else "degraded",
+            "status": "ok" if snapshot_only else "degraded",
             "mode": "snapshot",
             "updated": fetched_at,
             "limit": limit_desc,
@@ -292,10 +315,12 @@ def map_ll2_launch(item: dict[str, Any]) -> dict[str, Any]:
 async def fetch_upcoming_launches() -> dict[str, Any]:
     async def _fetch() -> list[dict[str, Any]]:
         payload = await _get_json(
-            "https://ll.thespacedevs.com/2.2.0/launch/upcoming/",
+            "https://ll.thespacedevs.com/2.3.0/launches/upcoming/",
             {"limit": 16, "mode": "normal"},
+            retry_guard_key="ll2",
         )
-        return [map_ll2_launch(item) for item in payload.get("results") or []]
+        results = payload.get("results") if isinstance(payload, dict) else []
+        return [map_ll2_launch(item) for item in (results or []) if isinstance(item, dict)]
 
     return await call_external(
         cache_key="launches_upcoming",
@@ -313,10 +338,12 @@ async def fetch_upcoming_launches() -> dict[str, Any]:
 async def fetch_recent_launches() -> dict[str, Any]:
     async def _fetch() -> list[dict[str, Any]]:
         payload = await _get_json(
-            "https://ll.thespacedevs.com/2.2.0/launch/previous/",
+            "https://ll.thespacedevs.com/2.3.0/launches/previous/",
             {"limit": 12, "mode": "normal"},
+            retry_guard_key="ll2",
         )
-        return [map_ll2_launch(item) for item in payload.get("results") or []]
+        results = payload.get("results") if isinstance(payload, dict) else []
+        return [map_ll2_launch(item) for item in (results or []) if isinstance(item, dict)]
 
     return await call_external(
         cache_key="launches_recent",
@@ -361,14 +388,8 @@ async def fetch_nasa_apod() -> dict[str, Any]:
 
         # Fallback 1: Official NASA Image of the Day RSS feed (current, up-to-date images, no key required)
         try:
-            async with httpx.AsyncClient(
-                timeout=HTTP_TIMEOUT,
-                headers={"User-Agent": USER_AGENT},
-                follow_redirects=True,
-            ) as client:
-                rss_resp = await client.get("https://www.nasa.gov/feeds/iotd-feed/")
-                rss_resp.raise_for_status()
-            root = ET.fromstring(rss_resp.text)
+            rss_text = await _get_text("https://www.nasa.gov/feeds/iotd-feed/")
+            root = ET.fromstring(rss_text)
             for item in root.findall(".//item"):
                 enc = item.find("enclosure")
                 href = str(enc.attrib.get("url") or "") if enc is not None else ""
@@ -510,7 +531,8 @@ async def fetch_iss_position() -> dict[str, Any]:
         try:
             payload = await _get_json(
                 "https://api.wheretheiss.at/v1/satellites/25544",
-                timeout=httpx.Timeout(3.5, connect=2.5),
+                timeout=httpx.Timeout(4.5, connect=3.0),
+                max_retries=0,
             )
             return {
                 "latitude": round(float(payload.get("latitude") or 0.0), 4),
@@ -519,7 +541,10 @@ async def fetch_iss_position() -> dict[str, Any]:
                 "altitude_km": round(float(payload.get("altitude") or 420), 1),
             }
         except Exception:
-            payload = await _get_json("http://api.open-notify.org/iss-now.json")
+            payload = await _get_json(
+                "http://api.open-notify.org/iss-now.json",
+                timeout=httpx.Timeout(3.5, connect=2.5),
+            )
             pos = payload.get("iss_position") or {}
             return {
                 "latitude": round(float(pos.get("latitude") or 0.0), 4),
@@ -555,21 +580,61 @@ async def fetch_iss_position() -> dict[str, Any]:
 
 async def fetch_iss_crew() -> dict[str, Any]:
     async def _fetch() -> dict[str, Any]:
-        payload = await _get_json("http://api.open-notify.org/astros.json")
-        people = payload.get("people") or []
-        iss_names = [str(p["name"]) for p in people if p.get("craft") == "ISS" and p.get("name")]
+        try:
+            payload = await _get_json(
+                "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json"
+            )
+            people = payload.get("people") if isinstance(payload, dict) else []
+            iss_names: list[str] = []
+            seen: set[str] = set()
+            for person in people or []:
+                if not isinstance(person, dict) or person.get("iss") is not True:
+                    continue
+                name = str(person.get("name") or "").strip()
+                if name and name not in seen:
+                    seen.add(name)
+                    iss_names.append(name)
+            if iss_names:
+                return {"count": len(iss_names), "names": iss_names}
+        except Exception:
+            pass
+
+        # Secondary fallback: Launch Library 2 v2.3.0 active ISS expeditions, guarded by shared 12/h LL2 budget
+        if not RATE_LIMITER.allow("ll2"):
+            raise RuntimeError("LL2 rate-limit guard active")
+        payload = await _get_json(
+            "https://ll.thespacedevs.com/2.3.0/expeditions/",
+            {"is_active": "true", "space_station": 4, "mode": "detailed"},
+            retry_guard_key="ll2",
+        )
+        iss_names = []
+        seen = set()
+        results = payload.get("results") if isinstance(payload, dict) else []
+        for expedition in results or []:
+            if not isinstance(expedition, dict):
+                continue
+            for member in expedition.get("crew") or []:
+                if not isinstance(member, dict):
+                    continue
+                astro = member.get("astronaut")
+                if not isinstance(astro, dict):
+                    continue
+                name = str(astro.get("name") or "").strip()
+                if name and name not in seen:
+                    seen.add(name)
+                    iss_names.append(name)
         if not iss_names:
-            iss_names = [str(p["name"]) for p in people if p.get("name")]
-        return {"count": len(iss_names) or int(payload.get("number") or 0), "names": iss_names}
+            raise RuntimeError("No active ISS expedition crew returned from LL2")
+        return {"count": len(iss_names), "names": iss_names}
 
     return await call_external(
         cache_key="iss_crew",
         sample_key="/iss/crew",
         source_id="iss_crew",
-        source_name="Open Notify crew",
+        source_name="ISS Crew (People in Space)",
         limit_desc="6h TTL",
         ttl_seconds=21600,
-        guard_key="open_notify",
+        guard_key="iss_crew",
         fetcher=_fetch,
         live_mode="cache",
     )

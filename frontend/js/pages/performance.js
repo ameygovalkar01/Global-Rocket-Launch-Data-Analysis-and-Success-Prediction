@@ -11,7 +11,7 @@ PAGES.performance=async m=>{
   const [me,mt,cv,im,s]=await Promise.all([api('/model/meta'),api('/model/metrics'),api('/model/curves'),api('/model/importance'),summary()]);
   setBadge('meta',me.meta);setBadge('mt',mt.meta);setBadge('c1',cv.meta);setBadge('c2',cv.meta);setBadge('c3',cv.meta);setBadge('c4',im.meta);
   if(s.data)$('#why').textContent=`Why accuracy alone is misleading: about ${Math.round(s.data.success_rate*100)}% of launches succeed`;
-  if(me.data)$('#split').textContent=`Trained ${me.data.trained_on} • data ${me.data.data_range.join('–')} • test split: ${me.data.test_split} • target: ${me.data.target}`;
+  if(me.data)$('#split').textContent=`Trained ${me.data.trained_on} • data ${me.data.data_range.join('–')} • test split: ${me.data.test_split}${me.data.threshold!=null?` • threshold: ${me.data.threshold}`:''} • target: ${me.data.target}`;
   if(mt.data){
     const best=mt.data.filter(x=>!/^baseline/i.test(x.model)).reduce((a,b)=>b.pr_auc>a.pr_auc?b:a),isBase=x=>/^baseline/i.test(x.model);
     $('#best').textContent=`Best by PR-AUC: ${best.model} (${best.pr_auc.toFixed(3)})`;

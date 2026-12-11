@@ -5,7 +5,7 @@ from backend.config import MODELS_DIR, ORG_GROUPS_PATH, REPORTS_DIR
 from backend.data.loader import get_dataset
 from backend.data.lookups import resolve_country, resolve_org
 from backend.ml.features import ALL_FEATURE_COLS, build_inference_state, build_training_features
-from backend.ml.predictor import predict_launch, predict_whatif
+from backend.ml.predictor import _build_feature_row, predict_launch, predict_whatif
 from backend.ml.train import train_and_save
 
 
@@ -85,3 +85,19 @@ def test_train_entrypoint_produces_expected_reports():
     assert res["meta"]["best_model"]
     assert len(res["metrics"]) == 6
     assert "with_year" in res["comparison"] and "without_year" in res["comparison"]
+
+
+def test_feature_row_prefers_site_country_over_org_country():
+    state = {
+        "prior_rate": 0.90,
+        "global_recent_rate_50": 0.95,
+        "orgs": {"Rocket Lab (USA/NZ)": {"recent_10_rate": 0.92, "smoothed_rate": 0.91, "first_year": 2017, "launches": 93, "raw_rate": 0.93, "country": "New Zealand"}},
+        "rockets": {"Electron": {"smoothed_rate": 0.92, "launches": 90, "raw_rate": 0.93}},
+        "sites": {"Wallops": {"smoothed_rate": 0.96, "launches": 20, "raw_rate": 0.95, "country": "United States"}},
+        "countries": {
+            "New Zealand": {"smoothed_rate": 0.88},
+            "United States": {"smoothed_rate": 0.94},
+        },
+    }
+    row, _ = _build_feature_row(state, "Rocket Lab (USA/NZ)", "Electron", "Wallops", 2026)
+    assert row["country_success_rate"] == 0.94

@@ -1,18 +1,16 @@
 {
-  "fetched_at": "2026-12-09T12:36:31Z",
-  "note": "Fetched from Open Notify crew",
+  "fetched_at": "2026-12-11T13:59:32Z",
+  "note": "Fetched from ISS Crew (People in Space)",
   "data": {
-    "count": 9,
+    "count": 7,
     "names": [
-      "Oleg Kononenko",
-      "Nikolai Chub",
-      "Tracy Caldwell Dyson",
-      "Matthew Dominick",
-      "Michael Barratt",
-      "Jeanette Epps",
-      "Alexander Grebenkin",
-      "Butch Wilmore",
-      "Sunita Williams"
+      "Pyotr Dubrov",
+      "Anna Kikina",
+      "Anil Menon",
+      "Jessica Watkins",
+      "Luke Delaney",
+      "Joshua Kutryk",
+      "Sergey Teteryatnikov"
     ]
   }
 }

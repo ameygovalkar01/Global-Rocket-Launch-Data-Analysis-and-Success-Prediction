@@ -41,7 +41,7 @@ let _sum;const summary=()=>_sum||(_sum=api('/stats/summary'));
 
 /* ---------- small UI kit (Stitch "Orbital Telemetry" components) ---------- */
 const PILL='inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container border font-mono text-mono-sm shrink-0';
-const ageTxt=s=>{const m=Math.round((s||0)/60);return m<90?m+' min ago':Math.round(m/60)+' h ago'};
+const ageTxt=s=>{const t=Math.round(s||0);if(t<60)return t+' s ago';const m=Math.round(t/60);return m<90?m+' min ago':Math.round(m/60)+' h ago'};
 function badge(m){
   const s=m&&m.source;
   const [bd,dot,t,pulse]=s==='live'?['border-success/40 text-success','bg-success','Live',1]:s==='cache'?['border-warning/40 text-warning','bg-warning','Cached '+ageTxt(m.age_seconds)]:s==='snapshot'?['border-outline text-on-surface-variant','bg-on-surface-variant','Snapshot']:['border-error/40 text-error','bg-error','Unavailable'];

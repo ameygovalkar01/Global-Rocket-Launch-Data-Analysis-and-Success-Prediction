@@ -12,8 +12,10 @@ PAGES.about=async m=>{
     const ok=h.data.sources.filter(x=>x.status==='ok').length,n=h.data.sources.length,all=ok===n;
     $('#hl').className=`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border ${all?'border-success/40 text-success':'border-warning/40 text-warning'} font-label text-label-md`;
     $('#hl').innerHTML=`<span class="w-2 h-2 rounded-full ${all?'bg-success animate-pulse':'bg-warning'}" aria-hidden="true"></span><span>${ok} / ${n} APIs Healthy</span>`;
-    const mode=x=>badge({source:x.mode==='live'?'live':x.mode==='cache'?'cache':'snapshot',age_seconds:0});
-    $('#hs').innerHTML=table([['Source',x=>`<span class="text-on-surface">${esc(x.name)}</span>`],['Status',x=>`<span class="${x.status==='ok'?'text-success':'text-warning'}">${esc(x.status)}</span>`],['Mode',mode],['Last updated',x=>esc(when(x.updated))],['Rate limit',x=>esc(x.limit)]],h.data.sources);
+    const ageSec=x=>x.mode==='cache'&&x.updated?Math.max(0,Math.floor((Date.now()-Date.parse(x.updated))/1000)):0;
+    const mode=x=>badge({source:x.mode==='live'?'live':x.mode==='cache'?'cache':'snapshot',age_seconds:ageSec(x)});
+    const stCls=s=>s==='ok'?'text-success':s==='idle'?'text-on-surface-variant':'text-warning';
+    $('#hs').innerHTML=table([['Source',x=>`<span class="text-on-surface">${esc(x.name)}</span>`],['Status',x=>`<span class="${stCls(x.status)}">${esc(x.status)}</span>`],['Mode',mode],['Last updated',x=>esc(when(x.updated))],['Rate limit',x=>esc(x.limit)]],h.data.sources);
     $('#mdl').textContent=`ML model: ${h.data.model}`;
   }else{$('#hs').innerHTML=unavailable();$('#hl').textContent='Status unavailable'}
   await probe();

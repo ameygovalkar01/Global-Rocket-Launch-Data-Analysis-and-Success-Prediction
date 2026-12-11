@@ -47,7 +47,8 @@ def test_frontend_static_and_health():
 
         health = _assert_envelope(client.get("/api/health"))
         assert health["model"] == "ok"
-        assert len(health["sources"]) >= 8
+        assert len(health["sources"]) == 7
+        assert all(s["name"] != "Spaceflight News" for s in health["sources"])
 
 
 def test_own_data_analytics_and_compare_endpoints():
@@ -127,11 +128,14 @@ def test_predict_and_model_endpoints():
 def test_all_external_wrapper_endpoints_with_offline_fallback(monkeypatch):
     api_client.CACHE.clear()
     api_client.BREAKER.reset()
+    api_client.RATE_LIMITER.reset()
 
     async def _fail_http(*_args, **_kwargs):
         raise RuntimeError("offline test mode")
 
     monkeypatch.setattr(api_client, "_get_json", _fail_http)
+    monkeypatch.setattr(api_client, "_get_text", _fail_http)
+    monkeypatch.setattr(api_client, "write_disk_snapshot", lambda *_a, **_kw: None)
 
     with TestClient(app) as client:
         assert _assert_envelope(client.get("/api/launches/next")) is not None

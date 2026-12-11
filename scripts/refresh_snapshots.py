@@ -51,11 +51,11 @@ async def main() -> None:
     DATA_SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
     print("=== Inspecting one raw record per external API ===")
     await _print_one_raw_record("ISS position", "https://api.wheretheiss.at/v1/satellites/25544")
-    await _print_one_raw_record("LL2 upcoming", "https://ll.thespacedevs.com/2.2.0/launch/upcoming/", {"limit": 1, "mode": "normal"})
-    await _print_one_raw_record("LL2 previous", "https://ll.thespacedevs.com/2.2.0/launch/previous/", {"limit": 1, "mode": "normal"})
+    await _print_one_raw_record("LL2 upcoming", "https://ll.thespacedevs.com/2.3.0/launches/upcoming/", {"limit": 1, "mode": "normal"})
+    await _print_one_raw_record("LL2 previous", "https://ll.thespacedevs.com/2.3.0/launches/previous/", {"limit": 1, "mode": "normal"})
     await _print_one_raw_record("NASA APOD", "https://api.nasa.gov/planetary/apod", {"api_key": NASA_API_KEY})
     await _print_one_raw_record("SpaceX rockets", "https://api.spacexdata.com/v4/rockets")
-    await _print_one_raw_record("Open Notify crew", "http://api.open-notify.org/astros.json")
+    await _print_one_raw_record("ISS crew", "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json")
     await _print_one_raw_record("Spaceflight News", "https://api.spaceflightnewsapi.net/v4/articles/", {"limit": 1})
 
     print("\n=== Saving normalized snapshots to data/snapshots/ ===")
@@ -76,6 +76,9 @@ async def main() -> None:
         res = await fn()
         src = res["meta"]["source"]
         if res["data"] is not None:
+            if name == "iss_crew" and not (isinstance(res["data"], dict) and res["data"].get("names")):
+                print(f"  {name:20s} -> skipped empty crew snapshot")
+                continue
             path = DATA_SNAPSHOTS_DIR / f"{name}.json"
             if not path.exists():
                 write_disk_snapshot(name, res["data"], utc_iso(), "Fallback snapshot")

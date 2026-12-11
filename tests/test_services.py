@@ -3,7 +3,16 @@ from __future__ import annotations
 
 import asyncio
 
-from backend.services.api_client import BREAKER, CACHE, RATE_LIMITER, call_external
+from backend.services import api_client
+from backend.services.api_client import (
+    BREAKER,
+    CACHE,
+    RATE_LIMITER,
+    call_external,
+    fetch_iss_crew,
+    fetch_iss_position,
+    fetch_upcoming_launches,
+)
 from backend.services.cache import TTLCache
 from backend.services.circuit_breaker import CircuitBreaker
 from backend.services.rate_limit import RateLimiter
@@ -86,3 +95,221 @@ def test_api_client_breaker_and_fallback():
 
     asyncio.run(_run())
     BREAKER.reset("test_prov")
+
+
+def test_iss_crew_ll2_expeditions_fallback_with_mock_fixture(monkeypatch):
+    CACHE.clear()
+    BREAKER.reset()
+    RATE_LIMITER.reset("iss_crew")
+    RATE_LIMITER.reset("ll2")
+
+    calls: list[tuple[str, dict | None]] = []
+    ll2_expedition_fixture = {
+        "count": 1,
+        "results": [
+            {
+                "id": 168,
+                "name": "Expedition 75",
+                "spacestation": {"id": 4, "name": "International Space Station"},
+                "crew": [
+                    {"id": 1, "role": {"role": "Commander"}, "astronaut": {"name": "Pyotr Dubrov"}},
+                    {"id": 2, "role": {"role": "Flight Engineer"}, "astronaut": {"name": "Anna Kikina"}},
+                    {"id": 3, "role": {"role": "Flight Engineer"}, "astronaut": {"name": "Anil Menon"}},
+                    {"id": 4, "role": {"role": "Flight Engineer"}, "astronaut": {"name": "Jessica Watkins"}},
+                    {"id": 5, "role": {"role": "Flight Engineer"}, "astronaut": {"name": "Jessica Watkins"}},
+                ],
+            }
+        ],
+    }
+
+    async def _mock_get_json(url, params=None, timeout=None, **_kwargs):
+        calls.append((url, params))
+        if "corquaid.github.io" in url:
+            raise RuntimeError("primary crew feed unavailable")
+        if url == "https://ll.thespacedevs.com/2.3.0/expeditions/":
+            return ll2_expedition_fixture
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    monkeypatch.setattr(api_client, "_get_json", _mock_get_json)
+    monkeypatch.setattr(api_client, "write_disk_snapshot", lambda *_a, **_kw: None)
+
+    res = asyncio.run(fetch_iss_crew())
+    assert res["meta"]["source"] == "cache"
+    assert res["data"] == {
+        "count": 4,
+        "names": ["Pyotr Dubrov", "Anna Kikina", "Anil Menon", "Jessica Watkins"],
+    }
+    assert calls[0][0].startswith("https://corquaid.github.io/")
+    assert calls[1] == (
+        "https://ll.thespacedevs.com/2.3.0/expeditions/",
+        {"is_active": "true", "space_station": 4, "mode": "detailed"},
+    )
+
+
+def test_ll2_v230_launches_with_mock_fixture(monkeypatch):
+    CACHE.clear()
+    BREAKER.reset()
+    RATE_LIMITER.reset("ll2")
+
+    calls: list[tuple[str, dict | None]] = []
+    ll2_launches_fixture = {
+        "results": [
+            {
+                "name": "Falcon 9 | Starlink Group",
+                "status": {"abbrev": "Go"},
+                "net": "2026-12-12T10:00:00Z",
+                "launch_service_provider": {"name": "SpaceX"},
+                "rocket": {"configuration": {"name": "Falcon 9"}},
+                "pad": {"name": "Cape Canaveral SLC-40"},
+                "mission": {"orbit": {"abbrev": "LEO"}},
+            }
+        ]
+    }
+
+    async def _mock_get_json(url, params=None, timeout=None, **_kwargs):
+        calls.append((url, params))
+        assert url == "https://ll.thespacedevs.com/2.3.0/launches/upcoming/"
+        return ll2_launches_fixture
+
+    monkeypatch.setattr(api_client, "_get_json", _mock_get_json)
+    monkeypatch.setattr(api_client, "write_disk_snapshot", lambda *_a, **_kw: None)
+
+    res = asyncio.run(fetch_upcoming_launches())
+    assert res["meta"]["source"] == "cache"
+    assert res["data"] == [
+        {
+            "name": "Falcon 9 | Starlink Group",
+            "provider": "SpaceX",
+            "rocket": "Falcon 9",
+            "pad": "Cape Canaveral SLC-40",
+            "orbit": "LEO",
+            "status": "Go",
+            "net": "2026-12-12T10:00:00Z",
+        }
+    ]
+
+
+def test_corquaid_filters_non_iss_and_deduplicates(monkeypatch):
+    CACHE.clear()
+    BREAKER.reset()
+    RATE_LIMITER.reset("iss_crew")
+
+    corquaid_fixture = {
+        "people": [
+            {"name": "Zhu Yangzhu", "iss": False},
+            {"name": "Pyotr Dubrov", "iss": True},
+            {"name": "Anil Menon ", "iss": True},
+            {"name": "Anil Menon", "iss": True},
+            None,
+        ]
+    }
+
+    async def _mock_get_json(url, params=None, timeout=None, **_kwargs):
+        assert url == "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json"
+        return corquaid_fixture
+
+    monkeypatch.setattr(api_client, "_get_json", _mock_get_json)
+    monkeypatch.setattr(api_client, "write_disk_snapshot", lambda *_a, **_kw: None)
+
+    res = asyncio.run(fetch_iss_crew())
+    assert res["meta"]["source"] == "cache"
+    assert res["data"] == {"count": 2, "names": ["Pyotr Dubrov", "Anil Menon"]}
+
+
+def test_ll2_429_does_not_retry_and_respects_shared_budget(monkeypatch):
+    import httpx
+
+    CACHE.clear()
+    BREAKER.reset()
+    RATE_LIMITER.reset("ll2")
+
+    attempts = 0
+    req = httpx.Request("GET", "https://ll.thespacedevs.com/2.3.0/launches/upcoming/")
+    resp_429 = httpx.Response(429, request=req)
+
+    class _FakeClient:
+        def __init__(self, **_kw):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_a):
+            return False
+
+        async def get(self, _url, params=None):
+            nonlocal attempts
+            attempts += 1
+            return resp_429
+
+    monkeypatch.setattr(httpx, "AsyncClient", _FakeClient)
+
+    res = asyncio.run(fetch_upcoming_launches())
+    assert attempts == 1
+    assert res["meta"]["source"] == "snapshot"
+
+
+def test_iss_position_fast_failover_and_cache_source(monkeypatch):
+    CACHE.clear()
+    BREAKER.reset()
+    RATE_LIMITER.reset("iss")
+
+    calls: list[tuple[str, float | None, int | None]] = []
+
+    async def _mock_get_json(url, params=None, timeout=None, retry_guard_key=None, max_retries=2):
+        calls.append((url, timeout.read if timeout else None, max_retries))
+        if "wheretheiss.at" in url:
+            raise RuntimeError("timed out")
+        if "open-notify.org" in url:
+            return {"iss_position": {"latitude": "12.34", "longitude": "56.78"}}
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    monkeypatch.setattr(api_client, "_get_json", _mock_get_json)
+    monkeypatch.setattr(api_client, "write_disk_snapshot", lambda *_a, **_kw: None)
+
+    live_res = asyncio.run(fetch_iss_position())
+    assert live_res["meta"]["source"] == "live"
+    assert live_res["data"]["latitude"] == 12.34
+    assert calls == [
+        ("https://api.wheretheiss.at/v1/satellites/25544", 4.5, 0),
+        ("http://api.open-notify.org/iss-now.json", 3.5, 2),
+    ]
+
+    cached_res = asyncio.run(fetch_iss_position())
+    assert cached_res["meta"]["source"] == "cache"
+    assert len(calls) == 2
+
+
+def test_health_status_idle_and_degraded_on_fallback():
+    api_client._SOURCE_STATUS.clear()
+    api_client._register_default_sources()
+    by_name = {s["name"]: s for s in api_client.source_statuses()}
+    assert by_name["SpaceX API"]["status"] == "ok"
+    assert by_name["Launch Library 2"]["status"] == "idle"
+    assert by_name["NASA DONKI"]["status"] == "idle"
+
+    CACHE.clear()
+    BREAKER.reset("test_deg")
+    RATE_LIMITER.configure("test_deg", max_calls=5, window_seconds=3600)
+    RATE_LIMITER.reset("test_deg")
+
+    async def _fail():
+        raise RuntimeError("upstream down")
+
+    res = asyncio.run(
+        call_external(
+            cache_key="nasa_flares",
+            sample_key="/nasa/flares",
+            source_id="nasa_donki",
+            source_name="NASA DONKI",
+            limit_desc="1000 / hour",
+            ttl_seconds=60,
+            guard_key="test_deg",
+            fetcher=_fail,
+        )
+    )
+    assert res["meta"]["source"] == "snapshot"
+    by_name_after = {s["name"]: s for s in api_client.source_statuses()}
+    assert by_name_after["NASA DONKI"]["status"] == "degraded"
+    BREAKER.reset("test_deg")
+

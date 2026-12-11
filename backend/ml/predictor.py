@@ -67,7 +67,7 @@ def _build_feature_row(
     roc_rec = state["rockets"].get(rocket)
     sit_rec = state["sites"].get(site)
 
-    country = (org_rec or sit_rec or {}).get("country", "Unknown")
+    country = (sit_rec or org_rec or {}).get("country", "Unknown")
     ctry_rec = state["countries"].get(country)
 
     first_year = org_rec["first_year"] if org_rec else year

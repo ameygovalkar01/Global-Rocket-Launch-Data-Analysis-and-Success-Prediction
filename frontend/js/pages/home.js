@@ -69,19 +69,22 @@ PAGES.home=async m=>{
   }else $('#yearly').innerHTML=unavailable();
   setBadge('chart',c.meta);
 
-  /* ISS panel (refreshes every 5 s). Map = equirectangular grid, marker placed from real lat/lon */
+  /* ISS panel (sequential 5 s refresh). Map = equirectangular grid, marker placed from real lat/lon */
   const I=$('#iss'),hemi=(v,p,q)=>`${Math.abs(v).toFixed(4)}° ${v>=0?p:q}`;
   const first=await api('/iss/position');
   if(!first.data)I.innerHTML=unavailable();
   else{
     I.innerHTML=`<header class="flex items-start justify-between gap-gutter-md"><div>${eyebrow('ORBITAL STATION TRACKER')}<h2 class="font-headline text-headline-md text-on-surface">ISS (ZARYA)</h2></div><span data-b="iss"></span></header>
     <div class="relative rounded-md bg-deep-space/90 border border-outline-variant overflow-hidden" style="aspect-ratio:2/1"><svg viewBox="0 0 360 180" class="absolute inset-0 w-full h-full" aria-hidden="true"><g stroke="#1E293B" stroke-width="1">${[30,60,120,150].map(y=>`<line x1="0" y1="${y}" x2="360" y2="${y}"/>`).join('')}<line x1="0" y1="90" x2="360" y2="90" stroke-dasharray="4 4"/>${[60,120,180,240,300].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="180"/>`).join('')}</g><polyline id="trail" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-opacity=".6"/></svg><span id="dot" class="absolute w-3 h-3 -ml-1.5 -mt-1.5 rounded-full bg-primary shadow-[0_0_12px_#22D3EE] animate-pulse"></span></div>
-    <div class="grid grid-cols-3 gap-gutter-sm">${tile('Latitude','<span id="i-lat">…</span>')}${tile('Longitude','<span id="i-lon">…</span>')}${tile('Velocity','<span id="i-spd">…</span>','text-primary')}</div>`;
+    <div class="grid grid-cols-3 gap-gutter-sm">${tile('Latitude','<span id="i-lat">…</span>')}${tile('Longitude','<span id="i-lon">…</span>')}${tile('Velocity','<span id="i-spd">…</span>','text-primary')}</div>
+    <div class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Updated (UTC): <span id="i-utc">—</span></div>`;
     let trail=[];
     const draw=r=>{if(!r.data)return;const d=r.data,x=(d.longitude+180)/360*360,y=(90-d.latitude)/180*180;
       $('#dot').style.left=(x/360*100)+'%';$('#dot').style.top=(y/180*100)+'%';
       if(trail.length&&Math.abs(trail.at(-1)[0]-x)>180)trail=[];trail.push([x,y]);trail=trail.slice(-40);$('#trail').setAttribute('points',trail.map(p=>p.join(',')).join(' '));
-      $('#i-lat').textContent=hemi(d.latitude,'N','S');$('#i-lon').textContent=hemi(d.longitude,'E','W');$('#i-spd').textContent=num(d.velocity_kmh)+' km/h';setBadge('iss',r.meta)};
-    draw(first);setInterval(async()=>draw(await api('/iss/position')),5000);
+      $('#i-lat').textContent=hemi(d.latitude,'N','S');$('#i-lon').textContent=hemi(d.longitude,'E','W');$('#i-spd').textContent=num(d.velocity_kmh)+' km/h';$('#i-utc').textContent=r.meta&&r.meta.fetched_at?utc(r.meta.fetched_at):'—';setBadge('iss',r.meta)};
+    draw(first);
+    const poll=async()=>{try{draw(await api('/iss/position'))}finally{setTimeout(poll,5000)}};
+    setTimeout(poll,5000);
   }
 };
