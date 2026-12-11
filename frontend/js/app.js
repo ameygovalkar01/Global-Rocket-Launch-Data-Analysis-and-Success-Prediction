@@ -131,7 +131,7 @@ function layout(page){
     $('#mode').className=`flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface-container border ${label[3]} shrink-0`;
     $('#mode').title={backend:'Connected to the FastAPI backend (Kaggle data + live APIs)',kaggle:'Backend offline: using data/kaggle/launches.json',sample:'Backend offline: using the built-in sample data (synthetic)'}[m];
     $('#mode').innerHTML=`<span role="status" class="inline-block w-2 h-2 rounded-full ${label[2]}"></span><span class="font-mono text-mono-sm ${label[1]}">${label[0].toUpperCase()}</span>`;
-    const txt=!d?'Data unavailable':m==='backend'?`Data through ${d.year_max} • Auto-updating`:`${m==='kaggle'?'Kaggle file':'Sample data'} ${d.year_min}–${d.year_max} • Backend offline`;
+    const txt=!d?'Data unavailable':m==='backend'?`Data through ${d.year_max} • Versioned archive`:`${m==='kaggle'?'Kaggle file':'Sample data'} ${d.year_min}–${d.year_max} • Backend offline`;
     $$('[data-slot=through]').forEach(e=>e.textContent=txt);
   });
 }
