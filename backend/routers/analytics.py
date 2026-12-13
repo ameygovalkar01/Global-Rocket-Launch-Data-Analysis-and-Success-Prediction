@@ -9,6 +9,21 @@ from fastapi import APIRouter, Query
 from fastapi.responses import Response
 
 from backend.data.loader import filter_launches, get_dataset, org_summary_row
+from backend.schemas import (
+    ApiResponse,
+    CompareResponse,
+    CountriesResponse,
+    CountryStat,
+    HistoryLaunchesResponse,
+    LaunchesPerYearResponse,
+    OrganisationDetailResponse,
+    OrganisationSummary,
+    OrganisationsResponse,
+    RocketStat,
+    RocketsResponse,
+    StatsSummaryResponse,
+    SuccessTrendResponse,
+)
 from backend.services.api_client import make_meta
 
 router = APIRouter(tags=["analytics"])
@@ -20,11 +35,11 @@ def _ds_meta(meta: dict[str, Any]) -> dict[str, Any]:
     return make_meta(label, note=note)
 
 
-@router.get("/stats/summary")
-def stats_summary() -> dict[str, Any]:
+@router.get("/stats/summary", response_model=StatsSummaryResponse)
+def stats_summary() -> StatsSummaryResponse:
     df, meta = get_dataset()
-    return {
-        "data": {
+    return StatsSummaryResponse(
+        data={
             "launches": int(len(df)),
             "organisations": int(df["org"].nunique()),
             "countries": int(df["country"].nunique()),
@@ -32,11 +47,11 @@ def stats_summary() -> dict[str, Any]:
             "year_min": int(df["year"].min()) if len(df) else 0,
             "year_max": int(df["year"].max()) if len(df) else 0,
         },
-        "meta": _ds_meta(meta),
-    }
+        meta=_ds_meta(meta),
+    )
 
 
-@router.get("/history/launches", response_model=None)
+@router.get("/history/launches", response_model=HistoryLaunchesResponse)
 def history_launches(
     y0: int | None = Query(default=None),
     y1: int | None = Query(default=None),
@@ -47,7 +62,7 @@ def history_launches(
     page: int = Query(default=1, ge=1),
     size: int = Query(default=15, ge=1, le=10000),
     format: str = Query(default="json"),
-) -> dict[str, Any] | Response:
+) -> HistoryLaunchesResponse | Response:
     df, meta = get_dataset()
     sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, q=q)
     ordered = sub.sort_values("date", ascending=False)
@@ -78,10 +93,13 @@ def history_launches(
         }
         for row in chunk.itertuples(index=False)
     ]
-    return {"data": {"total": total, "page": page, "size": size, "rows": rows}, "meta": _ds_meta(meta)}
+    return HistoryLaunchesResponse(
+        data={"total": total, "page": page, "size": size, "rows": rows},
+        meta=_ds_meta(meta),
+    )
 
 
-@router.get("/charts/launches-per-year")
+@router.get("/charts/launches-per-year", response_model=LaunchesPerYearResponse)
 def launches_per_year(
     y0: int | None = Query(default=None),
     y1: int | None = Query(default=None),
@@ -89,25 +107,34 @@ def launches_per_year(
     org: str | None = Query(default=None),
     outcome: str | None = Query(default=None),
     q: str | None = Query(default=None),
-) -> dict[str, Any]:
+) -> LaunchesPerYearResponse:
     df, meta = get_dataset()
     sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, q=q)
     if sub.empty:
-        return {"data": {"years": [], "success": [], "failure": []}, "meta": _ds_meta(meta)}
+        return LaunchesPerYearResponse(
+            data={"years": [], "success": [], "failure": []},
+            meta=_ds_meta(meta),
+        )
 
     lo, hi = int(sub["year"].min()), int(sub["year"].max())
     years = list(range(lo, hi + 1))
     grouped = sub.groupby("year")["failed"].agg(["count", "sum"]).to_dict("index")
     success = [int(grouped[y]["count"] - grouped[y]["sum"]) if y in grouped else 0 for y in years]
     failure = [int(grouped[y]["sum"]) if y in grouped else 0 for y in years]
-    return {"data": {"years": years, "success": success, "failure": failure}, "meta": _ds_meta(meta)}
+    return LaunchesPerYearResponse(
+        data={"years": years, "success": success, "failure": failure},
+        meta=_ds_meta(meta),
+    )
 
 
-@router.get("/charts/success-trend")
-def success_trend() -> dict[str, Any]:
+@router.get("/charts/success-trend", response_model=SuccessTrendResponse)
+def success_trend() -> SuccessTrendResponse:
     df, meta = get_dataset()
     if df.empty:
-        return {"data": {"years": [], "rate": []}, "meta": _ds_meta(meta)}
+        return SuccessTrendResponse(
+            data={"years": [], "rate": []},
+            meta=_ds_meta(meta),
+        )
 
     lo, hi = int(df["year"].min()), int(df["year"].max())
     years = list(range(lo, hi + 1))
@@ -115,11 +142,14 @@ def success_trend() -> dict[str, Any]:
     for y in years:
         win = df[(df["year"] >= y - 4) & (df["year"] <= y)]
         rates.append(round(float(1.0 - win["failed"].mean()), 4) if len(win) else 0.0)
-    return {"data": {"years": years, "rate": rates}, "meta": _ds_meta(meta)}
+    return SuccessTrendResponse(
+        data={"years": years, "rate": rates},
+        meta=_ds_meta(meta),
+    )
 
 
-@router.get("/charts/rockets")
-def top_rockets() -> dict[str, Any]:
+@router.get("/charts/rockets", response_model=RocketsResponse)
+def top_rockets() -> RocketsResponse:
     df, meta = get_dataset()
     agg = (
         df.groupby("rocket", sort=False)["failed"]
@@ -135,11 +165,11 @@ def top_rockets() -> dict[str, Any]:
         }
         for name, row in agg.iterrows()
     ]
-    return {"data": data, "meta": _ds_meta(meta)}
+    return RocketsResponse(data=data, meta=_ds_meta(meta))
 
 
-@router.get("/countries")
-def countries() -> dict[str, Any]:
+@router.get("/countries", response_model=CountriesResponse)
+def countries() -> CountriesResponse:
     df, meta = get_dataset()
     agg = (
         df.groupby("country", sort=False)["failed"]
@@ -154,26 +184,29 @@ def countries() -> dict[str, Any]:
         }
         for name, row in agg.iterrows()
     ]
-    return {"data": data, "meta": _ds_meta(meta)}
+    return CountriesResponse(data=data, meta=_ds_meta(meta))
 
 
-@router.get("/organisations")
-def organisations() -> dict[str, Any]:
+@router.get("/organisations", response_model=OrganisationsResponse)
+def organisations() -> OrganisationsResponse:
     df, meta = get_dataset()
     rows = [org_summary_row(str(name), grp) for name, grp in df.groupby("org", sort=False)]
     rows.sort(key=lambda r: r["launches"], reverse=True)
-    return {"data": rows, "meta": _ds_meta(meta)}
+    return OrganisationsResponse(data=rows, meta=_ds_meta(meta))
 
 
-@router.get("/organisations/{name:path}")
-def organisation_detail(name: str) -> dict[str, Any]:
+@router.get("/organisations/{name:path}", response_model=OrganisationDetailResponse)
+def organisation_detail(name: str) -> OrganisationDetailResponse:
     df, meta = get_dataset()
     grp = df[df["org"] == name]
-    return {"data": org_summary_row(name, grp) if len(grp) else None, "meta": _ds_meta(meta)}
+    return OrganisationDetailResponse(
+        data=org_summary_row(name, grp) if len(grp) else None,
+        meta=_ds_meta(meta),
+    )
 
 
-@router.get("/compare")
-def compare_orgs(orgs: str = Query(default="")) -> dict[str, Any]:
+@router.get("/compare", response_model=CompareResponse)
+def compare_orgs(orgs: str = Query(default="")) -> CompareResponse:
     df, meta = get_dataset()
     selected = [o.strip() for o in orgs.split(",") if o.strip()]
     sel_df = df[df["org"].isin(selected)]
@@ -196,4 +229,4 @@ def compare_orgs(orgs: str = Query(default="")) -> dict[str, Any]:
                 "series": {"years": years, "launches": yr_launches, "rate": yr_rate},
             }
         )
-    return {"data": out, "meta": _ds_meta(meta)}
+    return CompareResponse(data=out, meta=_ds_meta(meta))

@@ -1,31 +1,7 @@
 {
-  "fetched_at": "2026-12-13T17:44:20Z",
+  "fetched_at": "2026-12-13T18:32:33Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "2013 JK14",
-      "date": "2026-12-13",
-      "diameter_m": 40,
-      "velocity_kmh": 38168,
-      "miss_km": 54089452,
-      "hazardous": false
-    },
-    {
-      "name": "2019 NP5",
-      "date": "2026-12-13",
-      "diameter_m": 13,
-      "velocity_kmh": 49811,
-      "miss_km": 60859914,
-      "hazardous": false
-    },
-    {
-      "name": "2019 CG4",
-      "date": "2026-12-13",
-      "diameter_m": 7,
-      "velocity_kmh": 26719,
-      "miss_km": 63577198,
-      "hazardous": false
-    },
     {
       "name": "88213 (2001 AF2",
       "date": "2026-12-14",
@@ -96,6 +72,30 @@
       "diameter_m": 263,
       "velocity_kmh": 33467,
       "miss_km": 67096457,
+      "hazardous": false
+    },
+    {
+      "name": "2019 UJ15",
+      "date": "2026-12-15",
+      "diameter_m": 541,
+      "velocity_kmh": 59398,
+      "miss_km": 11464973,
+      "hazardous": false
+    },
+    {
+      "name": "481457 (2006 XD2",
+      "date": "2026-12-15",
+      "diameter_m": 258,
+      "velocity_kmh": 62997,
+      "miss_km": 25866618,
+      "hazardous": true
+    },
+    {
+      "name": "2011 YL63",
+      "date": "2026-12-15",
+      "diameter_m": 283,
+      "velocity_kmh": 130702,
+      "miss_km": 35212300,
       "hazardous": false
     }
   ]
