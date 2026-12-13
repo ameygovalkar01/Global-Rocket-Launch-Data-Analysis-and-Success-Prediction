@@ -30,11 +30,13 @@ def test_frontend_static_and_health():
 
         cmp_js = client.get("/js/pages/compare.js")
         assert cmp_js.status_code == 200
-        assert "slice(0,30)" in cmp_js.text and "org-q" in cmp_js.text
+        assert "slice(0, 30)" in cmp_js.text and "org-q" in cmp_js.text
+        assert "from '../app.js'" in cmp_js.text
 
         pred_js = client.get("/js/pages/predict.js")
         assert pred_js.status_code == 200
-        assert "slice(0,30)" in pred_js.text and "org-q" in pred_js.text
+        assert "slice(0, 30)" in pred_js.text and "org-q" in pred_js.text
+        assert "from '../app.js'" in pred_js.text
 
         spacex_js = client.get("/js/pages/spacex.js")
         assert spacex_js.status_code == 200
