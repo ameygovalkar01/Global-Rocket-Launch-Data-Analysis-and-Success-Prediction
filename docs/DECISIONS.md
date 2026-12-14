@@ -3,7 +3,7 @@
 ## 1. Missing or Generated Inputs
 - **`data/raw/sites_raw.csv`**: Not present in the workspace (`data/raw/` only had `.gitkeep` before adding `org_groups.csv`). `backend/data/loader.py` uses `site_name` and `country_code` directly from `data/launches_clean.csv` (falling back to `"Unknown"` for the single row missing `site_name` and `country_code`, `2021-U01`).
 - **`data/raw/org_groups.csv` & `parent_org`**: Saved `org_groups.csv` to `data/raw/org_groups.csv` and replaced `data/launches_clean.csv` with the updated CSV containing `parent_org` (72 grouped organisations instead of 133 raw GCAT codes).
-- **`frontend/data/kaggle/launches.json`**: Regenerated directly from the updated `data/launches_clean.csv` using `parent_org` + `backend/data/lookups.py` so offline frontend fallback serves the same 7,468 GCAT launches (1957–2026).
+- **`frontend/data/kaggle/launches.json`**: Optional tier — not present in the repo. If you drop a converted GCAT/Kaggle file there, `sample.js` will serve it as the offline fallback (otherwise it uses the bundled `frontend/data/sample/*.json`).
 - **`scripts/extend_to_2026.py`**: Left untouched and NOT executed, as `data/launches_clean.csv` already runs through 2026-12-07.
 
 ## 2. `parent_org` & GCAT Organisation/Country Lookups (`backend/data/loader.py`, `backend/data/lookups.py`)
@@ -29,6 +29,6 @@
 
 ## 4. External APIs & Snapshots (`backend/services/`, `data/snapshots/`)
 - Built modular `cache.py` (in-memory TTL), `rate_limit.py` (sliding-window hourly guard, including a shared 12/hour cap across Launch Library 2 upcoming & recent), `circuit_breaker.py` (trips for 10 minutes after 3 consecutive failures), and `api_client.py` (10s timeout, 2 retries, disk snapshot + bundled fallback).
-- Added `/api/news` (Spaceflight News API v4) to complete all 29 endpoints alongside `/api/health` and the 27 analytics/ML/space endpoints.
+- The API surface is **28 endpoints** under `/api/*` (health + analytics/ML/space/live); there is no `/api/news` route, and `data/snapshots/news.json` has been removed as unused.
 - Running `scripts/refresh_snapshots.py` fetched live snapshots for **Launch Library 2 (upcoming & recent)**, **NASA NeoWs (asteroids)**, **ISS position**, **Open Notify crew**, and **Spaceflight News**.
 - **NASA APOD** and **NASA DONKI** returned `HTTP 503` during snapshot refresh and **SpaceX API v4** timed out (`ReadTimeout`), so those 5 snapshot files (`nasa_apod.json`, `nasa_flares.json`, `spacex_overview.json`, `spacex_launches.json`, `spacex_landings.json`) store fallback snapshots from `frontend/data/sample/external.json` and can be refreshed later via `scripts/refresh_snapshots.py` or `.github/workflows/refresh-snapshots.yml`.

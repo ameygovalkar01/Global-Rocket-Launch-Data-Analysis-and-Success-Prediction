@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T18:30:26Z",
+  "fetched_at": "2026-12-14T10:21:45Z",
   "note": "Fetched from Launch Library 2",
   "data": [
     {
@@ -8,7 +8,7 @@
       "rocket": "Falcon 9",
       "pad": "Space Launch Complex 4E",
       "orbit": "PO",
-      "status": "Go",
+      "status": "Success",
       "net": "2026-12-14T02:10:58Z"
     },
     {
@@ -17,7 +17,7 @@
       "rocket": "Long March 12",
       "pad": "Commercial LC-2",
       "orbit": "LEO",
-      "status": "Go",
+      "status": "In Flight",
       "net": "2026-12-14T07:25:00Z"
     },
     {
@@ -27,7 +27,7 @@
       "pad": "Unknown Pad",
       "orbit": "LEO",
       "status": "Go",
-      "net": "2026-12-14T12:00:00Z"
+      "net": "2026-12-14T12:15:00Z"
     },
     {
       "name": "HASTE | Blizzard",
@@ -36,7 +36,7 @@
       "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
       "orbit": "Sub",
       "status": "Go",
-      "net": "2026-12-14T17:30:00Z"
+      "net": "2026-12-15T17:30:00Z"
     },
     {
       "name": "Kinetica 1 | Unknown Payload",
@@ -45,7 +45,7 @@
       "pad": "Yellow Sea (launch location 6)",
       "orbit": "N/A",
       "status": "Go",
-      "net": "2026-12-15T03:15:00Z"
+      "net": "2026-12-16T03:15:00Z"
     },
     {
       "name": "Falcon 9 Block 5 | USSF-491",
@@ -64,6 +64,15 @@
       "orbit": "SSO",
       "status": "Go",
       "net": "2026-12-18T00:36:00Z"
+    },
+    {
+      "name": "Long March 6A | Unknown Payload",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 6A",
+      "pad": "Launch Complex 9A",
+      "orbit": "N/A",
+      "status": "Go",
+      "net": "2026-12-18T17:10:00Z"
     },
     {
       "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
@@ -107,8 +116,8 @@
       "rocket": "Vega-C",
       "pad": "Ariane Launch Area 1 (ELV)",
       "orbit": "SSO",
-      "status": "TBD",
-      "net": "2026-12-23T00:00:00Z"
+      "status": "TBC",
+      "net": "2026-12-23T09:44:00Z"
     },
     {
       "name": "Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
@@ -134,15 +143,6 @@
       "rocket": "Electron",
       "pad": "Unknown Pad",
       "orbit": "LEO",
-      "status": "TBD",
-      "net": "2026-12-31T00:00:00Z"
-    },
-    {
-      "name": "Falcon 9 Block 5 | SDA Tranche 1 Tracking Layer A",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
-      "orbit": "PO",
       "status": "TBD",
       "net": "2026-12-31T00:00:00Z"
     }

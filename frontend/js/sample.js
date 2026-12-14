@@ -1,5 +1,7 @@
-/* sample.js - built-in fake backend for development. Computes every Kaggle-style endpoint from data/sample/launches.json
-   and serves external-API endpoints from data/sample/external.json. Delete this file (and set CFG.SAMPLE=false) once FastAPI is running. */
+/* sample.js - permanent bundled fallback tier (last step of the fallback chain:
+   live API -> cache -> disk snapshot -> this bundled sample). Computes every Kaggle-style endpoint
+   from data/sample/launches.json and serves external-API endpoints from data/sample/external.json.
+   Optionally serves data/kaggle/launches.json if present. Do not delete. */
 const SAMPLE=(()=>{
   let R,X,ready,SRC='sample';
   const getJSON=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(new Error(u)));

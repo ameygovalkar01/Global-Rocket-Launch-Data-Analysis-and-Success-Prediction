@@ -16,6 +16,7 @@ from typing import Any, Awaitable, Callable
 import httpx
 
 from backend.config import DATA_SNAPSHOTS_DIR, NASA_API_KEY, SAMPLE_EXTERNAL_PATH
+from backend.errors import APIError, REQUEST_ID
 from backend.services.cache import TTLCache
 from backend.services.circuit_breaker import CircuitBreaker
 from backend.services.rate_limit import RateLimiter
@@ -47,12 +48,16 @@ def utc_iso(dt: datetime | None = None) -> str:
 
 
 def make_meta(source: str, fetched_at: str | None = None, age_seconds: int = 0, note: str = "") -> dict[str, Any]:
-    return {
+    meta = {
         "source": source,
         "fetched_at": fetched_at or utc_iso(),
         "age_seconds": max(0, int(age_seconds)),
         "note": note,
     }
+    rid = REQUEST_ID.get()
+    if rid:
+        meta["request_id"] = rid
+    return meta
 
 
 def _register_default_sources() -> None:
@@ -278,8 +283,15 @@ async def call_external(
         }
         return {"data": data, "meta": make_meta("snapshot", fetched_at, 0, f"{snap_note}; {note}".strip("; "))}
 
-    # 5c. Bundled sample external.json fallback
+    # 5c. Bundled sample external.json fallback — last tier: if even this is missing, all tiers failed
     bundled = _load_bundled_sample(sample_key)
+    if bundled is None:
+        raise APIError(
+            503,
+            f"All sources unavailable for {source_name}",
+            source="error",
+            note=f"live/cache/snapshot/bundled all failed ({note})",
+        )
     fetched_at = utc_iso()
     _SOURCE_STATUS[source_id] = {
         "name": source_name,

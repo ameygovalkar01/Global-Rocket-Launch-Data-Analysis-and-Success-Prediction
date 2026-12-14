@@ -15,6 +15,7 @@ class Meta(BaseModel):
     fetched_at: str = Field(..., description="ISO 8601 timestamp when data was fetched")
     age_seconds: int = Field(..., ge=0, description="Age of data in seconds")
     note: str = Field(default="", description="Human-readable note about the response")
+    request_id: str | None = Field(default=None, description="Request id (echoed from X-Request-ID or generated)")
 
 
 class ApiResponse(BaseModel):
