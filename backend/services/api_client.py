@@ -1,4 +1,4 @@
-"""Unified external API client: cache -> circuit breaker -> rate guard -> HTTP (10s timeout, 2 retries) -> disk snapshot fallback."""
+"""Unified external API client: cache -> circuit breaker -> rate guard -> HTTP (per-provider timeouts, 2 retries) -> disk snapshot fallback."""
 from __future__ import annotations
 
 import html
@@ -8,6 +8,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -22,8 +23,20 @@ from backend.services.circuit_breaker import CircuitBreaker
 from backend.services.rate_limit import RateLimiter
 
 USER_AGENT = "rocket-launch-analytics/1.0"
-HTTP_TIMEOUT = httpx.Timeout(10.0, connect=5.0)
 MAX_RETRIES = 2
+
+# Per-provider timeouts (total, connect). Used by guard_key.
+FETCHER_TIMEOUTS: dict[str, httpx.Timeout] = {
+    "iss_position": httpx.Timeout(4.5, connect=3.0),
+    "iss": httpx.Timeout(4.5, connect=3.0),
+    "nasa_apod": httpx.Timeout(4.0, connect=3.0),
+    "ll2": httpx.Timeout(10.0, connect=5.0),
+    "nasa": httpx.Timeout(10.0, connect=5.0),
+    "spacex": httpx.Timeout(15.0, connect=5.0),
+    "iss_crew": httpx.Timeout(10.0, connect=5.0),
+}
+
+DEFAULT_TIMEOUT = httpx.Timeout(10.0, connect=5.0)
 
 CACHE = TTLCache()
 RATE_LIMITER = RateLimiter()
@@ -48,16 +61,12 @@ def utc_iso(dt: datetime | None = None) -> str:
 
 
 def make_meta(source: str, fetched_at: str | None = None, age_seconds: int = 0, note: str = "") -> dict[str, Any]:
-    meta = {
+    return {
         "source": source,
         "fetched_at": fetched_at or utc_iso(),
         "age_seconds": max(0, int(age_seconds)),
         "note": note,
     }
-    rid = REQUEST_ID.get()
-    if rid:
-        meta["request_id"] = rid
-    return meta
 
 
 def _register_default_sources() -> None:
@@ -145,10 +154,10 @@ async def _get_json(
     retry_guard_key: str | None = None,
     max_retries: int = MAX_RETRIES,
 ) -> Any:
-    """HTTP GET with 10s timeout (or custom timeout) and up to `max_retries` retries (never retrying 4xx)."""
+    """HTTP GET with per-provider timeout (or custom timeout) and up to `max_retries` retries (never retrying 4xx)."""
     last_exc: Exception | None = None
     async with httpx.AsyncClient(
-        timeout=timeout or HTTP_TIMEOUT,
+        timeout=timeout or FETCHER_TIMEOUTS.get(retry_guard_key, DEFAULT_TIMEOUT),
         headers={"User-Agent": USER_AGENT},
         follow_redirects=True,
     ) as client:
@@ -174,10 +183,11 @@ async def _get_json(
 async def _get_text(
     url: str,
     timeout: httpx.Timeout | None = None,
+    guard_key: str | None = None,
 ) -> str:
     """HTTP GET returning text with timeout (no 4xx retries)."""
     async with httpx.AsyncClient(
-        timeout=timeout or HTTP_TIMEOUT,
+        timeout=timeout or FETCHER_TIMEOUTS.get(guard_key, DEFAULT_TIMEOUT),
         headers={"User-Agent": USER_AGENT},
         follow_redirects=True,
     ) as client:
@@ -186,119 +196,153 @@ async def _get_text(
         return resp.text
 
 
+@dataclass(frozen=True, slots=True)
+class ExternalCallSpec:
+    """Frozen specification for an external API call through the unified pipeline."""
+    cache_key: str
+    sample_key: str
+    source_id: str
+    source_name: str
+    limit_desc: str
+    ttl_seconds: int
+    guard_key: str
+    fetcher: Callable[[], Awaitable[Any]]
+    live_mode: str = "cache"
+    snapshot_only: bool = False
+
+
 async def call_external(
+    spec: ExternalCallSpec | None = None,
     *,
-    cache_key: str,
-    sample_key: str,
-    source_id: str,
-    source_name: str,
-    limit_desc: str,
-    ttl_seconds: int,
-    guard_key: str,
-    fetcher: Callable[[], Awaitable[Any]],
+    cache_key: str | None = None,
+    sample_key: str | None = None,
+    source_id: str | None = None,
+    source_name: str | None = None,
+    limit_desc: str | None = None,
+    ttl_seconds: int | None = None,
+    guard_key: str | None = None,
+    fetcher: Callable[[], Awaitable[Any]] | None = None,
     live_mode: str = "cache",
     snapshot_only: bool = False,
 ) -> dict[str, Any]:
+    """Pipeline: in-memory TTL cache -> circuit breaker -> rate guard -> HTTP fetch -> disk snapshot -> bundled fallback.
+
+    Accepts either a single ExternalCallSpec argument or the legacy keyword arguments.
+    """
+    # Backward compatibility: build spec from kwargs if not provided
+    if spec is None:
+        spec = ExternalCallSpec(
+            cache_key=cache_key or "",
+            sample_key=sample_key or "",
+            source_id=source_id or "",
+            source_name=source_name or "",
+            limit_desc=limit_desc or "",
+            ttl_seconds=ttl_seconds or 0,
+            guard_key=guard_key or "",
+            fetcher=fetcher,  # type: ignore[arg-type]
+            live_mode=live_mode,
+            snapshot_only=snapshot_only,
+        )
     """Pipeline: in-memory TTL cache -> circuit breaker -> rate guard -> HTTP fetch -> disk snapshot -> bundled fallback."""
     # 1. Fresh in-memory cache
-    fresh = CACHE.get_fresh(cache_key)
+    fresh = CACHE.get_fresh(spec.cache_key)
     if fresh is not None:
-        cached_source = "snapshot" if live_mode == "snapshot" else "cache"
+        cached_source = "snapshot" if spec.live_mode == "snapshot" else "cache"
         return {
             "data": fresh.value,
-            "meta": make_meta(cached_source, fresh.fetched_at_iso, fresh.age_seconds, f"Cached ({source_name})"),
+            "meta": make_meta(cached_source, fresh.fetched_at_iso, fresh.age_seconds, f"Cached ({spec.source_name})"),
         }
 
     # Static snapshot-only sources (e.g. SpaceX archive since 2024) prefer disk snapshot before network
-    if snapshot_only:
-        snap = read_disk_snapshot(cache_key)
+    if spec.snapshot_only:
+        snap = read_disk_snapshot(spec.cache_key)
         if snap is not None:
             data, fetched_at, note = snap
-            CACHE.set(cache_key, data, fetched_at, ttl_seconds)
-            _SOURCE_STATUS[source_id] = {
-                "name": source_name,
+            CACHE.set(spec.cache_key, data, fetched_at, spec.ttl_seconds)
+            _SOURCE_STATUS[spec.source_id] = {
+                "name": spec.source_name,
                 "status": "ok",
                 "mode": "snapshot",
                 "updated": fetched_at,
-                "limit": limit_desc,
+                "limit": spec.limit_desc,
             }
             return {"data": data, "meta": make_meta("snapshot", fetched_at, 0, note or "Saved snapshot")}
 
     # 2. Circuit breaker + 3. Rate guard
     note = ""
-    if BREAKER.is_open(guard_key):
+    if BREAKER.is_open(spec.guard_key):
         note = "Circuit breaker open (cooling down)"
-    elif not RATE_LIMITER.allow(guard_key):
+    elif not RATE_LIMITER.allow(spec.guard_key):
         note = "Rate-limit guard active"
     else:
         # 4. Call with timeout & retries
         try:
-            data = await fetcher()
-            BREAKER.record_success(guard_key)
+            data = await spec.fetcher()
+            BREAKER.record_success(spec.guard_key)
             fetched_at = utc_iso()
-            CACHE.set(cache_key, data, fetched_at, ttl_seconds)
-            write_disk_snapshot(cache_key, data, fetched_at, f"Fetched from {source_name}")
-            _SOURCE_STATUS[source_id] = {
-                "name": source_name,
+            CACHE.set(spec.cache_key, data, fetched_at, spec.ttl_seconds)
+            write_disk_snapshot(spec.cache_key, data, fetched_at, f"Fetched from {spec.source_name}")
+            _SOURCE_STATUS[spec.source_id] = {
+                "name": spec.source_name,
                 "status": "ok",
-                "mode": live_mode,
+                "mode": spec.live_mode,
                 "updated": fetched_at,
-                "limit": limit_desc,
+                "limit": spec.limit_desc,
             }
             return {
                 "data": data,
                 "meta": make_meta(
-                    "live" if live_mode == "live" else "cache",
+                    "live" if spec.live_mode == "live" else "cache",
                     fetched_at,
                     0,
-                    f"Fetched from {source_name}",
+                    f"Fetched from {spec.source_name}",
                 ),
             }
         except Exception as exc:
-            BREAKER.record_failure(guard_key)
+            BREAKER.record_failure(spec.guard_key)
             note = f"Fallback ({type(exc).__name__})"
 
     # 5a. Stale in-memory cache
-    stale = CACHE.get(cache_key)
+    stale = CACHE.get(spec.cache_key)
     if stale is not None:
-        _SOURCE_STATUS[source_id] = {
-            "name": source_name,
+        _SOURCE_STATUS[spec.source_id] = {
+            "name": spec.source_name,
             "status": "degraded",
             "mode": "cache",
             "updated": stale.fetched_at_iso,
-            "limit": limit_desc,
+            "limit": spec.limit_desc,
         }
         return {"data": stale.value, "meta": make_meta("cache", stale.fetched_at_iso, stale.age_seconds, note)}
 
     # 5b. Last disk snapshot copy
-    snap = read_disk_snapshot(cache_key)
+    snap = read_disk_snapshot(spec.cache_key)
     if snap is not None:
         data, fetched_at, snap_note = snap
-        _SOURCE_STATUS[source_id] = {
-            "name": source_name,
-            "status": "ok" if snapshot_only else "degraded",
+        _SOURCE_STATUS[spec.source_id] = {
+            "name": spec.source_name,
+            "status": "ok" if spec.snapshot_only else "degraded",
             "mode": "snapshot",
             "updated": fetched_at,
-            "limit": limit_desc,
+            "limit": spec.limit_desc,
         }
         return {"data": data, "meta": make_meta("snapshot", fetched_at, 0, f"{snap_note}; {note}".strip("; "))}
 
     # 5c. Bundled sample external.json fallback — last tier: if even this is missing, all tiers failed
-    bundled = _load_bundled_sample(sample_key)
+    bundled = _load_bundled_sample(spec.sample_key)
     if bundled is None:
         raise APIError(
             503,
-            f"All sources unavailable for {source_name}",
+            f"All sources unavailable for {spec.source_name}",
             source="error",
             note=f"live/cache/snapshot/bundled all failed ({note})",
         )
     fetched_at = utc_iso()
-    _SOURCE_STATUS[source_id] = {
-        "name": source_name,
+    _SOURCE_STATUS[spec.source_id] = {
+        "name": spec.source_name,
         "status": "degraded",
         "mode": "snapshot",
         "updated": fetched_at,
-        "limit": limit_desc,
+        "limit": spec.limit_desc,
     }
     return {"data": bundled, "meta": make_meta("snapshot", fetched_at, 0, f"Bundled snapshot ({note})")}
 
@@ -333,7 +377,7 @@ async def fetch_upcoming_launches() -> dict[str, Any]:
         results = payload.get("results") if isinstance(payload, dict) else []
         return [map_ll2_launch(item) for item in (results or []) if isinstance(item, dict)]
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="launches_upcoming",
         sample_key="/launches/upcoming",
         source_id="ll2",
@@ -343,7 +387,7 @@ async def fetch_upcoming_launches() -> dict[str, Any]:
         guard_key="ll2",
         fetcher=_fetch,
         live_mode="cache",
-    )
+    ))
 
 
 async def fetch_recent_launches() -> dict[str, Any]:
@@ -356,7 +400,7 @@ async def fetch_recent_launches() -> dict[str, Any]:
         results = payload.get("results") if isinstance(payload, dict) else []
         return [map_ll2_launch(item) for item in (results or []) if isinstance(item, dict)]
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="launches_recent",
         sample_key="/launches/recent",
         source_id="ll2",
@@ -366,7 +410,7 @@ async def fetch_recent_launches() -> dict[str, Any]:
         guard_key="ll2",
         fetcher=_fetch,
         live_mode="cache",
-    )
+    ))
 
 
 async def fetch_next_launch() -> dict[str, Any]:
@@ -447,7 +491,7 @@ async def fetch_nasa_apod() -> dict[str, Any]:
                 }
         raise RuntimeError("No NASA APOD or Image of the Day item available")
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="nasa_apod",
         sample_key="/nasa/apod",
         source_id="nasa_apod",
@@ -457,7 +501,7 @@ async def fetch_nasa_apod() -> dict[str, Any]:
         guard_key="nasa",
         fetcher=_fetch,
         live_mode="cache",
-    )
+    ))
 
 
 async def fetch_nasa_asteroids() -> dict[str, Any]:
@@ -490,7 +534,7 @@ async def fetch_nasa_asteroids() -> dict[str, Any]:
         rows.sort(key=lambda r: (r["date"], r["miss_km"]))
         return rows[:12]
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="nasa_asteroids",
         sample_key="/nasa/asteroids",
         source_id="nasa_neows",
@@ -500,7 +544,7 @@ async def fetch_nasa_asteroids() -> dict[str, Any]:
         guard_key="nasa",
         fetcher=_fetch,
         live_mode="cache",
-    )
+    ))
 
 
 async def fetch_nasa_flares() -> dict[str, Any]:
@@ -524,7 +568,7 @@ async def fetch_nasa_flares() -> dict[str, Any]:
         rows.sort(key=lambda r: r["net"], reverse=True)
         return rows[:12]
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="nasa_flares",
         sample_key="/nasa/flares",
         source_id="nasa_donki",
@@ -534,7 +578,7 @@ async def fetch_nasa_flares() -> dict[str, Any]:
         guard_key="nasa",
         fetcher=_fetch,
         live_mode="cache",
-    )
+    ))
 
 
 async def fetch_iss_position() -> dict[str, Any]:
@@ -564,7 +608,7 @@ async def fetch_iss_position() -> dict[str, Any]:
                 "altitude_km": 420.0,
             }
 
-    res = await call_external(
+    res = await call_external(ExternalCallSpec(
         cache_key="iss_position",
         sample_key="/iss/position",
         source_id="iss_pos",
@@ -574,7 +618,7 @@ async def fetch_iss_position() -> dict[str, Any]:
         guard_key="iss",
         fetcher=_fetch,
         live_mode="live",
-    )
+    ))
     if res["data"] is None:
         t = time.time()
         res = {
@@ -638,7 +682,7 @@ async def fetch_iss_crew() -> dict[str, Any]:
             raise RuntimeError("No active ISS expedition crew returned from LL2")
         return {"count": len(iss_names), "names": iss_names}
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="iss_crew",
         sample_key="/iss/crew",
         source_id="iss_crew",
@@ -648,7 +692,7 @@ async def fetch_iss_crew() -> dict[str, Any]:
         guard_key="iss_crew",
         fetcher=_fetch,
         live_mode="cache",
-    )
+    ))
 
 
 async def fetch_spacex_overview(force_refresh: bool = False) -> dict[str, Any]:
@@ -672,7 +716,7 @@ async def fetch_spacex_overview(force_refresh: bool = False) -> dict[str, Any]:
         rows.sort(key=lambda x: x.get("first_flight") or "")
         return rows
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="spacex_overview",
         sample_key="/spacex/overview",
         source_id="spacex",
@@ -683,7 +727,7 @@ async def fetch_spacex_overview(force_refresh: bool = False) -> dict[str, Any]:
         fetcher=_fetch,
         live_mode="snapshot",
         snapshot_only=not force_refresh,
-    )
+    ))
 
 
 async def fetch_spacex_launches(force_refresh: bool = False) -> dict[str, Any]:
@@ -722,7 +766,7 @@ async def fetch_spacex_launches(force_refresh: bool = False) -> dict[str, Any]:
             ],
         }
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="spacex_launches",
         sample_key="/spacex/launches",
         source_id="spacex",
@@ -733,7 +777,7 @@ async def fetch_spacex_launches(force_refresh: bool = False) -> dict[str, Any]:
         fetcher=_fetch,
         live_mode="snapshot",
         snapshot_only=not force_refresh,
-    )
+    ))
 
 
 async def fetch_spacex_landings(force_refresh: bool = False) -> dict[str, Any]:
@@ -768,7 +812,7 @@ async def fetch_spacex_landings(force_refresh: bool = False) -> dict[str, Any]:
             "reused": [reused[y] for y in years],
         }
 
-    return await call_external(
+    return await call_external(ExternalCallSpec(
         cache_key="spacex_landings",
         sample_key="/spacex/landings",
         source_id="spacex",
@@ -779,4 +823,4 @@ async def fetch_spacex_landings(force_refresh: bool = False) -> dict[str, Any]:
         fetcher=_fetch,
         live_mode="snapshot",
         snapshot_only=not force_refresh,
-    )
+    ))
