@@ -558,8 +558,8 @@ async def fetch_nasa_flares() -> dict[str, Any]:
         end = date.today()
         start = end - timedelta(days=30)
         payload = await _get_json(
-            "https://api.nasa.gov/DONKI/FLR",
-            {"startDate": start.isoformat(), "endDate": end.isoformat(), "api_key": NASA_API_KEY},
+             "https://ccmc.gsfc.nasa.gov/DONKI-API/get/FLR",
+            {"startDate": start.isoformat(), "endDate": end.isoformat()},
         )
         rows: list[dict[str, Any]] = []
         for item in payload or []:
