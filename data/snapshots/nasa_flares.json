@@ -1,42 +1,61 @@
 {
-  "fetched_at": "2026-12-09T10:42:37Z",
-  "note": "Fallback snapshot",
+  "fetched_at": "2026-12-23T15:52:42Z",
+  "note": "Fetched from NASA DONKI",
   "data": [
     {
-      "class": "M1.2",
-      "ago_hours": 20,
-      "region": "AR3500",
-      "net": "2026-12-08T14:42:37Z"
+      "class": "C9.7",
+      "net": "2026-12-12T00:35Z",
+      "region": "AR14590"
     },
     {
-      "class": "C5.4",
-      "ago_hours": 55,
-      "region": "AR3502",
-      "net": "2026-12-07T03:42:37Z"
+      "class": "C1.4",
+      "net": "2026-12-10T05:21Z",
+      "region": "AR14588"
     },
     {
-      "class": "X1.0",
-      "ago_hours": 120,
-      "region": "AR3498",
-      "net": "2026-12-04T10:42:37Z"
+      "class": "C1.4",
+      "net": "2026-12-06T17:24Z",
+      "region": "AR14590"
     },
     {
-      "class": "M3.7",
-      "ago_hours": 240,
-      "region": "AR3490",
-      "net": "2026-11-29T10:42:37Z"
+      "class": "C1.5",
+      "net": "2026-12-05T22:54Z",
+      "region": "AR14589"
     },
     {
-      "class": "C2.1",
-      "ago_hours": 400,
-      "region": "AR3488",
-      "net": "2026-11-22T18:42:37Z"
+      "class": "M1.0",
+      "net": "2026-12-03T05:20Z",
+      "region": "AR14588"
     },
     {
-      "class": "B9.8",
-      "ago_hours": 600,
-      "region": "AR3485",
-      "net": "2026-11-14T10:42:37Z"
+      "class": "M1.1",
+      "net": "2026-12-02T15:08Z",
+      "region": "AR14588"
+    },
+    {
+      "class": "C3.9",
+      "net": "2026-11-27T18:49Z",
+      "region": "AR14584"
+    },
+    {
+      "class": "C1.6",
+      "net": "2026-11-27T14:13Z",
+      "region": "AR14584"
+    },
+    {
+      "class": "B2.7",
+      "net": "2026-11-26T10:02Z",
+      "region": "AR14584"
+    },
+    {
+      "class": "B2.5",
+      "net": "2026-11-26T07:39Z",
+      "region": "AR14584"
+    },
+    {
+      "class": "B6.4",
+      "net": "2026-11-26T05:07Z",
+      "region": "AR14584"
     }
   ]
 }

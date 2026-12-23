@@ -1,16 +1,7 @@
 {
-  "fetched_at": "2026-12-23T12:09:02Z",
+  "fetched_at": "2026-12-23T15:52:39Z",
   "note": "Fetched from Launch Library 2",
   "data": [
-    {
-      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-      "provider": "Russian Space Forces",
-      "rocket": "Soyuz 2.1b/Fregat",
-      "pad": "Unknown Pad",
-      "orbit": "Elliptical",
-      "status": "Go",
-      "net": "2026-12-22T21:00:00Z"
-    },
     {
       "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
       "provider": "Rocket Lab",
@@ -75,13 +66,13 @@
       "net": "2026-12-28T01:48:00Z"
     },
     {
-      "name": "Long March 12 | SatNet LEO Group TBD?",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 12",
-      "pad": "Commercial LC-2",
+      "name": "Vega-C | IRIDE 1",
+      "provider": "Avio S.p.A",
+      "rocket": "Vega-C",
+      "pad": "Ariane Launch Area 1 (ELV)",
       "orbit": "LEO",
-      "status": "TBC",
-      "net": "2026-12-28T20:00:00Z"
+      "status": "Go",
+      "net": "2026-12-28T09:44:25Z"
     },
     {
       "name": "Falcon 9 Block 5 | Starlink Group 15-19",
@@ -93,20 +84,11 @@
       "net": "2026-12-30T18:21:00Z"
     },
     {
-      "name": "Vega-C | IRIDE 1",
-      "provider": "Avio S.p.A",
-      "rocket": "Vega-C",
-      "pad": "Ariane Launch Area 1 (ELV)",
-      "orbit": "LEO",
-      "status": "TBD",
-      "net": "2026-12-31T00:00:00Z"
-    },
-    {
-      "name": "Long March 12A | Flight 2",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 12A",
-      "pad": "Long March 12 series Pad",
-      "orbit": "LEO",
+      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+      "provider": "Russian Space Forces",
+      "rocket": "Soyuz 2.1b/Fregat",
+      "pad": "Unknown Pad",
+      "orbit": "Elliptical",
       "status": "TBD",
       "net": "2026-12-31T00:00:00Z"
     },
@@ -129,6 +111,15 @@
       "net": "2027-01-10T23:00:00Z"
     },
     {
+      "name": "Long March 12 | SatNet LEO Group TBD?",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 12",
+      "pad": "Commercial LC-2",
+      "orbit": "LEO",
+      "status": "TBC",
+      "net": "2027-01-16T14:00:00Z"
+    },
+    {
       "name": "Atlas V N22 | Starliner-1",
       "provider": "United Launch Alliance",
       "rocket": "Atlas V N22",
@@ -145,6 +136,15 @@
       "orbit": "SSO",
       "status": "Go",
       "net": "2027-01-22T06:00:00Z"
+    },
+    {
+      "name": "Electron | Aspera",
+      "provider": "Rocket Lab",
+      "rocket": "Electron",
+      "pad": "Unknown Pad",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2027-01-29T00:00:00Z"
     }
   ]
 }
