@@ -1,114 +1,114 @@
 {
-  "fetched_at": "2026-12-14T10:22:29Z",
+  "fetched_at": "2026-12-23T12:11:09Z",
   "note": "Fetched from Launch Library 2",
   "data": [
     {
-      "name": "Long March 12 | SatNet LEO Group TBD?",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 12",
-      "pad": "Commercial LC-2",
+      "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
+      "provider": "Rocket Lab",
+      "rocket": "Electron",
+      "pad": "Rocket Lab Launch Complex 1B",
       "orbit": "LEO",
-      "status": "In Flight",
-      "net": "2026-12-14T07:25:00Z"
-    },
-    {
-      "name": "Falcon 9 Block 5 | USSF-321",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
-      "orbit": "PO",
       "status": "Success",
-      "net": "2026-12-14T02:10:58Z"
+      "net": "2026-12-23T05:16:00Z"
     },
     {
-      "name": "Falcon 9 Block 5 | NROL-53",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
-      "orbit": "N/A",
-      "status": "Success",
-      "net": "2026-12-11T14:00:00Z"
-    },
-    {
-      "name": "Angara 1.2 | Kosmos (Unknown Payload)",
+      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
       "provider": "Russian Space Forces",
-      "rocket": "Angara 1.2",
-      "pad": "35/1",
-      "orbit": "SSO",
-      "status": "Success",
-      "net": "2026-12-11T10:50:00Z"
+      "rocket": "Soyuz 2.1b/Fregat",
+      "pad": "Unknown Pad",
+      "orbit": "Elliptical",
+      "status": "Go",
+      "net": "2026-12-22T21:00:00Z"
     },
     {
-      "name": "Long March 4B | Gaofen 7-02",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 4B",
-      "pad": "Launch Complex 9",
-      "orbit": "SSO",
-      "status": "Success",
-      "net": "2026-12-11T03:11:00Z"
-    },
-    {
-      "name": "Long March 4B | Yaogan 56-22 to 27",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 4B",
-      "pad": "Launch Area 94 (SLS-2 / 603)",
+      "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+      "provider": "SpaceX",
+      "rocket": "Starship",
+      "pad": "Orbital Launch Pad 2",
       "orbit": "LEO",
       "status": "Success",
-      "net": "2026-12-09T23:27:00Z"
+      "net": "2026-12-21T21:13:57Z"
     },
     {
-      "name": "Falcon 9 Block 5 | OneWeb 21",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
-      "orbit": "PO",
-      "status": "Success",
-      "net": "2026-12-07T15:50:00Z"
-    },
-    {
-      "name": "Falcon 9 Block 5 | NROL-132",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
+      "name": "Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02",
+      "provider": "ExPace",
+      "rocket": "Kuaizhou 1A",
+      "pad": "Launch Area 95A",
       "orbit": "LEO",
       "status": "Success",
-      "net": "2026-12-05T21:00:00Z"
+      "net": "2026-12-21T18:37:00Z"
     },
     {
-      "name": "Falcon 9 Block 5 | CHORUS",
+      "name": "Long March 8A | SatNet LEO Group 32",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 8A",
+      "pad": "Commercial LC-1",
+      "orbit": "LEO",
+      "status": "Success",
+      "net": "2026-12-21T00:46:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
       "provider": "SpaceX",
       "rocket": "Falcon 9",
       "pad": "Space Launch Complex 40",
       "orbit": "LEO",
       "status": "Success",
-      "net": "2026-12-04T12:55:00Z"
+      "net": "2026-12-19T11:18:00Z"
     },
     {
-      "name": "Soyuz 2.1b | 16 x Rassvet-3",
-      "provider": "Russian Federal Space Agency (ROSCOSMOS)",
-      "rocket": "Soyuz 2.1b",
-      "pad": "43/4 (43R)",
-      "orbit": "PO",
-      "status": "Success",
-      "net": "2026-12-03T03:22:00Z"
-    },
-    {
-      "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
-      "provider": "ExPace",
-      "rocket": "Kuaizhou 11",
-      "pad": "Launch Area 95A",
+      "name": "Long March 6A | Yaogan 50-05",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 6A",
+      "pad": "Launch Complex 9A",
       "orbit": "LEO",
       "status": "Success",
-      "net": "2026-12-02T11:56:00Z"
+      "net": "2026-12-18T17:12:00Z"
     },
     {
-      "name": "Kinetica 1 | Tiangang Group 01",
+      "name": "Falcon 9 Block 5 | USSF-491",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "LEO",
+      "status": "Success",
+      "net": "2026-12-17T06:19:16Z"
+    },
+    {
+      "name": "HASTE | Blizzard",
+      "provider": "Rocket Lab",
+      "rocket": "Electron",
+      "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+      "orbit": "Sub",
+      "status": "Success",
+      "net": "2026-12-16T20:39:00Z"
+    },
+    {
+      "name": "Kinetica 1 | 2 satellites",
       "provider": "CAS Space",
       "rocket": "Kinetica 1",
-      "pad": "South China Sea (launch location 4)",
-      "orbit": "SSO",
+      "pad": "Yellow Sea (launch location 6)",
+      "orbit": "LEO",
       "status": "Success",
-      "net": "2026-12-01T01:49:00Z"
+      "net": "2026-12-16T03:21:00Z"
+    },
+    {
+      "name": "Electron | Insight In Shining Armor (BlackSky Gen-3 6)",
+      "provider": "Rocket Lab",
+      "rocket": "Electron",
+      "pad": "Rocket Lab Launch Complex 1A",
+      "orbit": "LEO",
+      "status": "Success",
+      "net": "2026-12-14T12:34:00Z"
+    },
+    {
+      "name": "Long March 12 | SatNet LEO Group 31",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 12",
+      "pad": "Commercial LC-2",
+      "orbit": "LEO",
+      "status": "Success",
+      "net": "2026-12-14T07:25:00Z"
     }
   ]
 }

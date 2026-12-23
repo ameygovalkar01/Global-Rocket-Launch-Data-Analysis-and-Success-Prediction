@@ -1,101 +1,101 @@
 {
-  "fetched_at": "2026-12-14T10:22:37Z",
+  "fetched_at": "2026-12-23T12:11:16Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
     {
-      "name": "88213 (2001 AF2",
-      "date": "2026-12-14",
-      "diameter_m": 546,
-      "velocity_kmh": 63818,
-      "miss_km": 28315834,
-      "hazardous": false
-    },
-    {
-      "name": "2016 JH18",
-      "date": "2026-12-14",
-      "diameter_m": 26,
-      "velocity_kmh": 22765,
-      "miss_km": 35342239,
-      "hazardous": false
-    },
-    {
-      "name": "2002 XS90",
-      "date": "2026-12-14",
-      "diameter_m": 118,
-      "velocity_kmh": 67841,
-      "miss_km": 35657513,
-      "hazardous": false
-    },
-    {
-      "name": "2011 CQ1",
-      "date": "2026-12-14",
-      "diameter_m": 2,
-      "velocity_kmh": 50457,
-      "miss_km": 45224824,
-      "hazardous": false
-    },
-    {
-      "name": "2019 AL",
-      "date": "2026-12-14",
+      "name": "2003 YR1",
+      "date": "2026-12-23",
       "diameter_m": 156,
-      "velocity_kmh": 58380,
-      "miss_km": 50036451,
+      "velocity_kmh": 63554,
+      "miss_km": 14178409,
       "hazardous": false
     },
     {
-      "name": "2007 WB5",
-      "date": "2026-12-14",
-      "diameter_m": 648,
-      "velocity_kmh": 108060,
-      "miss_km": 61339192,
-      "hazardous": false
-    },
-    {
-      "name": "2019 AN5",
-      "date": "2026-12-14",
-      "diameter_m": 263,
-      "velocity_kmh": 75401,
-      "miss_km": 64042435,
+      "name": "208023 (1999 AQ10",
+      "date": "2026-12-23",
+      "diameter_m": 337,
+      "velocity_kmh": 22507,
+      "miss_km": 29642573,
       "hazardous": true
     },
     {
-      "name": "2002 QQ40",
-      "date": "2026-12-14",
-      "diameter_m": 218,
-      "velocity_kmh": 71980,
-      "miss_km": 66351590,
-      "hazardous": true
-    },
-    {
-      "name": "2012 MP",
-      "date": "2026-12-14",
-      "diameter_m": 263,
-      "velocity_kmh": 33467,
-      "miss_km": 67096457,
+      "name": "2013 DU",
+      "date": "2026-12-23",
+      "diameter_m": 72,
+      "velocity_kmh": 43632,
+      "miss_km": 33116483,
       "hazardous": false
     },
     {
-      "name": "2019 UJ15",
-      "date": "2026-12-15",
-      "diameter_m": 541,
-      "velocity_kmh": 59398,
-      "miss_km": 11464973,
+      "name": "2016 LC2",
+      "date": "2026-12-23",
+      "diameter_m": 189,
+      "velocity_kmh": 47689,
+      "miss_km": 35156885,
       "hazardous": false
     },
     {
-      "name": "481457 (2006 XD2",
-      "date": "2026-12-15",
-      "diameter_m": 258,
-      "velocity_kmh": 62997,
-      "miss_km": 25866618,
+      "name": "2018 YA3",
+      "date": "2026-12-23",
+      "diameter_m": 117,
+      "velocity_kmh": 19461,
+      "miss_km": 53657896,
+      "hazardous": false
+    },
+    {
+      "name": "2019 WD",
+      "date": "2026-12-23",
+      "diameter_m": 24,
+      "velocity_kmh": 72157,
+      "miss_km": 54766874,
+      "hazardous": false
+    },
+    {
+      "name": "2014 MR67",
+      "date": "2026-12-23",
+      "diameter_m": 118,
+      "velocity_kmh": 48100,
+      "miss_km": 55888050,
+      "hazardous": false
+    },
+    {
+      "name": "2016 SH35",
+      "date": "2026-12-23",
+      "diameter_m": 45,
+      "velocity_kmh": 21832,
+      "miss_km": 73128324,
+      "hazardous": false
+    },
+    {
+      "name": "33342 (1998 WT24",
+      "date": "2026-12-24",
+      "diameter_m": 1070,
+      "velocity_kmh": 43858,
+      "miss_km": 15143237,
       "hazardous": true
     },
     {
-      "name": "2011 YL63",
-      "date": "2026-12-15",
-      "diameter_m": 283,
-      "velocity_kmh": 130702,
-      "miss_km": 35212300,
+      "name": "2016 BU",
+      "date": "2026-12-24",
+      "diameter_m": 20,
+      "velocity_kmh": 29445,
+      "miss_km": 19110801,
+      "hazardous": false
+    },
+    {
+      "name": "2017 WJ16",
+      "date": "2026-12-24",
+      "diameter_m": 55,
+      "velocity_kmh": 30712,
+      "miss_km": 21248432,
+      "hazardous": false
+    },
+    {
+      "name": "2015 BF511",
+      "date": "2026-12-24",
+      "diameter_m": 42,
+      "velocity_kmh": 19274,
+      "miss_km": 59118345,
       "hazardous": false
     }
   ]
