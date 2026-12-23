@@ -61,6 +61,12 @@ def utc_iso(dt: datetime | None = None) -> str:
 
 
 def make_meta(source: str, fetched_at: str | None = None, age_seconds: int = 0, note: str = "") -> dict[str, Any]:
+    """Create a meta dict including the source for X-Data-Source response header.
+
+    Returns a dict with keys: source, fetched_at, age_seconds, note.
+    The caller is responsible for propagating the "source" value as the
+    X-Data-Source response header via the logging/middleware layer.
+    """
     return {
         "source": source,
         "fetched_at": fetched_at or utc_iso(),

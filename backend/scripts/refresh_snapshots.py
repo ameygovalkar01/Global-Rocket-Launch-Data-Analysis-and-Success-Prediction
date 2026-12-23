@@ -1,9 +1,9 @@
-"""Refresh external API snapshots in data/snapshots/ and print one raw sample record per API."""
+"""Refresh external API snapshots in data/snapshots/ and log one raw sample record per API."""
 from __future__ import annotations
 
 import asyncio
 import json
-import sys
+import logging
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]  # repo root from backend/scripts/
@@ -27,6 +27,8 @@ from backend.services.api_client import (
     write_disk_snapshot,
 )
 
+logger = logging.getLogger("refresh_snapshots")
+
 
 async def _print_one_raw_record(label: str, url: str, params: dict | None = None) -> None:
     try:
@@ -41,21 +43,21 @@ async def _print_one_raw_record(label: str, url: str, params: dict | None = None
         else:
             sample = raw
         keys = list(sample.keys())[:10] if isinstance(sample, dict) else type(sample).__name__
-        print(f"[RAW OK] {label}: keys={keys}")
+        logger.info("[RAW OK] %s: keys=%s", label, keys)
     except Exception as exc:
-        print(f"[RAW ERR] {label}: {type(exc).__name__}: {exc}")
+        logger.error("[RAW ERR] %s: %s: %s", label, type(exc).__name__, exc)
 
 
 async def main() -> None:
     DATA_SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
-    print("=== Inspecting one raw record per external API ===")
+    logger.info("=== Inspecting one raw record per external API ===")
     await _print_one_raw_record("ISS position", "https://api.wheretheiss.at/v1/satellites/25544")
     await _print_one_raw_record("LL2 upcoming", "https://ll.thespacedevs.com/2.3.0/launches/upcoming/", {"limit": 1, "mode": "normal"})
     await _print_one_raw_record("LL2 previous", "https://ll.thespacedevs.com/2.3.0/launches/previous/", {"limit": 1, "mode": "normal"})
     await _print_one_raw_record("NASA APOD", "https://api.nasa.gov/planetary/apod", {"api_key": NASA_API_KEY})
     await _print_one_raw_record("SpaceX rockets", "https://api.spacexdata.com/v4/rockets")
     await _print_one_raw_record("ISS crew", "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json")
-    print("\n=== Saving normalized snapshots to data/snapshots/ ===")
+    logger.info("\n=== Saving normalized snapshots to data/snapshots/ ===")
     jobs = [
         ("launches_upcoming", fetch_upcoming_launches),
         ("launches_recent", fetch_recent_launches),
@@ -73,12 +75,12 @@ async def main() -> None:
         src = res["meta"]["source"]
         if res["data"] is not None:
             if name == "iss_crew" and not (isinstance(res["data"], dict) and res["data"].get("names")):
-                print(f"  {name:20s} -> skipped empty crew snapshot")
+                logger.info("  %s20s -> skipped empty crew snapshot", name)
                 continue
             path = DATA_SNAPSHOTS_DIR / f"{name}.json"
             if not path.exists():
                 write_disk_snapshot(name, res["data"], utc_iso(), "Fallback snapshot")
-        print(f"  {name:20s} -> source={src} ({res['meta'].get('note', '')})")
+        logger.info("  %s20s -> source=%s (%s)", name, src, res["meta"].get("note", ""))
 
 
 if __name__ == "__main__":

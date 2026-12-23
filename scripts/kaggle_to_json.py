@@ -6,7 +6,10 @@ Works with the common "All Space Missions from 1957" layout (Company Name, Locat
 and tries a few alternative column names. A launch counts as a failure for any status other than "Success"
 (partial and prelaunch failures included, same rule as the model)."""
 import csv, json, re, sys, pathlib
+import logging
 from datetime import datetime
+
+logger = logging.getLogger("kaggle_to_json")
 
 src = pathlib.Path(sys.argv[1])
 out = pathlib.Path(__file__).resolve().parent.parent / 'frontend' / 'data' / 'kaggle' / 'launches.json'
@@ -47,4 +50,4 @@ with open(src, newline='', encoding='utf-8-sig') as fh:
 
 rows.sort(key=lambda x: x[0])
 json.dump({'note': f'Converted from {src.name}', 'cols': ['date', 'org', 'rocket', 'site', 'country', 'failed'], 'rows': rows}, open(out, 'w'), separators=(',', ':'))
-print(f'{len(rows)} launches -> {out}')
+logger.info("%d launches -> %s", len(rows), out)

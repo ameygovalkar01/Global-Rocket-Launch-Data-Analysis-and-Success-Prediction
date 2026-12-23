@@ -24,6 +24,7 @@ Pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0
 python-dotenv==1.2.4
+structlog==26.1.0
 PyYAML==6.0.4
 scikit-learn==1.9.1
 scipy==1.18.1

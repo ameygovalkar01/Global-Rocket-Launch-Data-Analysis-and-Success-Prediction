@@ -32,7 +32,9 @@ def get(url):
             return json.load(urllib.request.urlopen(req, timeout=30))
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                print('rate limit hit, waiting 5 min ...'); time.sleep(300); continue
+                logger.warning("rate limit hit, waiting 5 min ...")
+                time.sleep(300)
+                continue
             raise
 
 old = json.load(open(path)) if path.exists() else {'cols': ['date', 'org', 'rocket', 'site', 'country', 'failed'], 'rows': []}
@@ -53,7 +55,7 @@ while url:
             continue
         rows.append([l['net'][:10], ORG.get(prov, prov), rocket, pad.get('name') or 'Unknown', CTRY.get(cc, cc or 'Unknown'), 0 if st == 'Launch Successful' else 1])
         n += 1
-    print(f'{n} launches so far')
+    logger.info("%d launches so far", n)
     url = page.get('next')
     if url: time.sleep(5)       # be gentle; the 15/hour limit is enforced with the 429 wait above
 
@@ -61,4 +63,4 @@ rows.sort(key=lambda r: r[0])
 old.update(rows=rows, note=(old.get('note', '') + f' | extended from Launch Library 2 since {a.start}').strip(' |'))
 path.parent.mkdir(parents=True, exist_ok=True)
 json.dump(old, open(path, 'w'), separators=(',', ':'))
-print(f'{len(rows)} rows total, latest {rows[-1][0]}; sample new row: {rows[-1]}')
+logger.info("%d rows total, latest %s; sample new row: %s", len(rows), rows[-1][0], rows[-1])

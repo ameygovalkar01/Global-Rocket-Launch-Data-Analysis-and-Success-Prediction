@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from datetime import date
 from typing import Any
 
@@ -33,6 +34,8 @@ from backend.ml.features import (
     build_inference_state,
     build_training_features,
 )
+
+logger = logging.getLogger("train")
 
 
 def _downsample_curve(xs: np.ndarray, ys: np.ndarray, max_points: int = 80) -> tuple[list[float], list[float]]:
@@ -299,8 +302,21 @@ def train_and_save() -> dict[str, Any]:
 if __name__ == "__main__":
     result = train_and_save()
     cmp_info = result["comparison"]
-    print(f"WITH year:    {cmp_info['with_year']}")
-    print(f"WITHOUT year: {cmp_info['without_year']}")
-    print(f"Chosen (include_year={result['meta']['include_year']}): {result['meta']['best_model']} on {result['meta']['rows_total']} rows")
+    logger.info("WITH year:    %s", cmp_info["with_year"])
+    logger.info("WITHOUT year: %s", cmp_info["without_year"])
+    logger.info(
+        "Chosen (include_year=%s): %s on %s rows",
+        result["meta"]["include_year"],
+        result["meta"]["best_model"],
+        result["meta"]["rows_total"],
+    )
     for row in result["metrics"]:
-        print(f"  {row['model']:26s} P={row['precision']:.3f} R={row['recall']:.3f} F1={row['f1']:.3f} ROC={row['roc_auc']:.3f} PR={row['pr_auc']:.3f}")
+        logger.info(
+            "  %-26s P=%.3f R=%.3f F1=%.3f ROC=%.3f PR=%.3f",
+            row["model"],
+            row["precision"],
+            row["recall"],
+            row["f1"],
+            row["roc_auc"],
+            row["pr_auc"],
+        )
