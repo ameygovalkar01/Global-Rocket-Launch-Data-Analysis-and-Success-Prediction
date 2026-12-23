@@ -424,28 +424,45 @@ async def fetch_next_launch() -> dict[str, Any]:
     items = res.get("data") or []
     ordered = sorted(items, key=lambda x: x.get("net", ""))
     return {"data": ordered[0] if ordered else None, "meta": res["meta"]}
+_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+
+
+def _pick_image_url(payload: dict[str, Any]) -> str:
+    for key in ("hdurl", "url", "thumbnail_url"):
+        val = str(payload.get(key) or "").split("?")[0]
+        if val.startswith("https://") and val.lower().endswith(_IMAGE_EXTS):
+            return str(payload[key])
+    return ""
 
 
 async def fetch_nasa_apod() -> dict[str, Any]:
     async def _fetch() -> dict[str, Any]:
         try:
-            payload = await _get_json(
-                "https://api.nasa.gov/planetary/apod",
-                {"api_key": NASA_API_KEY, "thumbs": "true"},
+            raw = await _get_json(
+                "https://science.nasa.gov/wp-json/wp/v2/apod-basic",
                 timeout=httpx.Timeout(4.0, connect=3.0),
             )
-            url = payload.get("url") or ""
-            if payload.get("media_type") != "image":
-                url = payload.get("thumbnail_url") or url
-            if url:
+            payload = raw[0] if isinstance(raw, list) and raw else (raw if isinstance(raw, dict) else {})
+            media_type = str(payload.get("media_type") or "image").lower()
+            raw_url = str(payload.get("url") or "")
+            thumb_url = str(payload.get("thumbnail_url") or "")
+            img_url = _pick_image_url(payload) if media_type == "image" else thumb_url
+            video_url = raw_url if media_type == "video" else ""
+            raw_expl = str(payload.get("explanation") or "")
+            clean_expl = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_expl)).strip()
+
+            if img_url or video_url:
                 return {
                     "title": str(payload.get("title") or "Astronomy Picture of the Day"),
                     "date": str(payload.get("date") or date.today().isoformat()),
-                    "url": str(url),
-                    "explanation": str(payload.get("explanation") or ""),
+                    "url": img_url,
+                    "media_type": media_type,
+                    "video_url": video_url,
+                    "explanation": clean_expl,
                 }
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[nasa_apod] primary fetch failed: {type(exc).__name__}: {exc}")
+
 
         # Fallback 1: Official NASA Image of the Day RSS feed (current, up-to-date images, no key required)
         try:
