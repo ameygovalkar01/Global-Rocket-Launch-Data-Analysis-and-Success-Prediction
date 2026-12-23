@@ -21,8 +21,22 @@ PAGES.today = async m => {
   </section>`;
   const [a, s, f, c] = await Promise.all([api('/nasa/apod'), api('/nasa/asteroids'), api('/nasa/flares'), api('/iss/crew')]);
   setBadge('a', a.meta); setBadge('s', s.meta); setBadge('f', f.meta);
-  if (a.data) { const u = /^https:\/\//.test(a.data.url || '') ? a.data.url : ''; $('#a-date').textContent = a.data.date || ''; $('#a-title').textContent = a.data.title || 'Astronomy Picture of the Day';
-    $('#apod').innerHTML = `<div class="flex flex-col gap-gutter-md">${u ? `<img alt="${esc(a.data.title)}" src="${esc(u)}" referrerpolicy="no-referrer" class="w-full h-64 object-cover rounded-md border border-outline-variant" onerror="this.outerHTML='<div class=&quot;w-full h-64 rounded-md border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant font-mono text-mono-sm&quot;>Image unavailable</div>'">` : `<div class="w-full h-64 rounded-md border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant font-mono text-mono-sm">Image unavailable</div>`}<p class="font-body text-body-md text-on-surface-variant text-pretty">${esc(a.data.explanation)}</p></div>` } else $('#apod').innerHTML = unavailable();
+    if (a.data) {
+    const u = /^https:\/\//.test(a.data.url || '') ? a.data.url : '';
+    const isVid = a.data.media_type === 'video';
+    const v = /^https:\/\//.test(a.data.video_url || '') ? a.data.video_url : '';
+    const mediaHtml = u
+      ? (isVid && v
+          ? `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer" class="relative block"><img alt="${esc(a.data.title)}" src="${esc(u)}" referrerpolicy="no-referrer" class="w-full h-64 object-cover rounded-md border border-outline-variant"><span class="absolute bottom-2 right-2 px-2.5 py-1 rounded bg-black/75 text-white font-mono text-mono-sm">▶ Watch Video</span></a>`
+          : `<img alt="${esc(a.data.title)}" src="${esc(u)}" referrerpolicy="no-referrer" class="w-full h-64 object-cover rounded-md border border-outline-variant" onerror="this.outerHTML='<div class=&quot;w-full h-64 rounded-md border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant font-mono text-mono-sm&quot;>Image unavailable</div>'">`)
+      : (isVid && v
+          ? `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer" class="w-full h-64 rounded-md border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant font-mono text-mono-sm hover:underline">▶ Watch NASA Video ↗</a>`
+          : `<div class="w-full h-64 rounded-md border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant font-mono text-mono-sm">Image unavailable</div>`);
+    $('#a-date').textContent = a.data.date || '';
+    $('#a-title').textContent = a.data.title || 'Astronomy Picture of the Day';
+    $('#apod').innerHTML = `<div class="flex flex-col gap-gutter-md">${mediaHtml}<p class="font-body text-body-md text-on-surface-variant text-pretty">${esc(a.data.explanation)}</p></div>`;
+  } else $('#apod').innerHTML = unavailable();
+
   $('#as').innerHTML = s.data ? table([['Name', x => `<span class="text-on-surface">${esc(x.name)}</span>`], ['Date', x => esc(x.date)], ['Size', x => x.diameter_m + ' m', 'r'], ['Speed', x => num(x.velocity_kmh) + ' km/h', 'r'], ['Miss distance', x => num(x.miss_km) + ' km', 'r'], ['', x => x.hazardous ? '<span class="px-2 py-0.5 rounded-full bg-surface-container border border-error/50 text-error">Hazardous</span>' : '<span class="text-on-surface-variant">Safe</span>']], s.data) : unavailable();
   $('#fl').innerHTML = f.data ? (f.data.length ? f.data.map(x => { const k = String(x.class)[0], cl = k === 'X' ? 'border-error/50 text-error' : k === 'M' ? 'border-warning/50 text-warning' : 'border-outline text-on-surface-variant'; return `<div class="p-3 rounded-DEFAULT bg-surface-container/70 border border-outline-variant flex items-center justify-between gap-3 font-mono text-mono-sm"><div class="min-w-0"><div class="text-on-surface truncate">${x.region ? esc(x.region) + ' • ' : ''}Peak ${esc(utc(x.net))}</div></div><span class="px-2.5 py-0.5 rounded-full bg-surface-container border ${cl} shrink-0">${esc(x.class)}</span></div>` }).join('') : emptyState('No flares recorded in this period')) : unavailable();
   if (c.data) { $('#crew').textContent = `${c.data.count} Crew Aboard`; $('#names').textContent = (c.data.names || []).join(' • ') } else $('#crew').textContent = 'Crew unknown';
