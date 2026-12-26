@@ -417,6 +417,8 @@ class SpaceXLaunchesData(BaseModel):
     success: list[int]
     failure: list[int]
     pads: list[SpaceXPad]
+    kpis: dict[str, Any] | None = None
+    recent: list[dict[str, Any]] | None = None
 
 
 class SpaceXLaunchesResponse(ApiResponse):

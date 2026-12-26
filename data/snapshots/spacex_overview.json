@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-09T10:42:37Z",
-  "note": "Fallback snapshot",
+  "fetched_at": "2026-12-26T16:33:03Z",
+  "note": "Computed from launches_clean.csv through 2026",
   "data": [
     {
       "name": "Falcon 1",
@@ -16,7 +16,7 @@
       "mass_kg": 549054,
       "stages": 2,
       "first_flight": "2010-06-04",
-      "success_rate": 0.99
+      "success_rate": 0.9972
     },
     {
       "name": "Falcon Heavy",
@@ -25,6 +25,14 @@
       "stages": 2,
       "first_flight": "2018-02-06",
       "success_rate": 1.0
+    },
+    {
+      "name": "Starship",
+      "height_m": 121,
+      "mass_kg": 5000000,
+      "stages": 2,
+      "first_flight": "2023-04-20",
+      "success_rate": 0.8462
     }
   ]
 }

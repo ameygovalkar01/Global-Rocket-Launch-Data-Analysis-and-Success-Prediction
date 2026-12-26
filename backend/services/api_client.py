@@ -718,89 +718,162 @@ async def fetch_iss_crew() -> dict[str, Any]:
     ))
 
 
-async def fetch_spacex_overview(force_refresh: bool = False) -> dict[str, Any]:
-    async def _fetch() -> list[dict[str, Any]]:
-        rockets = await _get_json("https://api.spacexdata.com/v4/rockets")
-        rows = []
-        for r in rockets or []:
-            name = r.get("name") or ""
-            if name not in {"Falcon 1", "Falcon 9", "Falcon Heavy"}:
-                continue
-            rows.append(
-                {
-                    "name": name,
-                    "height_m": (r.get("height") or {}).get("meters"),
-                    "mass_kg": (r.get("mass") or {}).get("kg"),
-                    "stages": r.get("stages"),
-                    "first_flight": r.get("first_flight") or "",
-                    "success_rate": round(float(r.get("success_rate_pct") or 0) / 100.0, 4),
-                }
-            )
-        rows.sort(key=lambda x: x.get("first_flight") or "")
-        return rows
 
-    return await call_external(ExternalCallSpec(
-        cache_key="spacex_overview",
-        sample_key="/spacex/overview",
-        source_id="spacex",
-        source_name="SpaceX API",
-        limit_desc="Static snapshot (archive)",
-        ttl_seconds=86400,
-        guard_key="spacex",
-        fetcher=_fetch,
-        live_mode="snapshot",
-        snapshot_only=not force_refresh,
-    ))
+# --- Auto-recomputing SpaceX CSV cache (Option 1) ---
+_SPACEX_CSV_CACHE: dict[str, Any] = {"mtime_ns": None, "overview": None, "launches": None}
+
+_SPACEX_SPECS = {
+    "Falcon 1":     {"height_m": 22.25, "mass_kg": 30146,   "stages": 2, "first_flight": "2006-03-24"},
+    "Falcon 9":     {"height_m": 70,    "mass_kg": 549054,  "stages": 2, "first_flight": "2010-06-04"},
+    "Falcon Heavy": {"height_m": 70,    "mass_kg": 1420788, "stages": 2, "first_flight": "2018-02-06"},
+    "Starship":     {"height_m": 121,   "mass_kg": 5000000, "stages": 2, "first_flight": "2023-04-20"},
+}
+
+_SPACEX_PAD_MAP = {
+    "Cape Canaveral Air Station": "CCSFS SLC-40",
+    "South Base": "Vandenberg SLC-4E",
+    "NASA John F. Kennedy Space Center": "KSC LC-39A",
+    "South Vandenberg AFB": "Vandenberg (South)",
+    "US Army Kwajalein Atoll (USAKA)": "Kwajalein (Omelek)",
+}
+
+
+def _compute_spacex_from_csv() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    import csv
+    from pathlib import Path
+
+    csv_path = Path("data/launches_clean.csv")
+    mtime_ns = csv_path.stat().st_mtime_ns
+    if (
+        _SPACEX_CSV_CACHE["mtime_ns"] == mtime_ns
+        and _SPACEX_CSV_CACHE["overview"] is not None
+        and _SPACEX_CSV_CACHE["launches"] is not None
+    ):
+        return _SPACEX_CSV_CACHE["overview"], _SPACEX_CSV_CACHE["launches"]
+
+    by_year_ok: dict[int, int] = defaultdict(int)
+    by_year_fail: dict[int, int] = defaultdict(int)
+    by_year_total: dict[int, int] = defaultdict(int)
+    pad_counts: dict[str, int] = defaultdict(int)
+    rocket_total: dict[str, int] = defaultdict(int)
+    rocket_ok: dict[str, int] = defaultdict(int)
+    rows: list[dict[str, Any]] = []
+
+    with csv_path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            org = (row.get("organisation") or "").strip().upper()
+            parent = (row.get("parent_org") or "").lower()
+            if org != "SPX" and "spacex" not in parent:
+                continue
+
+            yr_str = (row.get("year") or "").strip()
+            if not yr_str.isdigit():
+                continue
+            yr = int(yr_str)
+            failed = (row.get("failed") or "0").strip() == "1"
+
+            by_year_total[yr] += 1
+            if failed:
+                by_year_fail[yr] += 1
+            else:
+                by_year_ok[yr] += 1
+
+            site_raw = (row.get("site_name") or row.get("site_code") or "Unknown").strip()
+            site_short = site_raw.split(",")[0].strip() if "," in site_raw else site_raw
+            site_clean = _SPACEX_PAD_MAP.get(site_short, site_short)
+            pad_counts[site_clean] += 1
+
+            rocket = (row.get("rocket") or "").strip()
+            r_low = rocket.lower()
+            if "falcon heavy" in r_low:
+                fam = "Falcon Heavy"
+            elif "falcon 9" in r_low:
+                fam = "Falcon 9"
+            elif "falcon 1" in r_low:
+                fam = "Falcon 1"
+            elif "starship" in r_low:
+                fam = "Starship"
+            else:
+                fam = rocket
+            if fam in _SPACEX_SPECS:
+                rocket_total[fam] += 1
+                if not failed:
+                    rocket_ok[fam] += 1
+
+            rows.append({
+                "date": (row.get("date") or "").strip(),
+                "rocket": rocket,
+                "tag": (row.get("launch_tag") or row.get("mission") or "").strip(),
+                "pad": site_clean,
+                "failed": failed,
+            })
+
+    overview_rows = []
+    for name, spec in _SPACEX_SPECS.items():
+        if rocket_total[name] == 0:
+            continue
+        overview_rows.append({
+            "name": name,
+            "height_m": spec["height_m"],
+            "mass_kg": spec["mass_kg"],
+            "stages": spec["stages"],
+            "first_flight": spec["first_flight"],
+            "success_rate": round(rocket_ok[name] / rocket_total[name], 4),
+        })
+    overview_rows.sort(key=lambda x: x["first_flight"])
+
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    total = len(rows)
+    ok_count = sum(by_year_ok.values())
+    all_years = sorted(set(by_year_ok) | set(by_year_fail))
+    peak_yr, peak_cnt = max(by_year_total.items(), key=lambda kv: kv[1]) if by_year_total else (2026, 0)
+
+    launches_data = {
+        "years": all_years,
+        "success": [by_year_ok[y] for y in all_years],
+        "failure": [by_year_fail[y] for y in all_years],
+        "pads": [
+            {"pad": k, "launches": v}
+            for k, v in sorted(pad_counts.items(), key=lambda kv: kv[1], reverse=True)
+        ],
+        "kpis": {
+            "total": total,
+            "success_rate": round(ok_count / total, 4) if total else 0,
+            "peak_year": peak_yr,
+            "peak_count": peak_cnt,
+            "launches_2026": by_year_total.get(2026, 0),
+        },
+        "recent": rows[:12],
+    }
+
+    _SPACEX_CSV_CACHE["mtime_ns"] = mtime_ns
+    _SPACEX_CSV_CACHE["overview"] = overview_rows
+    _SPACEX_CSV_CACHE["launches"] = launches_data
+    return overview_rows, launches_data
+
+
+def _spacex_meta(source_name: str = "launches_clean.csv") -> dict[str, Any]:
+    from datetime import datetime, timezone
+    return {
+        "source": "live",
+        "source_name": source_name,
+        "mode": "live",
+        "cached": False,
+        "stale": False,
+        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "age_seconds": 0,
+        "note": "Auto-computed from launches_clean.csv",
+    }
+
+
+async def fetch_spacex_overview(force_refresh: bool = False) -> dict[str, Any]:
+    overview, _ = _compute_spacex_from_csv()
+    return {"data": overview, "meta": _spacex_meta()}
 
 
 async def fetch_spacex_launches(force_refresh: bool = False) -> dict[str, Any]:
-    async def _fetch() -> dict[str, Any]:
-        launches = await _get_json("https://api.spacexdata.com/v4/launches")
-        pads_raw = await _get_json("https://api.spacexdata.com/v4/launchpads")
-        pad_names = {p["id"]: p.get("name") or p.get("full_name") or "Unknown" for p in pads_raw or []}
-
-        by_year_ok: dict[int, int] = defaultdict(int)
-        by_year_fail: dict[int, int] = defaultdict(int)
-        pad_counts: dict[str, int] = defaultdict(int)
-
-        for l in launches or []:
-            if l.get("upcoming"):
-                continue
-            date_utc = l.get("date_utc") or ""
-            if len(date_utc) < 4:
-                continue
-            yr = int(date_utc[:4])
-            if l.get("success") is True:
-                by_year_ok[yr] += 1
-            elif l.get("success") is False:
-                by_year_fail[yr] += 1
-            pad_id = l.get("launchpad")
-            if pad_id in pad_names:
-                pad_counts[pad_names[pad_id]] += 1
-
-        all_years = sorted(set(by_year_ok) | set(by_year_fail))
-        return {
-            "years": all_years,
-            "success": [by_year_ok[y] for y in all_years],
-            "failure": [by_year_fail[y] for y in all_years],
-            "pads": [
-                {"pad": k, "launches": v}
-                for k, v in sorted(pad_counts.items(), key=lambda kv: kv[1], reverse=True)
-            ],
-        }
-
-    return await call_external(ExternalCallSpec(
-        cache_key="spacex_launches",
-        sample_key="/spacex/launches",
-        source_id="spacex",
-        source_name="SpaceX API",
-        limit_desc="Static snapshot (archive)",
-        ttl_seconds=86400,
-        guard_key="spacex",
-        fetcher=_fetch,
-        live_mode="snapshot",
-        snapshot_only=not force_refresh,
-    ))
+    _, launches = _compute_spacex_from_csv()
+    return {"data": launches, "meta": _spacex_meta()}
 
 
 async def fetch_spacex_landings(force_refresh: bool = False) -> dict[str, Any]:
