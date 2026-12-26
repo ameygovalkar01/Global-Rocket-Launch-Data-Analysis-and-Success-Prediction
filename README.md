@@ -61,7 +61,7 @@ Launch analytics projects usually break in one of two ways:
 - **Features**: 8 strictly past-only, leak-free features (Laplace-smoothed)
 - **Target**: Failure = positive class (partial + prelaunch failures included)
 - **Split**: Chronological 80/20 (train: 5,974 rows, test: 1,494 rows)
-- **Metrics (test set)**: PR-AUC **0.354**, ROC-AUC **0.874**, F1 **0.446**
+- **Metrics (test set)**: PR-AUC **0.3655**, ROC-AUC **0.8838**, F1 **0.4593**
 
 ### 🔄 Phase 3.1 Automated Ingestion Pipeline
 - **`backend/scripts/ingest_launches.py`** — Core ingest script. Reads LL2 snapshots, maps via `backend.data.aliases`, resolves ambiguous providers/rockets/pads, writes mapped launches to `launches_clean.csv` and rejected entries to `ingest_rejects.csv`. Default dry-run mode lists changes without modifying files.
@@ -85,14 +85,85 @@ python -m backend.scripts.ingest_launches
 python -m backend.scripts.ingest_launches --apply
 ```
 
-### 🤖 Model & Evaluation
+---
 
-#### Training Pipeline (`backend/ml/train.py`)
+## 🎯 Why This Exists (expanded)
+
+Launch analytics projects usually break in one of two ways:
+
+| Problem | This Project's Solution |
+|---------|------------------------|
+| **Future schedules pollute historical rates** | Strict separation: `data/launches_clean.csv` = **completed missions only** (7,486 rows, 1957–2026), with live upstream data handled separately |
+| **Browsers hammer free APIs → 429 errors** | Server-side **TTLCache + RateLimiter + CircuitBreaker** with disk snapshot fallbacks |
+
+---
+
+## How the Model Is Evaluated (Plain English)
+
+- **Chronological 80/20 split**: The model trains on launches from 1957 up to 2020 (the first ~80% by date), and tests on the newest ~20% — launches from 2021–2026. This means a 1957 launch never grades the model, and a 2026 launch never leaks into training. This simulates real-world deployment: you'd train on historical data and then predict on future missions.
+
+- **4-fold TimeSeriesSplit CV inside training**: Within the 5,974 training launches, the cross-validation loop holds out 4 different 20% chunks sequentially. Each fold both trains and validates, so the model is never evaluated on data it's "seen" in that fold. The best threshold (0.525) is selected from these validation folds to maximize F1 score.
+
+- **Why PR-AUC is the primary metric**: Only about 3.8% of modern launches fail (partial or prelaunch). With such an imbalanced dataset, raw accuracy is misleading — a model that just says "success" for every launch would be 96% accurate but completely useless. PR-AUC evaluates performance specifically on the positive (failure) class across all possible thresholds, making it the right metric for this imbalanced failure-prediction problem.
+
+---
+
+## ✨ Key Features (continued)
+
+### 📈 Historical Archive (`data/launches_clean.csv`)
+- **7,486** completed orbital/deep-space launches (1957-10-04 → 2026-12-26)
+- **508 failures** (6.79% failure rate)
+- **72 unique `parent_org` entries** via GCAT groupings
+- **0 rejected final-status launches** in `data/ingest_rejects.csv`
+- **22 countries** with flag resolution
+
+### 🛰️ Live Telemetry (7 External APIs)
+| Source | Endpoints | Fallback |
+|--------|-----------|----------|
+| Launch Library 2 v2.3.0 | Upcoming, Recent, Next | `data/snapshots/launches_*.json` |
+| NASA APOD / NeoWs / DONKI | APOD, Asteroids, Flares | `data/snapshots/nasa_*.json` |
+| ISS Position & Crew | Live orbit + crew roster | `data/snapshots/iss_*.json` |
+| SpaceX v4 (archived) | Rockets, Launches, Landings | `data/snapshots/spacex_*.json` |
+
+### 🤖 ML Failure-Risk Classifier
+- **Algorithm**: Random Forest (selected via TimeSeriesSplit CV)
+- **Features**: 8 strictly past-only, leak-free features (Laplace-smoothed)
+- **Target**: Failure = positive class (partial + prelaunch failures included)
+- **Split**: Chronological 80/20 (train: 5,974 rows, test: 1,494 rows)
+- **Metrics (test set)**: PR-AUC **0.3655**, ROC-AUC **0.8838**, F1 **0.4593**
+
+### 🔄 Phase 3.1 Automated Ingestion Pipeline
+- **`backend/scripts/ingest_launches.py`** — Core ingest script. Reads LL2 snapshots, maps via `backend.data.aliases`, resolves ambiguous providers/rockets/pads, writes mapped launches to `launches_clean.csv` and rejected entries to `ingest_rejects.csv`. Default dry-run mode lists changes without modifying files.
+- **`backend/data/aliases.py`** — Shared name-mapping layer: `map_provider()`, `map_rocket()`, `map_pad()`, `map_status()`, and `normalize_name()`. Contains disambiguation tables for Rocket Lab (`RLABN`/`RLAB`), CASC (`CALT`/`SAST`), Soviet/Russian forces (`GKLS`), and Yellow Sea (`ECS`).
+- **`backend/scripts/report_unmapped.py`** — Diagnostic tool that scans snapshot LL2 data and reports every provider/rocket/pad/status value that the alias layer cannot map, grouped by field with counts.
+- **`.github/workflows/ingest-launches.yml`** — GitHub Actions workflow triggered manually or Mondays at 06:00 UTC. Runs `python -m backend.scripts.ingest_launches --apply` to persist mapped launches.
+
+**How LL2 launches are mapped to GCAT standards:**
+- **Rocket Lab**: `RLABN` (Mahia, NZ) or `RLABU` (MARS, US) grouped under `Rocket Lab (USA/NZ)`
+- **CASC**: `CALT`/`SAST` grouped under `CASC (China)`
+- **Soviet / Russian military**: `GKLS` code groups all Soviet/Russian military space forces
+- **Yellow Sea / East China Sea**: `ECS` code for launch zone
+- Optional `orbit` handling in `backend/schemas.py`
+
+**How to run ingestion manually:**
+```bash
+# Dry-run: preview what would be written (default mode)
+python -m backend.scripts.ingest_launches
+
+# Apply: actually write to data/launches_clean.csv and data/ingest_rejects.csv
+python -m backend.scripts.ingest_launches --apply
+```
+
+---
+
+## 🤖 Model & Evaluation
+
+### Training Pipeline (`backend/ml/train.py`)
 - **Split**: Chronological 80/20 on `date` (train: 5,974 rows, test: 1,494 rows)
 - **CV**: 4-fold `TimeSeriesSplit` maximizing failure-class PR-AUC
 - **Threshold**: Tuned on validation folds for max F1 (selected: **0.525**)
 
-#### Leak-Free Features (8 past-only)
+### Leak-Free Features (8 past-only)
 | Feature | Description | Smoothing |
 |---------|-------------|-----------|
 | `org_recent_rate_10` | Org's last 10 launches success rate | Laplace k=5.0 |
@@ -106,15 +177,15 @@ python -m backend.scripts.ingest_launches --apply
 
 > `include_year=False` beat `include_year=True` on both PR-AUC and ROC-AUC. See [DECISIONS.md](docs/DECISIONS.md).
 
-#### Test-Set Metrics (Failure = Positive Class)
+### Test-Set Metrics (Failure = Positive Class)
 | Model / Baseline | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |------------------|-----------|--------|-----|---------|--------|
-| Baseline: always success | 0.000 | 0.000 | 0.000 | 0.500 | 0.038 |
-| Baseline: low org rate | 0.328 | 0.351 | 0.339 | 0.846 | 0.259 |
-| Logistic Regression | 0.281 | **0.597** | 0.382 | 0.885 | 0.257 |
-| **Random Forest (selected)** | 0.378 | 0.544 | **0.446** | 0.874 | **0.354** |
-| XGBoost | **0.426** | 0.404 | 0.414 | 0.847 | 0.310 |
-| Soft-voting ensemble | 0.395 | 0.561 | 0.464 | **0.886** | 0.333 |
+| Baseline: always success | 0.000 | 0.000 | 0.000 | 0.500 | 0.0381 |
+| Baseline: low org rate | 0.3279 | 0.3509 | 0.3390 | 0.8472 | 0.2594 |
+| Logistic Regression | 0.2787 | **0.5965** | 0.3799 | 0.8855 | 0.2587 |
+| **Random Forest (selected)** | 0.3974 | 0.5439 | **0.4593** | 0.8838 | **0.3655** |
+| XGBoost | **0.3898** | 0.4035 | 0.3966 | 0.8393 | 0.3134 |
+| Soft-voting ensemble | 0.3596 | 0.5614 | 0.4384 | **0.8869** | 0.3354 |
 
 **Confusion Matrix** (threshold 0.525): `TN=1386`, `FP=51`, `FN=26`, `TP=31` (1,494 test launches)
 
@@ -131,8 +202,8 @@ python -m backend.scripts.ingest_launches --apply
 ## 🚀 Quickstart
 
 ```bash
-# 1. Clone & setup
-git clone https://github.com/ameymanali/launch-analytics.git
+# 1. Clone &setup
+git clone https://github.com/ameygovalkar01/Global-Rocket-Launch-Data-Analysis-and-Success-Prediction.git
 cd launch-analytics
 
 # 2. Virtual environment
@@ -159,15 +230,6 @@ python -m backend.ml.train
 
 # Refresh disk snapshots from upstream APIs
 python backend/scripts/refresh_snapshots.py
-```
-
-### Phase 3.1 Ingestion
-```bash
-# Dry-run: preview what would be written
-python -m backend.scripts.ingest_launches
-
-# Apply: actually write to data/launches_clean.csv and data/ingest_rejects.csv
-python -m backend.scripts.ingest_launches --apply
 ```
 
 ---
