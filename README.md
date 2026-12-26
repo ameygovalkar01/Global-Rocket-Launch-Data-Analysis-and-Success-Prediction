@@ -4,7 +4,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.109%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=white)](https://render.com)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-19%20passing-brightgreen)](backend/tests)
+[![Tests](https://img.shields.io/badge/Tests-67%20passing-brightgreen)](backend/tests)
 
 > **Historical orbital launch explorer (1957–2026)**, **failure-risk classifier**, and **rate-guarded live space telemetry proxy** — all in a single FastAPI deployment with zero database.
 
@@ -12,12 +12,12 @@
 
 ## 🌐 Live Demo
 
-**🔗 [https://global-rocket-launch-data-analysis-and.onrender.com](https://global-rocket-launch-data-analysis-and.onrender.com)**
+**🔗** [https://global-rocket-launch-data-analysis-and.onrender.com](https://global-rocket-launch-data-analysis-and.onrender.com)
 
 | Page | Description |
 |------|-------------|
 | 🏠 **Home** | KPI dashboard, next launch countdown, ISS live tracker, annual cadence chart |
-| 🌍 **Global Explorer** | Filter 7,468 launches by year, country, org, outcome; CSV export |
+| 🌍 **Global Explorer** | Filter 7,486 launches by year, country, org, outcome; CSV export |
 | ⚖️ **Compare** | Benchmark 2–4 agencies side-by-side (cadence + reliability) |
 | 🔮 **Predict** | ML success probability with factor-impact breakdown & what-if scenarios |
 | 🚀 **SpaceX** | Falcon 1/9/Heavy specs, pad stats, booster reuse charts (archived) |
@@ -34,7 +34,7 @@ Launch analytics projects usually break in one of two ways:
 
 | Problem | This Project's Solution |
 |---------|------------------------|
-| **Future schedules pollute historical rates** | Strict separation: `data/launches_clean.csv` = **completed missions only** (7,468 rows, 1957–2026) |
+| **Future schedules pollute historical rates** | Strict separation: `data/launches_clean.csv` = **completed missions only** (7,486 rows, 1957–2026), with live upstream data handled separately |
 | **Browsers hammer free APIs → 429 errors** | Server-side **TTLCache + RateLimiter + CircuitBreaker** with disk snapshot fallbacks |
 
 ---
@@ -42,9 +42,10 @@ Launch analytics projects usually break in one of two ways:
 ## ✨ Key Features
 
 ### 📈 Historical Archive (`data/launches_clean.csv`)
-- **7,468** completed orbital/deep-space launches (1957-10-04 → 2026-12-07)
-- **508 failures** (6.80% failure rate)
-- **72 organisations** via GCAT `parent_org` groupings
+- **7,486** completed orbital/deep-space launches (1957-10-04 → 2026-12-26)
+- **508 failures** (6.79% failure rate)
+- **72 unique `parent_org` entries** via GCAT groupings
+- **0 rejected final-status launches** in `data/ingest_rejects.csv`
 - **22 countries** with flag resolution
 
 ### 🛰️ Live Telemetry (7 External APIs)
@@ -59,55 +60,39 @@ Launch analytics projects usually break in one of two ways:
 - **Algorithm**: Random Forest (selected via TimeSeriesSplit CV)
 - **Features**: 8 strictly past-only, leak-free features (Laplace-smoothed)
 - **Target**: Failure = positive class (partial + prelaunch failures included)
-- **Split**: Chronological 80/20 (train: 1957–2020, test: 2020–2026)
+- **Split**: Chronological 80/20 (train: 5,974 rows, test: 1,494 rows)
 - **Metrics (test set)**: PR-AUC **0.354**, ROC-AUC **0.874**, F1 **0.446**
 
----
+### 🔄 Phase 3.1 Automated Ingestion Pipeline
+- **`backend/scripts/ingest_launches.py`** — Core ingest script. Reads LL2 snapshots, maps via `backend.data.aliases`, resolves ambiguous providers/rockets/pads, writes mapped launches to `launches_clean.csv` and rejected entries to `ingest_rejects.csv`. Default dry-run mode lists changes without modifying files.
+- **`backend/data/aliases.py`** — Shared name-mapping layer: `map_provider()`, `map_rocket()`, `map_pad()`, `map_status()`, and `normalize_name()`. Contains disambiguation tables for Rocket Lab (`RLABN`/`RLAB`), CASC (`CALT`/`SAST`), Soviet/Russian forces (`GKLS`), and Yellow Sea (`ECS`).
+- **`backend/scripts/report_unmapped.py`** — Diagnostic tool that scans snapshot LL2 data and reports every provider/rocket/pad/status value that the alias layer cannot map, grouped by field with counts.
+- **`.github/workflows/ingest-launches.yml`** — GitHub Actions workflow triggered manually or Mondays at 06:00 UTC. Runs `python -m backend.scripts.ingest_launches --apply` to persist mapped launches.
 
-## 🏗️ Architecture
+**How LL2 launches are mapped to GCAT standards:**
+- **Rocket Lab**: `RLABN` (Mahia, NZ) or `RLABU` (MARS, US) grouped under `Rocket Lab (USA/NZ)`
+- **CASC**: `CALT`/`SAST` grouped under `CASC (China)`
+- **Soviet / Russian military**: `GKLS` code groups all Soviet/Russian military space forces
+- **Yellow Sea / East China Sea**: `ECS` code for launch zone
+- Optional `orbit` handling in `backend/schemas.py`
 
-```mermaid
-flowchart LR
-    Browser["🌐 Browser (9 HTML/JS pages)"] -->|GET / & /api/*| FastAPI["⚡ FastAPI (backend/main.py)"]
-    FastAPI -->|Analytics & /api/predict| ML["🧠 In-memory DataFrame + joblib Random Forest"]
-    FastAPI -->|Live & Space Routes| Services["🛡️ TTLCache + RateLimiter + CircuitBreaker"]
-    Services -->|Fresh / Guarded| Upstream["☁️ Upstream APIs (LL2, NASA, ISS, Corquaid)"]
-    Services -->|Write on success / Read on fallback| Snapshots["💾 data/snapshots/*.json"]
+**How to run ingestion manually:**
+```bash
+# Dry-run: preview what would be written (default mode)
+python -m backend.scripts.ingest_launches
+
+# Apply: actually write to data/launches_clean.csv and data/ingest_rejects.csv
+python -m backend.scripts.ingest_launches --apply
 ```
 
-### Design Decisions
+### 🤖 Model & Evaluation
 
-| Question | Decision | Rationale |
-|----------|----------|-----------|
-| **Why no database?** | CSV in RAM (`~201 MB` RSS) | Avoids DB provisioning/migrations on Render free tier; CSV updates require restart + retrain |
-| **Why separate upcoming launches?** | Different data quality | LL2 upcoming = unverified `Go`/`TBC` states; mixing would leak labels into historical metrics |
-
----
-
-## 📋 External Feeds & Fallback Matrix
-
-| Feed | Primary → Fallback | Cache / Guard | Disk Snapshot |
-|------|-------------------|---------------|---------------|
-| **SpaceX API** | `api.spacexdata.com/v4` (archived 2024) | `snapshot_only=True` (24h) | `spacex_overview.json`, `spacex_launches.json`, `spacex_landings.json` |
-| **Launch Library 2** | `ll.thespacedevs.com/2.3.0/launches/upcoming\|previous` | 30m/60m TTL, 12/h guard | `launches_upcoming.json`, `launches_recent.json` |
-| **NASA APOD** | `api.nasa.gov/planetary/apod` → `nasa.gov/feeds/iotd-feed/` → `images-api.nasa.gov` | 6h TTL, 24/h guard | `nasa_apod.json` |
-| **NASA NeoWs** | `api.nasa.gov/neo/rest/v1/feed` (7-day) | 6h TTL, 24/h guard | `nasa_asteroids.json` |
-| **NASA DONKI** | `api.nasa.gov/DONKI/FLR` (30-day) | 6h TTL, 24/h guard | `nasa_flares.json` |
-| **ISS Position** | `api.wheretheiss.at` (4.5s, 0 retries) → `open-notify.org` (3.5s) | 5s TTL, 120/m guard | `iss_position.json` |
-| **ISS Crew** | `corquaid.github.io/people-in-space.json` → LL2 expeditions | 6h TTL, 20/h + 12/h LL2 | `iss_crew.json` |
-
-**Health States** (via `GET /api/health`): `idle` → `live`/`cached` → `degraded` (circuit breaker open after 3 failures, 10m cooldown).
-
----
-
-## 🤖 Model & Evaluation
-
-### Training Pipeline (`backend/ml/train.py`)
+#### Training Pipeline (`backend/ml/train.py`)
 - **Split**: Chronological 80/20 on `date` (train: 5,974 rows, test: 1,494 rows)
 - **CV**: 4-fold `TimeSeriesSplit` maximizing failure-class PR-AUC
 - **Threshold**: Tuned on validation folds for max F1 (selected: **0.525**)
 
-### Leak-Free Features (8 past-only)
+#### Leak-Free Features (8 past-only)
 | Feature | Description | Smoothing |
 |---------|-------------|-----------|
 | `org_recent_rate_10` | Org's last 10 launches success rate | Laplace k=5.0 |
@@ -121,8 +106,7 @@ flowchart LR
 
 > `include_year=False` beat `include_year=True` on both PR-AUC and ROC-AUC. See [DECISIONS.md](docs/DECISIONS.md).
 
-### Test-Set Metrics (Failure = Positive Class)
-
+#### Test-Set Metrics (Failure = Positive Class)
 | Model / Baseline | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |------------------|-----------|--------|-----|---------|--------|
 | Baseline: always success | 0.000 | 0.000 | 0.000 | 0.500 | 0.038 |
@@ -137,7 +121,6 @@ flowchart LR
 ---
 
 ## ⚠️ Honest Limitations
-
 - **History ≠ physics** — Features are past track records only; no payload mass, weather, or telemetry inputs
 - **Same-day calendar ties** — 1,073 duplicate dates without timestamps; row-order breaks ties
 - **Pickled inference state** — `models/best_model.joblib` stores `build_inference_state()` from training time; CSV updates require re-running `python -m backend.ml.train`
@@ -149,7 +132,7 @@ flowchart LR
 
 ```bash
 # 1. Clone & setup
-git clone https://github.com/<your-repo>/launch-analytics.git
+git clone https://github.com/ameymanali/launch-analytics.git
 cd launch-analytics
 
 # 2. Virtual environment
@@ -168,7 +151,7 @@ uvicorn backend.main:app --reload
 ### Development Commands
 
 ```bash
-# Run all 19 offline-isolated tests
+# Run all 67 offline-isolated tests
 pytest backend/tests -v
 
 # Retrain model & regenerate reports/
@@ -176,6 +159,15 @@ python -m backend.ml.train
 
 # Refresh disk snapshots from upstream APIs
 python backend/scripts/refresh_snapshots.py
+```
+
+### Phase 3.1 Ingestion
+```bash
+# Dry-run: preview what would be written
+python -m backend.scripts.ingest_launches
+
+# Apply: actually write to data/launches_clean.csv and data/ingest_rejects.csv
+python -m backend.scripts.ingest_launches --apply
 ```
 
 ---
@@ -200,6 +192,7 @@ launch-analytics/
 │   ├── config.py                   # Paths & env (NASA_API_KEY, LAUNCH_CSV_PATH)
 │   ├── data/
 │   │   ├── lookups.py              # 77 GCAT org + 21 country code mappings
+│   │   ├── aliases.py              # LL2 → GCAT name-mapping layer
 │   │   └── loader.py               # @lru_cache CSV loader, parent_org resolution
 │   ├── ml/
 │   │   ├── features.py             # Past-only chronological features & inference state
@@ -211,22 +204,31 @@ launch-analytics/
 │   │   ├── circuit_breaker.py      # 3-failure / 10-min CircuitBreaker
 │   │   └── api_client.py           # Unified external API wrapper + snapshot persistence
 │   ├── routers/                    # analytics, predict, live, model, health
-│   ├── scripts/                    # refresh_snapshots.py (runtime refresher)
-│   └── tests/                      # 19 unit + API tests
+│   ├── scripts/                    # ingest_launches.py, report_unmapped.py
+│   ├── tests/                      # 67 unit + API tests
+│   └── schemas.py                  # Pydantic models for API / ingestion
 ├── frontend/
 │   ├── *.html (9 pages)            # index, explorer, compare, predict, spacex, launches, today, performance, about
 │   ├── css/style1.css              # Orbital Telemetry theme
 │   ├── js/                         # app.js, art.js, sample.js, tw-config.js, pages/*.js
 │   └── data/sample/                # {launches,external}.json (offline fallbacks)
 ├── data/
-│   ├── launches_clean.csv          # 7,468 GCAT launches (1957–2026)
+│   ├── launches_clean.csv          # 7,486 GCAT launches (1957–2026)
 │   ├── raw/org_groups.csv          # GCAT org → parent_org mapping
 │   └── snapshots/*.json            # Offline/rate-limited fallbacks
-├── models/                         # best_model.joblib, meta.json
-├── reports/                        # metrics.csv, curves.json, feature_importance.csv
+├── models/
+│   ├── best_model.joblib           # Trained Random Forest model
+│   └── meta.json                     # Model metadata
+├── reports/
+│   ├── metrics.csv                   # Model metrics
+│   ├── curves.json                   # PR/ROC curves
+│   └── feature_importance.csv      # Feature importance rankings
 ├── scripts/                        # kaggle_to_json.py, extend_to_2026.py (build-time)
 ├── docs/                           # DECISIONS.md
-├── .github/workflows/              # ci.yml, refresh-snapshots.yml
+├── .github/workflows/
+│   ├── ci.yml                       # CI pipeline
+│   └── ingest-launches.yml        # Phase 3.1: automated ingestion
+│   └── refresh-snapshots.yml      # Snapshot refresh scheduler
 ├── pyproject.toml                  # Pytest, Ruff, build config
 └── requirements.txt                # Pinned deps (root for Render)
 ```
