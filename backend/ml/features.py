@@ -56,7 +56,7 @@ def prepare_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         out["country"] = out["country_code"].map(resolve_country)
     out["country"] = out["country"].fillna("Unknown").astype(str).str.strip().replace("", "Unknown")
     out["failed"] = pd.to_numeric(out["failed"], errors="coerce").fillna(0).astype(int)
-    return out.sort_values("date").reset_index(drop=True)
+    return out.sort_values("date", kind="mergesort").reset_index(drop=True)
 
 
 def build_training_features(df: pd.DataFrame, include_year: bool = True) -> tuple[pd.DataFrame, np.ndarray]:

@@ -7460,28 +7460,33 @@ launch_tag,date,year,organisation,parent_org,rocket,mission,site_code,site_name,
 2026-269 ,2026-11-27,2026,SAST,CASC (China),Chang Zheng 6A,Yaogan 50-04,TYSC,Taiyuan weixing fashe zhongxin,CN,0
 2026-270 ,2026-11-29,2026,ZHSH/SAST,CASC (China),Chang Zheng 6C,ZK-12/13,TYSC,Taiyuan weixing fashe zhongxin,CN,0
 2026-271 ,2026-11-29,2026,SPX,SpaceX (USA),Falcon 9,Cygnus NG-25,CC,"Cape Canaveral Air Station, Florida",US,0
+Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell),2026-11-29,2026,SPX,SpaceX (USA),Falcon 9,Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell),,CCSFS SLC-40,,0
 2026-272 ,2026-11-30,2026,SPX,SpaceX (USA),Falcon 9,SBST R-7,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
+Falcon 9 Block 5 | USSF-380,2026-11-30,2026,SPX,SpaceX (USA),Falcon 9,USSF-380,,Vandenberg SLC-4E,,0
 2026-273 ,2026-12-01,2026,ZKYT,ZKYT,Lijian-1,-,YJ,Yangjiang launch area,CN,0
 2026-274 ,2026-12-02,2026,EXPACE,EXPACE,Kuaizhou-11,Dier-6/Dier-11,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0
 2026-275 ,2026-12-03,2026,GKLS,Soviet / Russian military space forces,Soyuz-2-1B,Rassvet-3 G3,GIK-1,1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF,RU,0
 2026-276 ,2026-12-04,2026,SPX,SpaceX (USA),Falcon 9,MDA CHORUS,CC,"Cape Canaveral Air Station, Florida",US,0
+Falcon 9 Block 5 | CHORUS,2026-12-04,2026,SPX,SpaceX (USA),Falcon 9,CHORUS,,CCSFS SLC-40,,0
 2026-277 ,2026-12-05,2026,SPX,SpaceX (USA),Falcon 9,NRO Starshield A10,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
+Falcon 9 Block 5 | NROL-132,2026-12-05,2026,SPX,SpaceX (USA),Falcon 9,NROL-132,,Vandenberg SLC-4E,,0
 2026-278 ,2026-12-07,2026,SPX,SpaceX (USA),Falcon 9,OneWeb L21,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
-Long March 2C | Yaogan 51-01 to 03,2026-12-24,2026,CALT,CASC (China),Chang Zheng 2C,,,,,0
-Electron | LOX'd & Loaded (LOXSAT 1),2026-12-23,2026,RLABN,Rocket Lab (USA/NZ),Electron,,MAHIA,"Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula",NZ,0
-Starship | Starlink Group 31-3 (Starship Flight 16),2026-12-21,2026,SPX,SpaceX (USA),Starship V3,,STB,"Starbase, Boca Chica Beach, Texas",US,0
-Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02,2026-12-21,2026,EXPACE,ExPace (CASIC),Kuaizhou-1A,,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0
-Long March 8A | SatNet LEO Group 32,2026-12-21,2026,CALT,CASC (China),Chang Zheng 8A,,HCSLS,Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site),CN,0
-Falcon 9 Block 5 | Amazon Leo (LF-04),2026-12-19,2026,SPX,SpaceX (USA),Falcon 9,,CC,"Cape Canaveral Air Station, Florida",US,0
-Long March 6A | Yaogan 50-05,2026-12-18,2026,SAST,CASC (China),Chang Zheng 6A,,TYSC,Taiyuan weixing fashe zhongxin,CN,0
-Falcon 9 Block 5 | USSF-491,2026-12-17,2026,SPX,SpaceX (USA),Falcon 9,,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
-HASTE | Blizzard,2026-12-16,2026,RLAB,Rocket Lab (USA/NZ),Electron,,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0
-Kinetica 1 | 2 satellites,2026-12-16,2026,ZKYT,CAS Space (Zhongke),Lijian-1,,ECS,East China Sea launch zone,CN,0
-Electron | Insight In Shining Armor (BlackSky Gen-3 6),2026-12-14,2026,RLABN,Rocket Lab (USA/NZ),Electron,,MAHIA,"Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula",NZ,0
-Long March 12 | SatNet LEO Group 31,2026-12-14,2026,SAST,CASC (China),Chang Zheng 12,,HCSLS,Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site),CN,0
+Falcon 9 Block 5 | OneWeb 21,2026-12-07,2026,SPX,SpaceX (USA),Falcon 9,OneWeb 21,,Vandenberg SLC-4E,,0
 Long March 4B | Yaogan 56-22 to 27,2026-12-09,2026,SAST,CASC (China),Chang Zheng 4B,,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0
 Long March 4B | Gaofen 7-02,2026-12-11,2026,SAST,CASC (China),Chang Zheng 4B,,,,,0
 Angara 1.2 | Kosmos (Unknown Payload),2026-12-11,2026,GKLS,Soviet / Russian military space forces,,,,,,0
 Falcon 9 Block 5 | NROL-53,2026-12-11,2026,SPX,SpaceX (USA),Falcon 9,,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
+Electron | Insight In Shining Armor (BlackSky Gen-3 6),2026-12-14,2026,RLABN,Rocket Lab (USA/NZ),Electron,,MAHIA,"Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula",NZ,0
+Long March 12 | SatNet LEO Group 31,2026-12-14,2026,SAST,CASC (China),Chang Zheng 12,,HCSLS,Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site),CN,0
 Falcon 9 Block 5 | USSF-321,2026-12-14,2026,SPX,SpaceX (USA),Falcon 9,,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
+HASTE | Blizzard,2026-12-16,2026,RLAB,Rocket Lab (USA/NZ),Electron,,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0
+Kinetica 1 | 2 satellites,2026-12-16,2026,ZKYT,CAS Space (Zhongke),Lijian-1,,ECS,East China Sea launch zone,CN,0
+Falcon 9 Block 5 | USSF-491,2026-12-17,2026,SPX,SpaceX (USA),Falcon 9,,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0
+Long March 6A | Yaogan 50-05,2026-12-18,2026,SAST,CASC (China),Chang Zheng 6A,,TYSC,Taiyuan weixing fashe zhongxin,CN,0
+Falcon 9 Block 5 | Amazon Leo (LF-04),2026-12-19,2026,SPX,SpaceX (USA),Falcon 9,,CC,"Cape Canaveral Air Station, Florida",US,0
+Starship | Starlink Group 31-3 (Starship Flight 16),2026-12-21,2026,SPX,SpaceX (USA),Starship V3,,STB,"Starbase, Boca Chica Beach, Texas",US,0
+Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02,2026-12-21,2026,EXPACE,ExPace (CASIC),Kuaizhou-1A,,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0
+Long March 8A | SatNet LEO Group 32,2026-12-21,2026,CALT,CASC (China),Chang Zheng 8A,,HCSLS,Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site),CN,0
+Electron | LOX'd & Loaded (LOXSAT 1),2026-12-23,2026,RLABN,Rocket Lab (USA/NZ),Electron,,MAHIA,"Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula",NZ,0
+Long March 2C | Yaogan 51-01 to 03,2026-12-24,2026,CALT,CASC (China),Chang Zheng 2C,,,,,0
 Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?),2026-12-26,2026,GKLS,Soviet / Russian military space forces,Soyuz-2-1B,,,,,0

@@ -1,9 +1,9 @@
 feature,value
-Rocket success rate,0.2539
-Rocket launches so far,0.1753
-Organisation success rate,0.1577
-Country success rate,0.1333
-Launch site success rate,0.1079
-Years active,0.1013
-Organisation recent success rate (last 10),0.0401
-Global success rate (last 50),0.0305
+Rocket success rate,0.2454
+Rocket launches so far,0.191
+Organisation success rate,0.1393
+Years active,0.135
+Launch site success rate,0.0875
+Country success rate,0.0864
+Organisation recent success rate (last 10),0.0704
+Global success rate (last 50),0.0451

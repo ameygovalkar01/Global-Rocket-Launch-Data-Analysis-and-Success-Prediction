@@ -1,5 +1,5 @@
 {
-  "best_model": "Random Forest",
+  "best_model": "Soft-voting ensemble",
   "trained_on": "2026-12-26",
   "data_range": [
     1957,
@@ -8,7 +8,7 @@
   "test_split": "Newest 20% of launches",
   "target": "1 = failed (partial and prelaunch failures included)",
   "dataset_kind": "gcat_csv",
-  "rows_total": 7486,
+  "rows_total": 7491,
   "include_year": false,
   "threshold": 0.525
 }
