@@ -222,6 +222,35 @@ class PredictOptionsData(BaseModel):
     sites: dict[str, list[str]]
 
 
+# =============================================================================
+# Upcoming Launch Prediction Endpoint (/api/predict/upcoming)
+# =============================================================================
+
+class UpcomingPredictRow(BaseModel):
+    """Single upcoming launch prediction row."""
+    name: str
+    provider: str
+    rocket: str
+    pad: str
+    orbit: str
+    status: str
+    net: str
+    p_success: float | None = Field(
+        default=None, ge=0.0, le=1.0, description="Success probability; null if insufficient history"
+    )
+    verdict: str | None = Field(
+        default=None, description="Likely success / Probable success / Elevated risk; null if insufficient history"
+    )
+    confidence: str | None = Field(
+        default=None, description="High / Medium / Low; null if insufficient history"
+    )
+
+
+class UpcomingPredictResponse(ApiResponse):
+    """Response for the upcoming launch prediction endpoint."""
+    data: list[UpcomingPredictRow]
+
+
 class PredictOptionsResponse(ApiResponse):
     data: PredictOptionsData
 
