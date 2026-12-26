@@ -56,7 +56,7 @@ def test_frontend_static_and_health():
 def test_own_data_analytics_and_compare_endpoints():
     with TestClient(app) as client:
         summary = _assert_envelope(client.get("/api/stats/summary"))
-        assert summary["launches"] == 7468
+        assert summary["launches"] == 7486
         assert summary["organisations"] == 72
         assert 0.90 < summary["success_rate"] < 0.96
 

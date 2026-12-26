@@ -1,7 +1,34 @@
 {
-  "fetched_at": "2026-12-23T15:53:39Z",
+  "fetched_at": "2026-12-26T12:54:38Z",
   "note": "Fetched from Launch Library 2",
   "data": [
+    {
+      "name": "Long March 4B | Yaogan 56-04 to 09",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 4B",
+      "pad": "Launch Area 94 (SLS-2 / 603)",
+      "orbit": "LEO",
+      "status": "Success",
+      "net": "2026-12-26T11:40:00Z"
+    },
+    {
+      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+      "provider": "Russian Space Forces",
+      "rocket": "Soyuz 2.1b/Fregat",
+      "pad": "43/4 (43R)",
+      "orbit": "Elliptical",
+      "status": "Success",
+      "net": "2026-12-26T05:30:00Z"
+    },
+    {
+      "name": "Long March 2C | Yaogan 51-01 to 03",
+      "provider": "China Aerospace Science and Technology Corporation",
+      "rocket": "Long March 2C",
+      "pad": "Launch Complex 3 (LC-3/LA-1)",
+      "orbit": "LEO",
+      "status": "Success",
+      "net": "2026-12-24T14:27:00Z"
+    },
     {
       "name": "Electron | LOX'd & Loaded (LOXSAT 1)",
       "provider": "Rocket Lab",
@@ -82,33 +109,6 @@
       "orbit": "LEO",
       "status": "Success",
       "net": "2026-12-16T03:21:00Z"
-    },
-    {
-      "name": "Electron | Insight In Shining Armor (BlackSky Gen-3 6)",
-      "provider": "Rocket Lab",
-      "rocket": "Electron",
-      "pad": "Rocket Lab Launch Complex 1A",
-      "orbit": "LEO",
-      "status": "Success",
-      "net": "2026-12-14T12:34:00Z"
-    },
-    {
-      "name": "Long March 12 | SatNet LEO Group 31",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 12",
-      "pad": "Commercial LC-2",
-      "orbit": "LEO",
-      "status": "Success",
-      "net": "2026-12-14T07:25:00Z"
-    },
-    {
-      "name": "Falcon 9 Block 5 | USSF-321",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
-      "orbit": "PO",
-      "status": "Success",
-      "net": "2026-12-14T02:10:58Z"
     }
   ]
 }

@@ -287,7 +287,7 @@ class LaunchItem(BaseModel):
     provider: str
     rocket: str
     pad: str
-    orbit: str
+    orbit: str | None = None
     status: str
     net: str  # ISO timestamp
 

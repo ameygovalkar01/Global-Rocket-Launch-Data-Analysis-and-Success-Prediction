@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-23T15:54:18Z",
+  "fetched_at": "2026-12-26T12:59:37Z",
   "note": "Fetched from ISS position",
   "data": {
-    "latitude": 36.9091,
-    "longitude": -104.7411,
-    "velocity_kmh": 27608,
-    "altitude_km": 415.6
+    "latitude": 2.922,
+    "longitude": 140.38,
+    "velocity_kmh": 27567,
+    "altitude_km": 421.5
   }
 }

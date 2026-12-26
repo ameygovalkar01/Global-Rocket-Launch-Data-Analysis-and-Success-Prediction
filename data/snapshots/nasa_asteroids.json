@@ -1,101 +1,101 @@
 {
-  "fetched_at": "2026-12-23T15:52:42Z",
+  "fetched_at": "2026-12-26T12:56:21Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
     {
-      "name": "2003 YR1",
-      "date": "2026-12-23",
-      "diameter_m": 156,
-      "velocity_kmh": 63554,
-      "miss_km": 14178409,
+      "name": "2009 DT10",
+      "date": "2026-12-26",
+      "diameter_m": 116,
+      "velocity_kmh": 44798,
+      "miss_km": 29079940,
       "hazardous": false
     },
     {
-      "name": "208023 (1999 AQ10",
-      "date": "2026-12-23",
-      "diameter_m": 337,
-      "velocity_kmh": 22507,
-      "miss_km": 29642573,
-      "hazardous": true
-    },
-    {
-      "name": "2013 DU",
-      "date": "2026-12-23",
-      "diameter_m": 72,
-      "velocity_kmh": 43632,
-      "miss_km": 33116483,
+      "name": "2018 YV",
+      "date": "2026-12-26",
+      "diameter_m": 143,
+      "velocity_kmh": 40798,
+      "miss_km": 35246839,
       "hazardous": false
     },
     {
-      "name": "2016 LC2",
-      "date": "2026-12-23",
-      "diameter_m": 189,
-      "velocity_kmh": 47689,
-      "miss_km": 35156885,
+      "name": "2013 UG1",
+      "date": "2026-12-26",
+      "diameter_m": 130,
+      "velocity_kmh": 73631,
+      "miss_km": 42285725,
       "hazardous": false
     },
     {
-      "name": "2018 YA3",
-      "date": "2026-12-23",
-      "diameter_m": 117,
-      "velocity_kmh": 19461,
-      "miss_km": 53657896,
-      "hazardous": false
-    },
-    {
-      "name": "2019 WD",
-      "date": "2026-12-23",
-      "diameter_m": 24,
-      "velocity_kmh": 72157,
-      "miss_km": 54766874,
-      "hazardous": false
-    },
-    {
-      "name": "2014 MR67",
-      "date": "2026-12-23",
+      "name": "2016 QZ1",
+      "date": "2026-12-26",
       "diameter_m": 118,
-      "velocity_kmh": 48100,
-      "miss_km": 55888050,
+      "velocity_kmh": 44992,
+      "miss_km": 43190178,
       "hazardous": false
     },
     {
-      "name": "2016 SH35",
-      "date": "2026-12-23",
-      "diameter_m": 45,
-      "velocity_kmh": 21832,
-      "miss_km": 73128324,
+      "name": "2015 YT",
+      "date": "2026-12-26",
+      "diameter_m": 29,
+      "velocity_kmh": 79913,
+      "miss_km": 68597378,
       "hazardous": false
     },
     {
-      "name": "33342 (1998 WT24",
-      "date": "2026-12-24",
-      "diameter_m": 1070,
-      "velocity_kmh": 43858,
-      "miss_km": 15143237,
-      "hazardous": true
-    },
-    {
-      "name": "2016 BU",
-      "date": "2026-12-24",
-      "diameter_m": 20,
-      "velocity_kmh": 29445,
-      "miss_km": 19110801,
+      "name": "2020 AF2",
+      "date": "2026-12-27",
+      "diameter_m": 49,
+      "velocity_kmh": 27922,
+      "miss_km": 17224365,
       "hazardous": false
     },
     {
-      "name": "2017 WJ16",
-      "date": "2026-12-24",
-      "diameter_m": 55,
-      "velocity_kmh": 30712,
-      "miss_km": 21248432,
+      "name": "393569 (2003 JC13",
+      "date": "2026-12-27",
+      "diameter_m": 375,
+      "velocity_kmh": 26785,
+      "miss_km": 25100799,
       "hazardous": false
     },
     {
-      "name": "2015 BF511",
-      "date": "2026-12-24",
-      "diameter_m": 42,
-      "velocity_kmh": 19274,
-      "miss_km": 59118345,
+      "name": "2012 UE34",
+      "date": "2026-12-27",
+      "diameter_m": 94,
+      "velocity_kmh": 13519,
+      "miss_km": 37067825,
+      "hazardous": false
+    },
+    {
+      "name": "2019 AX11",
+      "date": "2026-12-27",
+      "diameter_m": 43,
+      "velocity_kmh": 66551,
+      "miss_km": 37321321,
+      "hazardous": false
+    },
+    {
+      "name": "2015 UG51",
+      "date": "2026-12-27",
+      "diameter_m": 30,
+      "velocity_kmh": 27145,
+      "miss_km": 48744694,
+      "hazardous": false
+    },
+    {
+      "name": "2010 BB3",
+      "date": "2026-12-27",
+      "diameter_m": 385,
+      "velocity_kmh": 16162,
+      "miss_km": 57827837,
+      "hazardous": false
+    },
+    {
+      "name": "2015 XN",
+      "date": "2026-12-28",
+      "diameter_m": 65,
+      "velocity_kmh": 16690,
+      "miss_km": 19628957,
       "hazardous": false
     }
   ]

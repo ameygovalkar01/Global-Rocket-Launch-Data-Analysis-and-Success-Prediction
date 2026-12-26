@@ -12,7 +12,7 @@ from backend.ml.train import train_and_save
 def test_dataset_loader_parent_org_and_lookups():
     assert ORG_GROUPS_PATH.exists()
     df, meta = get_dataset()
-    assert len(df) == 7468
+    assert len(df) == 7486
     assert df["org"].nunique() == 72
     assert meta["year_min"] == 1957
     assert meta["year_max"] == 2026
@@ -20,8 +20,8 @@ def test_dataset_loader_parent_org_and_lookups():
     assert not df["country"].isna().any()
 
     # Grouped parent_org values and raw parent_org codes resolved via lookups
-    assert int((df["org"] == "SpaceX (USA)").sum()) == 741
-    assert int((df["org"] == "Soviet / Russian military space forces").sum()) == 2890
+    assert int((df["org"] == "SpaceX (USA)").sum()) == 746
+    assert int((df["org"] == "Soviet / Russian military space forces").sum()) == 2892
     assert int((df["org"] == "Boeing Launch Services").sum()) == 76
 
     assert resolve_org("SPX") == "SpaceX"
@@ -54,7 +54,7 @@ def test_inference_state_and_prediction_with_unseen_fallback():
     state = build_inference_state(df)
     assert state["prior_rate"] == 0.90
     assert "SpaceX (USA)" in state["orgs"]
-    assert state["orgs"]["SpaceX (USA)"]["launches"] == 741
+    assert state["orgs"]["SpaceX (USA)"]["launches"] == 746
 
     assert (MODELS_DIR / "best_model.joblib").exists()
     assert (MODELS_DIR / "meta.json").exists()
