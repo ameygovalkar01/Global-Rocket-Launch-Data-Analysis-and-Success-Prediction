@@ -71,6 +71,10 @@ def load_launches_clean_csv(csv_path: Path) -> pd.DataFrame:
     df["failed"] = pd.to_numeric(raw["failed"], errors="coerce").fillna(0).astype(int)
     df["mission"] = raw["mission"].fillna("").astype(str).str.strip() if "mission" in raw else ""
     df["launch_tag"] = raw["launch_tag"].fillna("").astype(str).str.strip() if "launch_tag" in raw else ""
+    if "flight_profile" in raw.columns:
+        df["flight_profile"] = raw["flight_profile"].fillna("orbital").astype(str).str.strip().replace("", "orbital")
+    else:
+        df["flight_profile"] = "orbital"
     df = df[df["date"] != ""].sort_values("date").reset_index(drop=True)
     return df
 
