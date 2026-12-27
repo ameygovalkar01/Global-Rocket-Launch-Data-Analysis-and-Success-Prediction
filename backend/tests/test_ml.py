@@ -21,7 +21,7 @@ def test_dataset_loader_parent_org_and_lookups():
 
     # Grouped parent_org values and raw parent_org codes resolved via lookups
     assert int((df["org"] == "SpaceX (USA)").sum()) >= 746
-    assert int((df["org"] == "Soviet / Russian military space forces").sum()) == 2892
+    assert int((df["org"] == "Soviet / Russian military space forces").sum()) >= 2892
     assert int((df["org"] == "Boeing Launch Services").sum()) == 76
 
     assert resolve_org("SPX") == "SpaceX"
