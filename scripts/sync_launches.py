@@ -364,6 +364,11 @@ def main() -> None:
             w.writerows(quarantined)
 
     print(f"Sync complete: skipped={skipped}, appended={len(to_append)}, quarantined={len(quarantined)}")
+    if quarantined:
+        from collections import Counter
+        reasons = Counter(q["reason"].split(":", 1)[0] for q in quarantined)
+        breakdown = ", ".join(f"{k}={v}" for k, v in reasons.most_common())
+        print(f"Quarantine breakdown: {breakdown}")
 
 
 if __name__ == "__main__":
