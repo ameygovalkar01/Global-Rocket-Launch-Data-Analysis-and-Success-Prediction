@@ -295,6 +295,18 @@ def make_dedup_key(date: str, org: str, rocket: str, site: str) -> tuple[str, st
 
 
 # ---------------------------------------------------------------------------
+
+SUBORBITAL_ROCKETS = {"haste"}
+
+
+def classify_flight_profile(rocket: str) -> str:
+    """Return 'suborbital' for known suborbital vehicles, else 'orbital'."""
+    r = (rocket or "").strip().lower()
+    if r in SUBORBITAL_ROCKETS or "haste" in r:
+        return "suborbital"
+    return "orbital"
+
+
 def main() -> None:
     with CSV_PATH.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -371,6 +383,8 @@ def main() -> None:
         if "site_code" in row:
             row["site_code"] = site_code
         row["failed"] = failed
+        if "flight_profile" in row:
+            row["flight_profile"] = classify_flight_profile(row.get("rocket", ""))
 
         to_append.append(row)
         existing_keys.add(dedup_key)
