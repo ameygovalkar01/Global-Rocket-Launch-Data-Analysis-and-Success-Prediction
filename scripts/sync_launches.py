@@ -8,7 +8,7 @@ from pathlib import Path
 
 CSV_PATH = Path("data/launches_clean.csv")
 PENDING_CSV = Path("data/pending_review.csv")
-LL2_URL = "https://ll.thespacedevs.com/2.2.0/launch/previous/?limit=30"
+LL2_URL = "https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=30"
 
 # ---------------------------------------------------------------------------
 # Unicode & text normalization helpers

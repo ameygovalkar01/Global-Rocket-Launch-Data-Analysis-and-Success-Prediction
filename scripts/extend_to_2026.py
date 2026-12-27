@@ -39,7 +39,7 @@ def get(url):
 
 old = json.load(open(path)) if path.exists() else {'cols': ['date', 'org', 'rocket', 'site', 'country', 'failed'], 'rows': []}
 rows = [r for r in old['rows'] if r[0] < a.start]
-url = f'https://ll.thespacedevs.com/2.2.0/launch/previous/?net__gte={a.start}&net__lte={date.today()}&limit=100&ordering=net&mode=normal'
+url = f'https://ll.thespacedevs.com/2.3.0/launches/previous/?net__gte={a.start}&net__lte={date.today()}&limit=100&ordering=net&mode=normal'
 n = 0
 while url:
     page = get(url)
