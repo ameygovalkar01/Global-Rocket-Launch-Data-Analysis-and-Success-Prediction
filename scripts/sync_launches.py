@@ -41,83 +41,25 @@ def normalize_text(text: str | None) -> str:
 # ---------------------------------------------------------------------------
 # Organization mapping: word-boundary patterns -> (organisation, parent_org)
 # ---------------------------------------------------------------------------
-ORG_MAP: list[tuple[str, str, str]] = [
-    (r"\bspacex\b|\bspx\b|\bspace exploration technologies\b", "SPX", "SpaceX (USA)"),
-    (r"\brocket lab\b|\brlabn?\b", "RLABN", "Rocket Lab (USA/NZ)"),
-    (r"\bchina academy of launch vehicle technology\b|\bcalt\b", "CALT", "CASC (China)"),
-    (r"\bshanghai academy of spaceflight technology\b|\bsast\b", "SAST", "CASC (China)"),
-    (r"\bchina aerospace science and technology\b|\bcasc\b", "CALT", "CASC (China)"),
-    (r"\bcas space\b|\bzhongke\b|\bzkyt\b", "ZKYT", "CAS Space (Zhongke)"),
-    (r"\bexpace\b", "EXPACE", "ExPace (CASIC)"),
-    (r"\bchina rocket\b|\bchinarocket\b|\bczhj\b", "CZHJ", "CZHJ"),
-    (r"\blandspace\b|\blandsp\b", "LANDSP", "LANDSP"),
-    (r"\bgalactic energy\b|\bxido\b", "XIDO", "XIDO"),
-    (r"\borienspace\b|\bdfk\b", "DFK", "DFK"),
-    (r"\bi-space\b|\binterstellar glory\b|\bxjry\b", "XJRY", "XJRY"),
-    (r"\bspace pioneer\b|\bbeijing tianbing\b|\btianb\b", "TIANB", "TIANB"),
-    (r"\barianespace\b|^ae$", "AE", "Arianespace / ESA (Europe)"),
-    (r"\bavio\b", "AVIO", "Arianespace / ESA (Europe)"),
-    (r"\bunited launch alliance\b|\bula\b|^ulal$", "ULAL", "ULA (USA)"),
-    (r"\bblue origin\b|\bblor\b", "BLOR", "BLOR"),
-    (r"\bfirefly\b|\bffly\b", "FFLY", "FFLY"),
-    (r"\bnorthrop grumman\b|\bngis\b", "NGIS", "Northrop Grumman / Orbital Sciences (USA)"),
-    (r"\bnational aeronautics and space administration\b|\bnasa\b|\bmsfc\b", "MSFC", "NASA (USA)"),
-    (r"\bindian space research organi[sz]ation\b|\bisro\b", "ISRO", "ISRO (India)"),
-    (r"\bnewspace india\b|\bnsil\b", "NSIL", "ISRO (India)"),
-    (r"\bskyroot\b|\bskyrt\b", "SKYRT", "SKYRT"),
-    (r"\bjapan aerospace exploration agency\b|\bjaxa\b", "JAXA", "JAXA (Japan, incl. NASDA, ISAS, MHI)"),
-    (r"\bmitsubishi heavy industries\b|\bmhi\b", "MHI", "JAXA (Japan, incl. NASDA, ISAS, MHI)"),
-    (r"\bspace one\b|\bspone\b", "SPONE", "SPONE"),
-    (r"\bkorea aerospace research institute\b|\bkari\b", "KARI", "KARI"),
-    (r"\binnospace\b|\binnosp\b", "INNOSP", "INNOSP"),
-    (r"\broscosmos\b|\brussian federal space agency\b|\bfka\b", "FKA", "Roscosmos (Russia)"),
-    (r"\bkhrunichev\b|\bkhru\b", "KHRU", "Khrunichev / ILS Proton (Russia)"),
-    (r"\brussian (?:space|aerospace) forces\b|\bvks\b|\bvvko\b", "VVKO", "Soviet / Russian military space forces"),
-    (r"\bministr(?:y|er) of defen[cs]e of the russian\b|\bgkls\b", "GKLS", "Soviet / Russian military space forces"),
-    (r"\bisrael aerospace industries\b|\biai\b|^isa$", "ISA", "ISA"),
-    (r"\bislamic revolutionary guard corps\b|\biranian revolutionary guard\b|\birgc\b", "IRGC", "IRGC"),
-    (r"\bisar aerospace\b|\bisar\b", "ISAR", "ISAR"),
-    (r"\bgilmour\b|\bgilm\b", "GILM", "GILM"),
-]
+def _load_org_map(path: Path = Path("data/org_map.csv")) -> list[tuple[str, str, str]]:
+    with path.open("r", newline="", encoding="utf-8") as f:
+        return [(r["pattern"], r["org_code"], r["parent_org"]) for r in csv.DictReader(f)]
+
+
+ORG_MAP: list[tuple[str, str, str]] = _load_org_map()
 
 # ---------------------------------------------------------------------------
 # Pad mapping – word-boundary regex -> (site_name, site_code, country_code)
 # ---------------------------------------------------------------------------
-PAD_MAP: list[tuple[str, tuple[str, str, str]]] = [
-    (r"\bcape canaveral\b|\bslc-40\b|\bspace launch complex 40\b", ("Cape Canaveral Air Station, Florida", "CC", "US")),
-    (r"\bvandenberg\b|\bslc-4e\b|\bspace launch complex 4e\b", ("South Base, Vandenberg Space Force Base, California", "VSFBS", "US")),
-    (r"\bkennedy space center\b|\blc-39a\b|\blaunch complex 39a\b", ("NASA John F. Kennedy Space Center, Florida", "KSC", "US")),
-    (r"\bstarbase\b|\bboca chica\b|\borbital launch mount a\b|\borbital launch pad 2\b|\bsuborbital pad [ab]\b", ("Starbase, Boca Chica Beach, Texas", "STB", "US")),
-    (r"\bwallops\b|\bmid-atlantic regional spaceport\b|\brocket lab launch complex 2\b", ("Mid-Atlantic Regional Spaceport, Wallops Island, Virginia", "MARS", "US")),
-    (r"\bkodiak\b|\bpacific spaceport complex\b", ("Pacific Spaceport Complex, Kodiak, Alaska", "KOD", "US")),
-    (r"\bmahia\b", ("Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula", "MAHIA", "NZ")),
-    (r"\bkourou\b|\bfrench guiana\b|\bguiana space centre\b|\bguiana space center\b", ("Centre Spatial Guyanais, Kourou, Guyane Francaise", "CSG", "GUF")),
-    (r"\bhainan commercial\b", ("Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site)", "HCSLS", "CN")),
-    (r"\bwenchang\b", ("Wenchang Space Center, Hainan", "WEN", "CN")),
-    (r"\bjiuquan\b", ("Jiuquan Space Center, Nei Monggol Zizhiqu, China", "JQ", "CN")),
-    (r"\btaiyuan\b", ("Taiyuan weixing fashe zhongxin", "TYSC", "CN")),
-    (r"\bxichang\b", ("Xichang Space Center (Songlin), Sichuan, China", "XSC", "CN")),
-    (r"\beast china sea\b", ("East China Sea launch zone", "ECS", "CN")),
-    (r"\byellow sea\b", ("Huang Hai CZ-11 launch zone", "HHAI", "CN")),
-    (r"\bsouth china sea\b", ("Yangjiang launch area", "YJ", "CN")),
-    (r"\bhaiyang\b", ("Huang Hai CZ-11 launch zone", "HHAI", "CN")),
-    (r"\byangjiang\b", ("Yangjiang launch area", "YJ", "CN")),
-    (r"\bplesetsk\b", ("1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF", "GIK-1", "RU")),
-    (r"\bbaikonur\b", ("GIK-5, Baykonur, Kazakstan", "GIK-5", "RU")),
-    (r"\bvostochny\b", ("Vostochniy, Svobodniy, Amurskaya Oblast', Rossiya", "VOST", "RU")),
-    (r"\bsriharikota\b|\bsatish dhawan\b", ("Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India", "SHAR", "IN")),
-    (r"\btanegashima\b", ("Tanegashima Space Center, Tanegashima, Nippon", "TNSC", "J")),
-    (r"\buchinoura\b", ("Uchinoura Space Center, Kagoshima, Nippon", "KSCU", "J")),
-    (r"\bspaceport kii\b|\bkii\b", ("Spaceport Kii, Kanagawa", "KII", "J")),
-    (r"\bnaro space center\b|\bnaro\b(?!-fominsk)", ("Naro Space Center (Naro Uju Senteo),Oenaro I,GoHeung, Jeollanam-do,Korea", "NARO", "KR")),
-    (r"\bpalmachim\b", ("Israeli Air Force Test Range, Palmachim Beach, Israel", "PALB", "IL")),
-    (r"\bsemnan\b", ("Semnan missile launch site, Iran", "SEM", "IR")),
-    (r"\bshahroud\b", ("Shahroud Missile Test Site, Iran", "SHAH", "IR")),
-    (r"\bandoya\b", ("Andoya Rocket Range, Andoy, Nordland, Norge", "AND", "N")),
-    (r"\bbowen orbital\b|\bbowen\b(?!\s+island)", ("Bowen Orbital Spaceport, Queensland", "BOWEN", "AU")),
-    (r"\balcantara\b", ("CLA, Alcantara Space Center", "ALCA", "BR")),
-    (r"\bkwajalein\b", ("US Army Kwajalein Atoll (USAKA), Marshall Islands", "KMR", "TTPI")),
-]
+def _load_pad_map(path: Path = Path("data/pad_map.csv")) -> list[tuple[str, tuple[str, str, str]]]:
+    with path.open("r", newline="", encoding="utf-8") as f:
+        return [
+            (r["pattern"], (r["site_name"], r["site_code"], r["country_code"]))
+            for r in csv.DictReader(f)
+        ]
+
+
+PAD_MAP: list[tuple[str, tuple[str, str, str]]] = _load_pad_map()
 
 
 def resolve_org(raw_org: str | None) -> tuple[str, str] | None:
@@ -295,7 +237,12 @@ def make_dedup_key(date: str, org: str, rocket: str, site: str) -> tuple[str, st
 
 # ---------------------------------------------------------------------------
 
-SUBORBITAL_ROCKETS = {"haste"}
+def _load_suborbital_rockets(path: Path = Path("data/suborbital_rockets.csv")) -> set[str]:
+    with path.open("r", newline="", encoding="utf-8") as f:
+        return {r["rocket_name"].strip().lower() for r in csv.DictReader(f) if r["rocket_name"].strip()}
+
+
+SUBORBITAL_ROCKETS = _load_suborbital_rockets()
 
 
 def classify_flight_profile(rocket: str) -> str:

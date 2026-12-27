@@ -1,0 +1,34 @@
+pattern,site_name,site_code,country_code
+\bcape canaveral\b|\bslc-40\b|\bspace launch complex 40\b,"Cape Canaveral Air Station, Florida",CC,US
+\bvandenberg\b|\bslc-4e\b|\bspace launch complex 4e\b,"South Base, Vandenberg Space Force Base, California",VSFBS,US
+\bkennedy space center\b|\blc-39a\b|\blaunch complex 39a\b,"NASA John F. Kennedy Space Center, Florida",KSC,US
+\bstarbase\b|\bboca chica\b|\borbital launch mount a\b|\borbital launch pad 2\b|\bsuborbital pad [ab]\b,"Starbase, Boca Chica Beach, Texas",STB,US
+\bwallops\b|\bmid-atlantic regional spaceport\b|\brocket lab launch complex 2\b,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",MARS,US
+\bkodiak\b|\bpacific spaceport complex\b,"Pacific Spaceport Complex, Kodiak, Alaska",KOD,US
+\bmahia\b,"Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula",MAHIA,NZ
+\bkourou\b|\bfrench guiana\b|\bguiana space centre\b|\bguiana space center\b,"Centre Spatial Guyanais, Kourou, Guyane Francaise",CSG,GUF
+\bhainan commercial\b,Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site),HCSLS,CN
+\bwenchang\b,"Wenchang Space Center, Hainan",WEN,CN
+\bjiuquan\b,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",JQ,CN
+\btaiyuan\b,Taiyuan weixing fashe zhongxin,TYSC,CN
+\bxichang\b,"Xichang Space Center (Songlin), Sichuan, China",XSC,CN
+\beast china sea\b,East China Sea launch zone,ECS,CN
+\byellow sea\b,Huang Hai CZ-11 launch zone,HHAI,CN
+\bsouth china sea\b,Yangjiang launch area,YJ,CN
+\bhaiyang\b,Huang Hai CZ-11 launch zone,HHAI,CN
+\byangjiang\b,Yangjiang launch area,YJ,CN
+\bplesetsk\b,1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF,GIK-1,RU
+\bbaikonur\b,"GIK-5, Baykonur, Kazakstan",GIK-5,RU
+\bvostochny\b,"Vostochniy, Svobodniy, Amurskaya Oblast', Rossiya",VOST,RU
+\bsriharikota\b|\bsatish dhawan\b,"Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India",SHAR,IN
+\btanegashima\b,"Tanegashima Space Center, Tanegashima, Nippon",TNSC,J
+\buchinoura\b,"Uchinoura Space Center, Kagoshima, Nippon",KSCU,J
+\bspaceport kii\b|\bkii\b,"Spaceport Kii, Kanagawa",KII,J
+\bnaro space center\b|\bnaro\b(?!-fominsk),"Naro Space Center (Naro Uju Senteo),Oenaro I,GoHeung, Jeollanam-do,Korea",NARO,KR
+\bpalmachim\b,"Israeli Air Force Test Range, Palmachim Beach, Israel",PALB,IL
+\bsemnan\b,"Semnan missile launch site, Iran",SEM,IR
+\bshahroud\b,"Shahroud Missile Test Site, Iran",SHAH,IR
+\bandoya\b,"Andoya Rocket Range, Andoy, Nordland, Norge",AND,N
+\bbowen orbital\b|\bbowen\b(?!\s+island),"Bowen Orbital Spaceport, Queensland",BOWEN,AU
+\balcantara\b,"CLA, Alcantara Space Center",ALCA,BR
+\bkwajalein\b,"US Army Kwajalein Atoll (USAKA), Marshall Islands",KMR,TTPI

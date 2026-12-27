@@ -1,0 +1,37 @@
+pattern,org_code,parent_org
+\bspacex\b|\bspx\b|\bspace exploration technologies\b,SPX,SpaceX (USA)
+\brocket lab\b|\brlabn?\b,RLABN,Rocket Lab (USA/NZ)
+\bchina academy of launch vehicle technology\b|\bcalt\b,CALT,CASC (China)
+\bshanghai academy of spaceflight technology\b|\bsast\b,SAST,CASC (China)
+\bchina aerospace science and technology\b|\bcasc\b,CALT,CASC (China)
+\bcas space\b|\bzhongke\b|\bzkyt\b,ZKYT,CAS Space (Zhongke)
+\bexpace\b,EXPACE,ExPace (CASIC)
+\bchina rocket\b|\bchinarocket\b|\bczhj\b,CZHJ,CZHJ
+\blandspace\b|\blandsp\b,LANDSP,LANDSP
+\bgalactic energy\b|\bxido\b,XIDO,XIDO
+\borienspace\b|\bdfk\b,DFK,DFK
+\bi-space\b|\binterstellar glory\b|\bxjry\b,XJRY,XJRY
+\bspace pioneer\b|\bbeijing tianbing\b|\btianb\b,TIANB,TIANB
+\barianespace\b|^ae$,AE,Arianespace / ESA (Europe)
+\bavio\b,AVIO,Arianespace / ESA (Europe)
+\bunited launch alliance\b|\bula\b|^ulal$,ULAL,ULA (USA)
+\bblue origin\b|\bblor\b,BLOR,BLOR
+\bfirefly\b|\bffly\b,FFLY,FFLY
+\bnorthrop grumman\b|\bngis\b,NGIS,Northrop Grumman / Orbital Sciences (USA)
+\bnational aeronautics and space administration\b|\bnasa\b|\bmsfc\b,MSFC,NASA (USA)
+\bindian space research organi[sz]ation\b|\bisro\b,ISRO,ISRO (India)
+\bnewspace india\b|\bnsil\b,NSIL,ISRO (India)
+\bskyroot\b|\bskyrt\b,SKYRT,SKYRT
+\bjapan aerospace exploration agency\b|\bjaxa\b,JAXA,"JAXA (Japan, incl. NASDA, ISAS, MHI)"
+\bmitsubishi heavy industries\b|\bmhi\b,MHI,"JAXA (Japan, incl. NASDA, ISAS, MHI)"
+\bspace one\b|\bspone\b,SPONE,SPONE
+\bkorea aerospace research institute\b|\bkari\b,KARI,KARI
+\binnospace\b|\binnosp\b,INNOSP,INNOSP
+\broscosmos\b|\brussian federal space agency\b|\bfka\b,FKA,Roscosmos (Russia)
+\bkhrunichev\b|\bkhru\b,KHRU,Khrunichev / ILS Proton (Russia)
+\brussian (?:space|aerospace) forces\b|\bvks\b|\bvvko\b,VVKO,Soviet / Russian military space forces
+\bministr(?:y|er) of defen[cs]e of the russian\b|\bgkls\b,GKLS,Soviet / Russian military space forces
+\bisrael aerospace industries\b|\biai\b|^isa$,ISA,ISA
+\bislamic revolutionary guard corps\b|\biranian revolutionary guard\b|\birgc\b,IRGC,IRGC
+\bisar aerospace\b|\bisar\b,ISAR,ISAR
+\bgilmour\b|\bgilm\b,GILM,GILM
