@@ -131,11 +131,11 @@ def resolve_org(raw_org: str | None) -> tuple[str, str] | None:
     return None
 
 
-def normalize_rocket(rocket: str | None) -> str:
+def normalize_rocket(rocket: str | None) -> str | None:
     """Canonical GCAT rocket name across all tracked agencies."""
     s = _clean_text(rocket)
     if not s:
-        return ""
+        return None
     low = s.casefold()
 
     # SpaceX
@@ -242,8 +242,7 @@ def normalize_rocket(rocket: str | None) -> str:
     if re.search(r"\bvikram[\s\-]+(?:1|i)\b", low):
         return "Vikram-1"
 
-    return s
-
+    return None
 
 def resolve_pad(raw_pad: str | None) -> tuple[str, str, str] | None:
     """Return (site_name, site_code, country_code) or None if unmapped/ambiguous."""
@@ -313,6 +312,9 @@ def main() -> None:
         fieldnames = reader.fieldnames or []
         existing_rows = list(reader)
 
+    if "ll2_id" not in fieldnames:
+        fieldnames = list(fieldnames) + ["ll2_id"]
+    existing_ll2_ids = {(r.get("ll2_id") or "").strip() for r in existing_rows if (r.get("ll2_id") or "").strip()}
     existing_keys = set()
     for r in existing_rows:
         try:
@@ -333,6 +335,10 @@ def main() -> None:
 
     to_append, quarantined, skipped = [], [], 0
     for item in items:
+        ll2_id = str(item.get("id") or "").strip()
+        if ll2_id and ll2_id in existing_ll2_ids:
+            skipped += 1
+            continue
         name = (item.get("name") or "").strip()
         if "|" in name:
             rocket, tag = [p.strip() for p in name.split("|", 1)]
@@ -363,6 +369,9 @@ def main() -> None:
         norm_site, site_code, country_code = pad_mapped
 
         norm_rocket = normalize_rocket(rocket)
+        if not norm_rocket:
+            quarantined.append({"date": date_str, "mission": name, "raw_pad": rocket, "reason": "UNKNOWN ROCKET"})
+            continue
         dedup_key = make_dedup_key(raw_net, norm_org, norm_rocket, norm_site)
         if dedup_key in existing_keys:
             skipped += 1
@@ -385,9 +394,13 @@ def main() -> None:
         row["failed"] = failed
         if "flight_profile" in row:
             row["flight_profile"] = classify_flight_profile(row.get("rocket", ""))
+        if "ll2_id" in row:
+            row["ll2_id"] = ll2_id
 
         to_append.append(row)
         existing_keys.add(dedup_key)
+        if ll2_id:
+            existing_ll2_ids.add(ll2_id)
 
     if to_append:
         all_rows = existing_rows + to_append
