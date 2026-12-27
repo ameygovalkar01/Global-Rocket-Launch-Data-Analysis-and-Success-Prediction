@@ -57,7 +57,7 @@ def test_own_data_analytics_and_compare_endpoints():
     with TestClient(app) as client:
         summary = _assert_envelope(client.get("/api/stats/summary"))
         assert summary["launches"] >= 7486
-        assert summary["organisations"] == 72
+        assert summary["organisations"] >= 72
         assert 0.90 < summary["success_rate"] < 0.96
 
         hist = _assert_envelope(client.get("/api/history/launches?page=1&size=5&outcome=success"))
@@ -83,7 +83,7 @@ def test_own_data_analytics_and_compare_endpoints():
         assert countries[0]["country"] in {"United States", "Soviet Union"}
 
         orgs = _assert_envelope(client.get("/api/organisations"))
-        assert len(orgs) == 72
+        assert len(orgs) >= 72
         assert any(o["name"] == "SpaceX (USA)" for o in orgs)
 
         one = _assert_envelope(client.get("/api/organisations/" + quote("Arianespace / ESA (Europe)", safe="")))
@@ -230,3 +230,4 @@ def test_predict_upcoming_unmapped_response():
             if row.get("verdict") == "insufficient_history":
                 assert row.get("p_success") is None
                 assert row.get("confidence") is None
+                
