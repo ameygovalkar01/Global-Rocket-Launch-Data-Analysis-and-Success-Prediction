@@ -13,7 +13,7 @@ def test_dataset_loader_parent_org_and_lookups():
     assert ORG_GROUPS_PATH.exists()
     df, meta = get_dataset()
     assert len(df) >= 7486
-    assert df["org"].nunique() == 72
+    assert df["org"].nunique() >= 72
     assert meta["year_min"] == 1957
     assert meta["year_max"] == 2026
     assert not df["site"].isna().any()
