@@ -28,7 +28,9 @@ import json
 import os
 import sys
 import tempfile
-from datetime import datetime
+import re
+import unicodedata
+from datetime import date, datetime
 from pathlib import Path
 
 from backend.config import DATA_DIR, DATA_SNAPSHOTS_DIR
@@ -206,19 +208,108 @@ def _write_clean_csv_atomic(new_rows: list[dict], fieldnames: list[str], csv_pat
         raise
 
 
+_MISSING_TOKENS = {"", "-", "?", "n/a", "nan", "none", "unknown", "tbd"}
+_GCAT_TAG_RE = re.compile(r"^\d{4}-(?:\d{3}|[EUF]\d{2})$", re.IGNORECASE | re.ASCII)
+
+
+def _norm(value) -> str:
+    """Normalize text for dedup: NFKC Unicode, collapsed whitespace, casefold, drop placeholders."""
+    if value is None:
+        return ""
+    if isinstance(value, float) and value != value:  # NaN
+        return ""
+    text = unicodedata.normalize("NFKC", str(value))
+    text = re.sub(r"[\ufeff\u200b\u200c\u200d]", "", text)
+    text = re.sub(r"[\u2010-\u2015]", "-", text)
+    text = " ".join(text.split()).casefold()
+    return "" if text in _MISSING_TOKENS else text
+
+
+def _parse_iso_date(raw) -> date | None:
+    """Parse date/datetime, YYYY-MM-DD (or ISO timestamp), YYYY-M-D, or GCAT 'YYYY Mon D'."""
+    if raw is None:
+        return None
+    if isinstance(raw, datetime):
+        return raw.date()
+    if isinstance(raw, date):
+        return raw
+    if isinstance(raw, float) and raw != raw:  # NaN
+        return None
+    s = " ".join(str(raw).split())
+    if not s or s.casefold() in _MISSING_TOKENS:
+        return None
+    # Strict ISO date prefix (rejects '2024-01-01junk')
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|[T ])", s)
+    if m:
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    # GCAT raw format e.g. '2024 Jan  1' or '1957 Oct  4 1928:34'
+    s_clean = re.sub(r"^(\d{4} [A-Za-z]{3,9}\s+\d{1,2})\s+\d{4}(?::\d{2})?$", r"\1", s)
+    for fmt in ("%Y %b %d", "%Y %B %d"):
+        try:
+            return datetime.strptime(s_clean, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def _is_gcat_tag(tag) -> bool:
+    if not isinstance(tag, str):
+        return False
+    return _GCAT_TAG_RE.fullmatch(tag.strip()) is not None
+
+
+def _is_duplicate_row(row: dict, existing: list[dict]) -> bool:
+    """Return True if row matches an existing launch by tag (+-1d) or (rocket, site_code) within +-1d."""
+    r_tag = _norm(row.get("launch_tag"))
+    r_date = _parse_iso_date(row.get("date"))
+    r_rocket = _norm(row.get("rocket"))
+    r_site = _norm(row.get("site_code"))
+
+    for ex in existing:
+        ex_tag = _norm(ex.get("launch_tag"))
+        ex_date = _parse_iso_date(ex.get("date"))
+
+        # Same GCAT catalog ID within +-1 day (or exact if dates missing)
+        if r_tag and ex_tag and r_tag == ex_tag and _is_gcat_tag(r_tag):
+            if (r_date and ex_date and abs((r_date - ex_date).days) <= 1) or (not r_date and not ex_date):
+                return True
+
+        # Two DIFFERENT GCAT catalog IDs must never be fuzzy-merged
+        if r_tag and ex_tag and _is_gcat_tag(r_tag) and _is_gcat_tag(ex_tag) and r_tag != ex_tag:
+            continue
+
+        # Cross-source fuzzy match: same normalized (rocket, site_code) within +-1 day
+        if r_date and ex_date and abs((r_date - ex_date).days) <= 1:
+            ex_rocket = _norm(ex.get("rocket"))
+            ex_site = _norm(ex.get("site_code"))
+            if r_rocket and r_site and ex_rocket == r_rocket and ex_site == r_site:
+                return True
+    return False
+
+
 def _dedup_launches(existing: list[dict], new_rows: list[dict]) -> list[dict]:
-    """Deduplicate new rows against existing by launch_tag + date + provider + rocket."""
-    existing_keys = {
-        (r["launch_tag"], r["date"], r["provider"], r["rocket"])
-        for r in existing
-        if r.get("launch_tag") and r.get("date")
-    }
+    """Deduplicate new rows against existing CSV rows and within the new batch."""
+    seen = list(existing)
     result = []
-    for row in new_rows:
-        key = (row.get("launch_tag", ""), row.get("date", ""), row.get("provider", ""), row.get("rocket", ""))
-        if key not in existing_keys:
+    ordered = sorted(
+        new_rows,
+        key=lambda r: (
+            0 if _is_gcat_tag(_norm(r.get("launch_tag"))) else 1,
+            _parse_iso_date(r.get("date")) or date.max,
+        ),
+    )
+    for row in ordered:
+        if not _is_duplicate_row(row, seen):
             result.append(row)
-            existing_keys.add(key)  # avoid dupes within the new batch too
+            seen.append(row)
+        else:
+            print(
+                f"  DEDUP SKIP: {row.get('launch_tag', '')!r} | {row.get('date', '')} | "
+                f"{row.get('rocket', '')} | {row.get('site_code', '')}"
+            )
     return result
 
 
@@ -365,8 +456,9 @@ def main(argv: list[str] | None = None) -> int:
         print("No action specified. Use --apply to write, or --dry-run to preview.")
         return 1
 
-    # --apply mode: dedup + write
-    mapped = _dedup_launches([], mapped)  # existing read inside write function
+    # --apply mode: dedup against existing archive + write
+    existing_rows = _read_existing_launches_csv_path(CLEAN_CSV)
+    mapped = _dedup_launches(existing_rows, mapped)
 
     # Build full row set matching CSV contract fieldnames
     fieldnames = ["launch_tag", "date", "year", "organisation", "parent_org", "rocket",
