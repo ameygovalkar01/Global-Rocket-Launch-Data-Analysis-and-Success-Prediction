@@ -88,6 +88,7 @@ class LaunchRow(BaseModel):
     site: str
     country: str
     outcome: str = Field(..., description="'Success' or 'Failure'")
+    flight_profile: str = Field(default="orbital", description="'orbital' or 'suborbital'")
 
 
 class HistoryLaunchesData(BaseModel):

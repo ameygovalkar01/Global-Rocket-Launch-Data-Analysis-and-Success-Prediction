@@ -36,8 +36,10 @@ def _ds_meta(meta: dict[str, Any]) -> dict[str, Any]:
 
 
 @router.get("/stats/summary", response_model=StatsSummaryResponse)
-def stats_summary() -> StatsSummaryResponse:
+def stats_summary(include_suborbital: bool = Query(default=False)) -> StatsSummaryResponse:
     df, meta = get_dataset()
+    if not include_suborbital and "flight_profile" in df.columns:
+        df = df[df["flight_profile"] != "suborbital"]
     return StatsSummaryResponse(
         data={
             "launches": int(len(df)),
@@ -62,17 +64,20 @@ def history_launches(
     page: int = Query(default=1, ge=1),
     size: int = Query(default=15, ge=1, le=10000),
     format: str = Query(default="json"),
+    include_suborbital: bool = Query(default=False),
 ) -> HistoryLaunchesResponse | Response:
     df, meta = get_dataset()
+    if not include_suborbital and "flight_profile" in df.columns:
+        df = df[df["flight_profile"] != "suborbital"]
     sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, q=q)
     ordered = sub.sort_values("date", ascending=False)
 
     if format.lower() == "csv":
         buf = io.StringIO()
         writer = csv.writer(buf)
-        writer.writerow(["date", "org", "rocket", "site", "country", "outcome"])
+        writer.writerow(["date", "org", "rocket", "site", "country", "outcome", "flight_profile"])
         for row in ordered.itertuples(index=False):
-            writer.writerow([row.date, row.org, row.rocket, row.site, row.country, "Failure" if row.failed else "Success"])
+            writer.writerow([row.date, row.org, row.rocket, row.site, row.country, "Failure" if row.failed else "Success", getattr(row, "flight_profile", "orbital")])
         return Response(
             content=buf.getvalue(),
             media_type="text/csv",
@@ -90,6 +95,7 @@ def history_launches(
             "site": row.site,
             "country": row.country,
             "outcome": "Failure" if row.failed else "Success",
+            "flight_profile": getattr(row, "flight_profile", "orbital"),
         }
         for row in chunk.itertuples(index=False)
     ]
@@ -107,8 +113,11 @@ def launches_per_year(
     org: str | None = Query(default=None),
     outcome: str | None = Query(default=None),
     q: str | None = Query(default=None),
+    include_suborbital: bool = Query(default=False),
 ) -> LaunchesPerYearResponse:
     df, meta = get_dataset()
+    if not include_suborbital and "flight_profile" in df.columns:
+        df = df[df["flight_profile"] != "suborbital"]
     sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, q=q)
     if sub.empty:
         return LaunchesPerYearResponse(
