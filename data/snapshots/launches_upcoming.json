@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T13:13:20Z",
+  "fetched_at": "2026-12-27T20:52:02Z",
   "note": "Fetched from Launch Library 2",
   "data": [
     {
@@ -21,13 +21,13 @@
       "net": "2026-12-27T00:51:00Z"
     },
     {
-      "name": "Electron | BlackSky Gen-3 7",
+      "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
       "provider": "Rocket Lab",
       "rocket": "Electron",
-      "pad": "Unknown Pad",
+      "pad": "Rocket Lab Launch Complex 1A",
       "orbit": "LEO",
-      "status": "Go",
-      "net": "2026-12-27T12:45:00Z"
+      "status": "Success",
+      "net": "2026-12-27T13:56:00Z"
     },
     {
       "name": "Vega-C | IRIDE 1",
