@@ -183,6 +183,16 @@ def normalize_rocket(rocket: str | None) -> str | None:
         return "HANBIT-NANO"
     if re.search(r"\bvikram[\s\-]+(?:1|i)\b", low):
         return "Vikram-1"
+    if re.search(r"\bvulcan\s+vc6l\b", low):
+        return "Vulcan VC6L"
+    if m := re.search(r"\bh3[\s\-]*(\d{2})\b", low):
+        return f"H3-{m.group(1)}"
+    if re.search(r"\bminotaur\s+i\s+lite\b", low):
+        return "Minotaur I Lite"
+    if re.search(r"\bpallas[\s\-]+1\b", low):
+        return "Pallas-1"
+    if re.search(r"\bpegasus\s+xl\b", low):
+        return "Pegasus XL"
 
     return None
 
@@ -199,6 +209,8 @@ def resolve_pad(raw_pad: str | None) -> tuple[str, str, str] | None:
         return next(iter(matches.values()))
     if len(matches) == 2 and any(v[1] == "HCSLS" for v in matches.values()) and any(v[1] == "WEN" for v in matches.values()):
         return next(v for v in matches.values() if v[1] == "HCSLS")
+    if len(matches) == 2 and any(v[1] == "YJ" for v in matches.values()) and any(v[1] == "HHAI" for v in matches.values()):
+        return next(v for v in matches.values() if v[1] == "YJ")
     return None
 
 
