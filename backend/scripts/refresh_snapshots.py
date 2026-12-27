@@ -4,6 +4,8 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import sys
+
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[2]  # repo root from backend/scripts/
