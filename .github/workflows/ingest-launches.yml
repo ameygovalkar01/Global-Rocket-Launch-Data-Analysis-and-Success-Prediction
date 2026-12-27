@@ -1,12 +1,17 @@
 name: Ingest LL2 Snapshots
 
 on:
+  workflow_run:
+    workflows: ["Refresh External API Snapshots"]
+    types: [completed]
   workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * 1"  # Mondays at 06:00 UTC
+
+permissions:
+  contents: write
 
 jobs:
   ingest-launches:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,12 +19,27 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: "3.12"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e .
+          pip install -e . pytest
 
       - name: Run ingest
         run: python -m backend.scripts.ingest_launches --apply
+
+      - name: Run tests
+        run: pytest backend/tests
+
+      - name: Commit updated CSV if changed
+        run: |
+          if [ -n "$(git status --porcelain data/launches_clean.csv)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/launches_clean.csv
+            git commit -m "chore: auto-ingest deduplicated LL2 launches"
+            git push
+          else
+            echo "No new launches to commit."
+          fi
