@@ -191,7 +191,7 @@ def _write_clean_csv_atomic(new_rows: list[dict], fieldnames: list[str], csv_pat
     fd, tmp_path = tempfile.mkstemp(dir=str(BACKUPS_DIR), suffix=".csv.tmp")
     try:
         with os.fdopen(fd, "w", newline="", encoding="utf-8") as tmp_fh:
-            writer = csv.DictWriter(tmp_fh, fieldnames=fieldnames)
+            writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
             writer.writeheader()
             for row in all_rows:
                 writer.writerow(row)
