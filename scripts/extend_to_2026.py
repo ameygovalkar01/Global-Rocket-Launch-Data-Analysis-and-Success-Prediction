@@ -11,6 +11,10 @@ Output names are mapped to the Kaggle spellings; anything unmapped keeps the raw
 data/kaggle/launches.json for duplicates such as two spellings of one agency."""
 import argparse, json, pathlib, time, urllib.request, urllib.error
 from datetime import date
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--from', dest='start', default='2023-01-01')

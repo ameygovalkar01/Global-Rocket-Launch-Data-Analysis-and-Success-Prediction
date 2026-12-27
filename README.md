@@ -154,7 +154,7 @@ uvicorn backend.main:app --reload
 
 ```bash
 # Run all 71 offline-isolated tests
-pytest backend/tests -v
+pytest -v
 
 # Retrain model & regenerate reports/
 python -m backend.ml.train
@@ -208,6 +208,10 @@ launch-analytics/
 ├── data/
 │   ├── launches_clean.csv          # 7,488 GCAT launches (1957–2026)
 │   ├── raw/org_groups.csv          # GCAT org → parent_org mapping
+│   ├── pad_map.csv                 # Pad → (site_name, site_code, country_code) mapping
+│   ├── ingest_rejects.csv          # Rejected/quarantined ingest records
+│   ├── pending_review.csv          # Launches awaiting manual mapping review
+│   ├── suborbital_rockets.csv      # Suborbital rocket names (e.g. "haste")
 │   └── snapshots/*.json            # Offline/rate-limited fallbacks
 ├── models/
 │   ├── best_model.joblib           # Trained Random Forest model
@@ -216,13 +220,19 @@ launch-analytics/
 │   ├── metrics.csv                   # Model metrics
 │   ├── curves.json                   # PR/ROC curves
 │   └── feature_importance.csv      # Feature importance rankings
-├── scripts/                        # kaggle_to_json.py, extend_to_2026.py (build-time)
+├── scripts/
+│   ├── extend_to_2026.py           # Extend history to 2026 via LL2 v2.3.0
+│   └── sync_launches.py            # Sync launches from Launch Library 2
 ├── docs/                           # DECISIONS.md
 ├── .github/workflows/
 │   ├── ci.yml                       # CI pipeline
 │   ├── ingest-launches.yml        # Phase 3.1: automated ingestion
 │   └── refresh-snapshots.yml      # Snapshot refresh scheduler
 ├── pyproject.toml                  # Pytest, Ruff, build config
+├── tests/
+│   ├── test_ll2_v230_fixture.py    # LL2 v2.3.0 fixture validation
+│   └── fixtures/
+│       └── ll2_v230_previous.json  # LL2 v2.3.0 previous JSON fixture
 └── requirements.txt                # Pinned deps (root for Render)
 ```
 
