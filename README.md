@@ -17,7 +17,7 @@
 | Page | Description |
 |------|-------------|
 | 🏠 **Home** | KPI dashboard, next launch countdown, ISS live tracker, annual cadence chart |
-| 🌍 **Global Explorer** | Filter 7,488 launches by year, country, org, outcome; CSV export |
+| 🌍 **Global Explorer** | Filter 7,489 launches by year, country, org, outcome, category; CSV export |
 | ⚖️ **Compare** | Benchmark 2–4 agencies side-by-side (cadence + reliability) |
 | 🔮 **Predict** | ML success probability with factor-impact breakdown & what-if scenarios |
 | 🚀 **SpaceX** | Falcon 1/9/Heavy specs, pad stats, booster reuse charts (archived) |
@@ -34,7 +34,7 @@ Launch analytics projects usually break in one of two ways:
 
 | Problem | This Project's Solution |
 |---------|------------------------|
-| **Future schedules pollute historical rates** | Strict separation: `data/launches_clean.csv` = **completed missions only** (7,488 rows, 1957–2026), with live upstream data handled separately |
+| **Future schedules pollute historical rates** | Strict separation: `data/launches_clean.csv` = **completed missions only** (7,489 rows, 1957–2026), with live upstream data handled separately |
 | **Browsers hammer free APIs → 429 errors** | Server-side **TTLCache + RateLimiter + CircuitBreaker** with disk snapshot fallbacks |
 
 ---
@@ -42,11 +42,12 @@ Launch analytics projects usually break in one of two ways:
 ## ✨ Key Features
 
 ### 📈 Historical Archive (`data/launches_clean.csv`)
-- **7,488** completed orbital/deep-space launches (1957-10-04 → 2026-12-26)
+- **7,489** completed orbital/deep-space launches (1957-10-04 → 2026-12-26)
 - **508 failures** (6.78% failure rate)
 - **74 unique `parent_org` entries** via GCAT groupings
 - **0 rejected final-status launches** in `data/ingest_rejects.csv`
 - **22 countries** with flag resolution
+- **1,086 duplicate-date rows** (same-day calendar ties)
 
 ### 🛰️ Live Telemetry (7 External APIs)
 | Source | Endpoints | Fallback |
@@ -57,11 +58,11 @@ Launch analytics projects usually break in one of two ways:
 | SpaceX v4 (archived) | Rockets, Launches, Landings | `data/snapshots/spacex_*.json` |
 
 ### 🤖 ML Failure-Risk Classifier
-- **Algorithm**: Random Forest (selected via TimeSeriesSplit CV)
+- **Algorithm**: Soft-voting ensemble (trained 2026-12-27, 7,489 total rows, threshold 0.525)
 - **Features**: 8 strictly past-only, leak-free features (Laplace-smoothed)
 - **Target**: Failure = positive class (partial + prelaunch failures included)
-- **Split**: Chronological 80/20 (train: 5,974 rows, test: 1,494 rows)
-- **Metrics (test set)**: PR-AUC **0.3655**, ROC-AUC **0.8838**, F1 **0.4593**
+- **Split**: Chronological 80/20 (train: 5,994 rows, test: 1,499 rows)
+- **Metrics (test set)**: PR-AUC **0.3357**, ROC-AUC **0.8746**, F1 **0.4627**
 
 ### 🔄 Phase 3.1 Automated Ingestion Pipeline
 - **`backend/scripts/ingest_launches.py`** — Core ingest script. Reads LL2 snapshots, maps via `backend.data.aliases`, resolves ambiguous providers/rockets/pads, writes mapped launches to `launches_clean.csv` and rejected entries to `ingest_rejects.csv`. Default dry-run mode lists changes without modifying files.
@@ -90,7 +91,7 @@ python -m backend.scripts.ingest_launches --apply
 ## 🤖 Model & Evaluation
 
 ### Training Pipeline (`backend/ml/train.py`)
-- **Split**: Chronological 80/20 on `date` (train: 5,974 rows, test: 1,494 rows)
+- **Split**: Chronological 80/20 on `date` (train: 5,994 rows, test: 1,499 rows)
 - **CV**: 4-fold `TimeSeriesSplit` maximizing failure-class PR-AUC
 - **Threshold**: Tuned on validation folds for max F1 (selected: **0.525**)
 
@@ -111,14 +112,14 @@ python -m backend.scripts.ingest_launches --apply
 ### Test-Set Metrics (Failure = Positive Class)
 | Model / Baseline | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |------------------|-----------|--------|-----|---------|--------|
-| Baseline: always success | 0.000 | 0.000 | 0.000 | 0.500 | 0.0381 |
-| Baseline: low org rate | 0.3279 | 0.3509 | 0.3390 | 0.8472 | 0.2594 |
-| Logistic Regression | 0.2787 | **0.5965** | 0.3799 | 0.8855 | 0.2587 |
-| **Random Forest (selected)** | 0.3974 | 0.5439 | **0.4593** | 0.8838 | **0.3655** |
-| XGBoost | **0.3898** | 0.4035 | 0.3966 | 0.8393 | 0.3134 |
-| Soft-voting ensemble | 0.3596 | 0.5614 | 0.4384 | **0.8869** | 0.3354 |
+| Baseline: always success | 0.000 | 0.000 | 0.000 | 0.500 | 0.0367 |
+| Baseline: low org rate | 0.3279 | 0.3636 | 0.3448 | 0.8456 | 0.2585 |
+| Logistic Regression | 0.2683 | 0.6 | 0.3708 | 0.8818 | 0.2549 |
+| **Random Forest (selected)** | 0.3298 | 0.5636 | **0.4161** | **0.8853** | **0.3476** |
+| XGBoost | 0.1714 | 0.5455 | 0.2609 | 0.7591 | 0.2341 |
+| Soft-voting ensemble | 0.3924 | 0.5636 | 0.4627 | 0.8746 | 0.3357 |
 
-**Confusion Matrix** (threshold 0.525): `TN=1386`, `FP=51`, `FN=26`, `TP=31` (1,494 test launches)
+**Confusion Matrix** (threshold 0.475): `TN=1245`, `FP=87`, `FN=37`, `TP=36` (1,499 test launches)
 
 ---
 
@@ -153,7 +154,7 @@ uvicorn backend.main:app --reload
 ### Development Commands
 
 ```bash
-# Run all 71 offline-isolated tests
+# Run all offline-isolated tests
 pytest -v
 
 # Retrain model & regenerate reports/
@@ -206,7 +207,7 @@ launch-analytics/
 │   ├── js/                         # app.js, art.js, sample.js, tw-config.js, pages/*.js
 │   └── data/sample/                # {launches,external}.json (offline fallbacks)
 ├── data/
-│   ├── launches_clean.csv          # 7,488 GCAT launches (1957–2026)
+│   ├── launches_clean.csv          # 7,489 GCAT launches (1957–2026)
 │   ├── raw/org_groups.csv          # GCAT org → parent_org mapping
 │   ├── pad_map.csv                 # Pad → (site_name, site_code, country_code) mapping
 │   ├── ingest_rejects.csv          # Rejected/quarantined ingest records
@@ -223,6 +224,7 @@ launch-analytics/
 ├── scripts/
 │   ├── extend_to_2026.py           # Extend history to 2026 via LL2 v2.3.0
 │   └── sync_launches.py            # Sync launches from Launch Library 2
+│   └── kaggle_to_json.py         # (deleted) Previous script for Kaggle dataset conversion
 ├── docs/                           # DECISIONS.md
 ├── .github/workflows/
 │   ├── ci.yml                       # CI pipeline

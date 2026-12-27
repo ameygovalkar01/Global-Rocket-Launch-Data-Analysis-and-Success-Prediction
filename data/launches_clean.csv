@@ -7460,16 +7460,13 @@ launch_tag,date,year,organisation,parent_org,rocket,mission,site_code,site_name,
 2026-269 ,2026-11-27,2026,SAST,CASC (China),Chang Zheng 6A,Yaogan 50-04,TYSC,Taiyuan weixing fashe zhongxin,CN,0,orbital,
 2026-270 ,2026-11-29,2026,ZHSH/SAST,CASC (China),Chang Zheng 6C,ZK-12/13,TYSC,Taiyuan weixing fashe zhongxin,CN,0,orbital,
 2026-271 ,2026-11-29,2026,SPX,SpaceX (USA),Falcon 9,Cygnus NG-25,CC,"Cape Canaveral Air Station, Florida",US,0,orbital,
-Long March 6C | 4 satellites,2026-11-29,2026,CALT,CASC (China),Chang Zheng 6C,4 satellites,TYSC,Taiyuan weixing fashe zhongxin,CN,0,orbital,13270554-4bdb-42ae-916f-1bb54492204f
 2026-272 ,2026-11-30,2026,SPX,SpaceX (USA),Falcon 9,SBST R-7,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0,orbital,
 2026-273 ,2026-12-01,2026,ZKYT,ZKYT,Lijian-1,-,YJ,Yangjiang launch area,CN,0,orbital,
 2026-274 ,2026-12-02,2026,EXPACE,EXPACE,Kuaizhou-11,Dier-6/Dier-11,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,orbital,
 2026-275 ,2026-12-03,2026,GKLS,Soviet / Russian military space forces,Soyuz-2-1B,Rassvet-3 G3,GIK-1,1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF,RU,0,orbital,
-Soyuz 2.1b | 16 x Rassvet-3,2026-12-03,2026,FKA,Roscosmos (Russia),Soyuz-2-1B,16 x Rassvet-3,GIK-1,1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF,RU,0,orbital,a7943bb6-c5b4-4c16-b2c1-b2fc1dbae9ef
 2026-276 ,2026-12-04,2026,SPX,SpaceX (USA),Falcon 9,MDA CHORUS,CC,"Cape Canaveral Air Station, Florida",US,0,orbital,
 2026-277 ,2026-12-05,2026,SPX,SpaceX (USA),Falcon 9,NRO Starshield A10,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0,orbital,
 2026-278 ,2026-12-07,2026,SPX,SpaceX (USA),Falcon 9,OneWeb L21,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0,orbital,
-Long March 4B | Yaogan 56-22 to 27,2026-12-09,2026,SAST,CASC (China),Chang Zheng 4B,,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,orbital,
 Long March 4B | Yaogan 56-22 to 27,2026-12-09,2026,CALT,CASC (China),Chang Zheng 4B,Yaogan 56-22 to 27,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,orbital,269aaac7-1875-4fd8-88df-dadfdea16c50
 Falcon 9 Block 5 | NROL-53,2026-12-11,2026,SPX,SpaceX (USA),Falcon 9,,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0,orbital,
 Angara 1.2 | Kosmos 2622-2625?,2026-12-11,2026,VVKO,Soviet / Russian military space forces,Angara-1.2,Kosmos 2622-2625?,GIK-1,1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF,RU,0,orbital,
@@ -7480,7 +7477,6 @@ Long March 12 | SatNet LEO Group 31,2026-12-14,2026,CALT,CASC (China),Chang Zhen
 HASTE | Blizzard,2026-12-16,2026,RLABN,Rocket Lab (USA/NZ),HASTE,Blizzard,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0,suborbital,
 Kinetica 1 | 2 satellites,2026-12-16,2026,ZKYT,CAS Space (Zhongke),Lijian-1,2 satellites,HHAI,Huang Hai CZ-11 launch zone,CN,0,orbital,
 Falcon 9 Block 5 | USSF-491,2026-12-17,2026,SPX,SpaceX (USA),Falcon 9,,VSFBS,"South Base, Vandenberg Space Force Base, California",US,0,orbital,
-Long March 6A | Yaogan 50-05,2026-12-18,2026,SAST,CASC (China),Chang Zheng 6A,,TYSC,Taiyuan weixing fashe zhongxin,CN,0,orbital,
 Long March 6A | Yaogan 50-05,2026-12-18,2026,CALT,CASC (China),Chang Zheng 6A,Yaogan 50-05,TYSC,Taiyuan weixing fashe zhongxin,CN,0,orbital,71b49ac5-941f-4804-9943-e9346877914a
 Falcon 9 Block 5 | Amazon Leo (LF-04),2026-12-19,2026,SPX,SpaceX (USA),Falcon 9,,CC,"Cape Canaveral Air Station, Florida",US,0,orbital,
 Kuaizhou 1A | CentiSpace-1 Group 07-01 & 02,2026-12-21,2026,EXPACE,ExPace (CASIC),Kuaizhou-1A,,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,orbital,

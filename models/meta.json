@@ -8,7 +8,7 @@
   "test_split": "Newest 20% of launches",
   "target": "1 = failed (partial and prelaunch failures included)",
   "dataset_kind": "gcat_csv",
-  "rows_total": 7488,
+  "rows_total": 7489,
   "include_year": false,
   "threshold": 0.525
 }

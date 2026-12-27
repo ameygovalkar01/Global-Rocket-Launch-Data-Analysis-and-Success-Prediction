@@ -60,6 +60,7 @@ def history_launches(
     country: str | None = Query(default=None),
     org: str | None = Query(default=None),
     outcome: str | None = Query(default=None),
+    category: str | None = Query(default=None),
     q: str | None = Query(default=None),
     page: int = Query(default=1, ge=1),
     size: int = Query(default=15, ge=1, le=10000),
@@ -69,15 +70,15 @@ def history_launches(
     df, meta = get_dataset()
     if not include_suborbital and "flight_profile" in df.columns:
         df = df[df["flight_profile"] != "suborbital"]
-    sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, q=q)
+    sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, category=category, q=q)
     ordered = sub.sort_values("date", ascending=False)
 
     if format.lower() == "csv":
         buf = io.StringIO()
         writer = csv.writer(buf)
-        writer.writerow(["date", "org", "rocket", "site", "country", "outcome", "flight_profile"])
+        writer.writerow(["date", "org", "rocket", "site", "country", "outcome", "flight_profile", "launch_tag", "launch_category"])
         for row in ordered.itertuples(index=False):
-            writer.writerow([row.date, row.org, row.rocket, row.site, row.country, "Failure" if row.failed else "Success", getattr(row, "flight_profile", "orbital")])
+            writer.writerow([row.date, row.org, row.rocket, row.site, row.country, "Failure" if row.failed else "Success", getattr(row, "flight_profile", "orbital"), getattr(row, "launch_tag", ""), getattr(row, "launch_category", "orbital")])
         return Response(
             content=buf.getvalue(),
             media_type="text/csv",
@@ -96,6 +97,8 @@ def history_launches(
             "country": row.country,
             "outcome": "Failure" if row.failed else "Success",
             "flight_profile": getattr(row, "flight_profile", "orbital"),
+            "launch_tag": getattr(row, "launch_tag", ""),
+            "launch_category": getattr(row, "launch_category", "orbital"),
         }
         for row in chunk.itertuples(index=False)
     ]

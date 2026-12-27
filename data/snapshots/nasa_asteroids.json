@@ -1,47 +1,7 @@
 {
-  "fetched_at": "2026-12-26T16:54:03Z",
+  "fetched_at": "2026-12-27T10:38:22Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "2009 DT10",
-      "date": "2026-12-26",
-      "diameter_m": 116,
-      "velocity_kmh": 44798,
-      "miss_km": 29079940,
-      "hazardous": false
-    },
-    {
-      "name": "2018 YV",
-      "date": "2026-12-26",
-      "diameter_m": 143,
-      "velocity_kmh": 40798,
-      "miss_km": 35246839,
-      "hazardous": false
-    },
-    {
-      "name": "2013 UG1",
-      "date": "2026-12-26",
-      "diameter_m": 130,
-      "velocity_kmh": 73631,
-      "miss_km": 42285725,
-      "hazardous": false
-    },
-    {
-      "name": "2016 QZ1",
-      "date": "2026-12-26",
-      "diameter_m": 118,
-      "velocity_kmh": 44992,
-      "miss_km": 43190178,
-      "hazardous": false
-    },
-    {
-      "name": "2015 YT",
-      "date": "2026-12-26",
-      "diameter_m": 29,
-      "velocity_kmh": 79913,
-      "miss_km": 68597378,
-      "hazardous": false
-    },
     {
       "name": "2020 AF2",
       "date": "2026-12-27",
@@ -96,6 +56,46 @@
       "diameter_m": 65,
       "velocity_kmh": 16690,
       "miss_km": 19628957,
+      "hazardous": false
+    },
+    {
+      "name": "2020 AM",
+      "date": "2026-12-28",
+      "diameter_m": 49,
+      "velocity_kmh": 10181,
+      "miss_km": 25429328,
+      "hazardous": false
+    },
+    {
+      "name": "2018 YC2",
+      "date": "2026-12-28",
+      "diameter_m": 124,
+      "velocity_kmh": 149438,
+      "miss_km": 25486312,
+      "hazardous": false
+    },
+    {
+      "name": "2019 UT9",
+      "date": "2026-12-28",
+      "diameter_m": 839,
+      "velocity_kmh": 68287,
+      "miss_km": 39377797,
+      "hazardous": false
+    },
+    {
+      "name": "2015 PP291",
+      "date": "2026-12-28",
+      "diameter_m": 945,
+      "velocity_kmh": 76966,
+      "miss_km": 55820658,
+      "hazardous": false
+    },
+    {
+      "name": "2008 FS6",
+      "date": "2026-12-28",
+      "diameter_m": 143,
+      "velocity_kmh": 24153,
+      "miss_km": 67747418,
       "hazardous": false
     }
   ]

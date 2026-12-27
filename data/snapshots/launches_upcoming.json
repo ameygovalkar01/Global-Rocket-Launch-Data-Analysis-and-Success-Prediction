@@ -1,42 +1,24 @@
 {
-  "fetched_at": "2026-12-26T16:53:35Z",
+  "fetched_at": "2026-12-27T13:13:20Z",
   "note": "Fetched from Launch Library 2",
   "data": [
-    {
-      "name": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-      "provider": "Russian Space Forces",
-      "rocket": "Soyuz 2.1b/Fregat",
-      "pad": "43/4 (43R)",
-      "orbit": "Elliptical",
-      "status": "Success",
-      "net": "2026-12-26T05:30:00Z"
-    },
-    {
-      "name": "Long March 4B | Yaogan 56-04 to 09",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 4B",
-      "pad": "Launch Area 94 (SLS-2 / 603)",
-      "orbit": "LEO",
-      "status": "Success",
-      "net": "2026-12-26T11:40:00Z"
-    },
     {
       "name": "Falcon 9 Block 5 | Starlink Group 15-21",
       "provider": "SpaceX",
       "rocket": "Falcon 9",
       "pad": "Space Launch Complex 4E",
       "orbit": "LEO",
-      "status": "Go",
-      "net": "2026-12-26T20:07:45Z"
+      "status": "Success",
+      "net": "2026-12-26T22:28:02Z"
     },
     {
-      "name": "Smart Dragon 3 | Geely Constellation Group 07?",
+      "name": "Smart Dragon 3 | Geely Constellation Group 07",
       "provider": "China Rocket Co. Ltd.",
       "rocket": "Smart Dragon 3",
       "pad": "Haiyang offshore launch location",
       "orbit": "LEO",
-      "status": "Go",
-      "net": "2026-12-27T00:50:00Z"
+      "status": "Success",
+      "net": "2026-12-27T00:51:00Z"
     },
     {
       "name": "Electron | BlackSky Gen-3 7",
@@ -45,7 +27,7 @@
       "pad": "Unknown Pad",
       "orbit": "LEO",
       "status": "Go",
-      "net": "2026-12-27T12:15:00Z"
+      "net": "2026-12-27T12:45:00Z"
     },
     {
       "name": "Vega-C | IRIDE 1",
@@ -142,6 +124,24 @@
       "provider": "SpaceX",
       "rocket": "Falcon 9",
       "pad": "Space Launch Complex 40",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2027-01-31T00:00:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | NROL-195",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2027-01-31T00:00:00Z"
+    },
+    {
+      "name": "SSLV | AayulSAT-1A & others",
+      "provider": "Indian Space Research Organization",
+      "rocket": "SSLV",
+      "pad": "Satish Dhawan Space Centre First Launch Pad",
       "orbit": "LEO",
       "status": "TBD",
       "net": "2027-01-31T00:00:00Z"

@@ -48,6 +48,21 @@ def _parse_date(raw: str) -> str:
     return match.group(0) if match else ""
 
 
+
+def _classify_launch_category(launch_tag: str, flight_profile: str) -> str:
+    """Classify a launch using GCAT launch_tag prefixes and flight_profile."""
+    if flight_profile == "suborbital":
+        return "suborbital"
+    tag = (launch_tag or "").strip()
+    if re.match(r"^\d{4}-E\d+", tag):
+        return "experimental_prelaunch"
+    if re.match(r"^\d{4}-U\d+", tag):
+        return "unconfirmed_test"
+    if re.match(r"^\d{4}-F\d+", tag):
+        return "failure"
+    return "orbital"
+
+
 def load_launches_clean_csv(csv_path: Path) -> pd.DataFrame:
     """Load GCAT launches_clean.csv using parent_org (falling back to lookups.resolve_org for raw codes)."""
     raw = pd.read_csv(csv_path, dtype=str, keep_default_na=True)
@@ -75,6 +90,10 @@ def load_launches_clean_csv(csv_path: Path) -> pd.DataFrame:
         df["flight_profile"] = raw["flight_profile"].fillna("orbital").astype(str).str.strip().replace("", "orbital")
     else:
         df["flight_profile"] = "orbital"
+    df["launch_category"] = [
+        _classify_launch_category(t, fp)
+        for t, fp in zip(df["launch_tag"], df["flight_profile"])
+    ]
     df = df[df["date"] != ""].sort_values("date").reset_index(drop=True)
     return df
 
@@ -166,6 +185,7 @@ def filter_launches(
     country: str | None = None,
     org: str | None = None,
     outcome: str | None = None,
+    category: str | None = None,
     q: str | None = None,
 ) -> pd.DataFrame:
     """Filter launches by year bounds, country, organisation, outcome, and free-text query."""
@@ -181,6 +201,8 @@ def filter_launches(
     if outcome in {"success", "failure"}:
         want_fail = 1 if outcome == "failure" else 0
         sub = sub[sub["failed"] == want_fail]
+    if category and "launch_category" in sub.columns:
+        sub = sub[sub["launch_category"] == category]
     if q:
         needle = q.strip().lower()
         if needle:
