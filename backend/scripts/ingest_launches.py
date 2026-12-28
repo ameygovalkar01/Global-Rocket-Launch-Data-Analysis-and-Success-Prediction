@@ -352,6 +352,29 @@ def main(argv: list[str] | None = None) -> int:
             pad_raw = item.get("pad")
             status_raw = item.get("status")
 
+            net_raw = item.get("net")
+            if not str(status_raw or "").strip():
+                rejected.append({
+                    "original_name": item.get("name", ""),
+                    "provider": provider_raw or "",
+                    "rocket": rocket_raw or "",
+                    "pad": pad_raw or "",
+                    "status": "",
+                    "reject_reason": "missing status",
+                })
+                continue
+
+            if _parse_iso_date(net_raw) is None:
+                rejected.append({
+                    "original_name": item.get("name", ""),
+                    "provider": provider_raw or "",
+                    "rocket": rocket_raw or "",
+                    "pad": pad_raw or "",
+                    "status": status_raw or "",
+                    "reject_reason": f"invalid net={net_raw!r}",
+                })
+                continue
+
             # If status was non-final, it's a skip (not a reject)
             if not _is_final_status(status_raw):
                 skipped.append({
@@ -433,12 +456,27 @@ def main(argv: list[str] | None = None) -> int:
                     "date": item.get("net", ""),
                 })
         else:
-            # Add launch_tag and date from the item
-            mapped.append({**mapped_launch, "launch_tag": item.get("name", ""), "date": item.get("net", "")})
+            net_raw = item.get("net")
+            if _parse_iso_date(net_raw) is None:
+                rejected.append({
+                    "original_name": item.get("name", ""),
+                    "provider": item.get("provider") or "",
+                    "rocket": item.get("rocket") or "",
+                    "pad": item.get("pad") or "",
+                    "status": item.get("status") or "",
+                    "reject_reason": f"invalid net={net_raw!r}",
+                })
+            else:
+                # Add launch_tag and date from the item
+                mapped.append({**mapped_launch, "launch_tag": item.get("name", ""), "date": net_raw})
+
+    existing_rows = _read_existing_launches_csv_path(CLEAN_CSV)
+    mapped_deduped = _dedup_launches(existing_rows, mapped)
 
     if args.dry_run:
+        dups = len(mapped) - len(mapped_deduped)
         print(f"Dry-run summary:")
-        print(f"  Would map: {len(mapped)} launches to launches_clean.csv")
+        print(f"  Would map: {len(mapped_deduped)} launches to launches_clean.csv ({dups} duplicates skipped)")
         print(f"  Would reject: {len(rejected)} launches to ingest_rejects.csv")
         print(f"  Would skip: {len(skipped)} launches (non-final status)")
         for r in rejected:
@@ -451,9 +489,8 @@ def main(argv: list[str] | None = None) -> int:
         print("No action specified. Use --apply to write, or --dry-run to preview.")
         return 1
 
-    # --apply mode: dedup against existing archive + write
-    existing_rows = _read_existing_launches_csv_path(CLEAN_CSV)
-    mapped = _dedup_launches(existing_rows, mapped)
+    # --apply mode: already deduped above
+    mapped = mapped_deduped
 
     # Build full row set matching CSV contract fieldnames
     fieldnames = ["launch_tag", "date", "year", "organisation", "parent_org", "rocket",
@@ -522,7 +559,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if "haste" in (r.get("rocket", "").lower()):
             non_orbital_rows.append(r)
-          else:
+        else:
             orbital_rows.append(r)
 
     # Write orbital rows atomically (also creates backup)
@@ -547,7 +584,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in rejected:
             writer.writerow(r)
 
-    print(f"Ingested {len(mapped)} mapped launches into data/launches_clean.csv")
+    print(f"Ingested {len(orbital_rows)} mapped launches into data/launches_clean.csv")
     print(f"Rejected {len(rejected)} final-status launches into data/ingest_rejects.csv")
     print(f"Skipped {len(skipped)} non-final-status launches (no CSV entry)")
     return 0
