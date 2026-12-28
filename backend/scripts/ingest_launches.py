@@ -404,15 +404,9 @@ def main(argv: list[str] | None = None) -> int:
             if pa is None:
                 reject_reasons.append(f"pad={pad_raw!r}")
 
-            # Only create reject entry if there are actual reject reasons
-            # (i.e. rescue didn't fully resolve everything)
-            has_rejection_reasons = (
-                p is None or r is None or pa is None
-            ) and not (
-                p is not None and p not in ("RLABN", "RLAB") or
-                (p is not None and provider_raw == "China Aerospace Science and Technology Corporation" and
-                 not any(rep.startswith("provider=") for rep in reject_reasons if "no dominant org" in rep))
-            )
+            # Only create reject entry if any required field is still unmapped
+            # after the Rocket Lab / CASC rescue checks above.
+            has_rejection_reasons = p is None or r is None or pa is None
 
             if has_rejection_reasons:
                 rejected.append({
@@ -528,36 +522,4 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if "haste" in (r.get("rocket", "").lower()):
             non_orbital_rows.append(r)
-        else:
-            orbital_rows.append(r)
-
-    # Write orbital rows atomically (also creates backup)
-    _write_clean_csv_atomic(orbital_rows, fieldnames)
-
-    # Route suborbital (e.g. HASTE) rows to data/launches_non_orbital.csv
-    if non_orbital_rows:
-        non_orb_exists = NON_ORBITAL_CSV.exists()
-        with open(NON_ORBITAL_CSV, "a", newline="", encoding="utf-8") as nfh:
-            nw = csv.DictWriter(nfh, fieldnames=fieldnames, extrasaction="ignore")
-            if not non_orb_exists:
-                nw.writeheader()
-            for r in non_orbital_rows:
-                nw.writerow(r)
-
-    # Write rejects CSV
-    REJECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    reject_fieldnames = ["original_name", "provider", "rocket", "pad", "status", "reject_reason"]
-    with open(REJECTS_CSV, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=reject_fieldnames)
-        writer.writeheader()
-        for r in rejected:
-            writer.writerow(r)
-
-    print(f"Ingested {len(mapped)} mapped launches into data/launches_clean.csv")
-    print(f"Rejected {len(rejected)} final-status launches into data/ingest_rejects.csv")
-    print(f"Skipped {len(skipped)} non-final-status launches (no CSV entry)")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+   
