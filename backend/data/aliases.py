@@ -116,6 +116,8 @@ PAD_ALIASES: dict[str, tuple[str, str, str]] = {
     normalize_name("Launch Complex 9A"): ("TYSC", "Taiyuan weixing fashe zhongxin", "CN"),
     normalize_name("Haiyang offshore launch location"): ("ECS", "East China Sea launch zone", "CN"),
     normalize_name("Yellow Sea (launch location 6)"): ("ECS", "East China Sea launch zone", "CN"),
+    normalize_name("43/4 (43R)"): ("GNIIPV", "GNIIP, VKS section, Plesetsk, Rossiya", "RU"),
+    normalize_name("Launch Complex 3 (LC-3/LA-1)"): ("XSC", "Xichang Space Center (Songlin), Sichuan, China", "CN"),
 }
 
 
