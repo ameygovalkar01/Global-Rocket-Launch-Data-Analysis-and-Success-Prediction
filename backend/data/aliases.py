@@ -77,7 +77,7 @@ ROCKET_ALIASES: dict[str, str] = {
     normalize_name("Long March 8A"): "Chang Zheng 8A",
     normalize_name("Long March 2C"): "Chang Zheng 2C",
     normalize_name("Long March 4B"): "Chang Zheng 4B",
-    normalize_name("Smart Dragon 3"): "Zhishenxing-1",
+    normalize_name("Smart Dragon 3"): "Jielong-3",
     normalize_name("Atlas V N22"): "Atlas V N22",
     normalize_name("H3-30"): "H3-30S",
     normalize_name("KAIROS"): "Kairos",

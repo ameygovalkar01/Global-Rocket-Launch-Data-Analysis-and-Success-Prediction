@@ -71,7 +71,7 @@ class TestMapRocket:
         assert map_rocket("Long March 8A") == "Chang Zheng 8A"
         assert map_rocket("Long March 2C") == "Chang Zheng 2C"
         assert map_rocket("Long March 4B") == "Chang Zheng 4B"
-        assert map_rocket("Smart Dragon 3") == "Zhishenxing-1"
+        assert map_rocket("Smart Dragon 3") == "Jielong-3"
         assert map_rocket("Atlas V N22") == "Atlas V N22"
         assert map_rocket("H3-30") == "H3-30S"
         assert map_rocket("KAIROS") == "Kairos"

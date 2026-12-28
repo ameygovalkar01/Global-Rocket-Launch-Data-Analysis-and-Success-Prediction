@@ -44,6 +44,7 @@ from backend.data.aliases import (
 from backend.data.lookups import ORG_LOOKUPS, resolve_org
 
 CLEAN_CSV = DATA_DIR / "launches_clean.csv"
+NON_ORBITAL_CSV = DATA_DIR / "launches_non_orbital.csv"
 REJECTS_CSV = DATA_DIR / "ingest_rejects.csv"
 BACKUPS_DIR = DATA_DIR / "backups"
 RECENT = DATA_SNAPSHOTS_DIR / "launches_recent.json"
@@ -272,8 +273,8 @@ def _is_duplicate_row(row: dict, existing: list[dict]) -> bool:
         ex_tag = _norm(ex.get("launch_tag"))
         ex_date = _parse_iso_date(ex.get("date"))
 
-        # Same GCAT catalog ID within +-1 day (or exact if dates missing)
-        if r_tag and ex_tag and r_tag == ex_tag and _is_gcat_tag(r_tag):
+        # Same normalized launch_tag (GCAT ID or LL2 name) within +-1 day (or exact if dates missing)
+        if r_tag and ex_tag and r_tag == ex_tag:
             if (r_date and ex_date and abs((r_date - ex_date).days) <= 1) or (not r_date and not ex_date):
                 return True
 
@@ -507,8 +508,41 @@ def main(argv: list[str] | None = None) -> int:
         }
         full_rows.append(full)
 
-    # Write atomically (also creates backup)
-    _write_clean_csv_atomic(full_rows, fieldnames)
+    # Alias bouncer: reject rows whose parent_org is not in the canonical archive
+    canonical_orgs = {r.get("parent_org", "").strip() for r in existing_rows if r.get("parent_org", "").strip()}
+    orbital_rows = []
+    non_orbital_rows = []
+    bounced = 0
+    for r in full_rows:
+        p_org = r.get("parent_org", "").strip()
+        if canonical_orgs and p_org not in canonical_orgs:
+            rejected.append({
+                "original_name": r.get("launch_tag", ""),
+                "provider": r.get("organisation", ""),
+                "rocket": r.get("rocket", ""),
+                "pad": r.get("site_code", ""),
+                "status": "bounced",
+                "reject_reason": f"unknown parent_org={p_org!r} (add alias to lookups.py)",
+            })
+            bounced += 1
+            continue
+        if "haste" in (r.get("rocket", "").lower()):
+            non_orbital_rows.append(r)
+        else:
+            orbital_rows.append(r)
+
+    # Write orbital rows atomically (also creates backup)
+    _write_clean_csv_atomic(orbital_rows, fieldnames)
+
+    # Route suborbital (e.g. HASTE) rows to data/launches_non_orbital.csv
+    if non_orbital_rows:
+        non_orb_exists = NON_ORBITAL_CSV.exists()
+        with open(NON_ORBITAL_CSV, "a", newline="", encoding="utf-8") as nfh:
+            nw = csv.DictWriter(nfh, fieldnames=fieldnames, extrasaction="ignore")
+            if not non_orb_exists:
+                nw.writeheader()
+            for r in non_orbital_rows:
+                nw.writerow(r)
 
     # Write rejects CSV
     REJECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
