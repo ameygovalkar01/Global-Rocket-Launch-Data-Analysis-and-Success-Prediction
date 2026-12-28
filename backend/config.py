@@ -16,6 +16,7 @@ MODELS_DIR = ROOT_DIR / "models"
 REPORTS_DIR = ROOT_DIR / "reports"
 
 LAUNCHES_CLEAN_PATH = DATA_DIR / "launches_clean.csv"
+LAUNCHES_NON_ORBITAL_PATH = DATA_DIR / "launches_non_orbital.csv"
 ORG_GROUPS_PATH = DATA_RAW_DIR / "org_groups.csv"
 SITES_RAW_PATH = DATA_RAW_DIR / "sites_raw.csv"
 SAMPLE_LAUNCHES_PATH = FRONTEND_DIR / "data" / "sample" / "launches.json"

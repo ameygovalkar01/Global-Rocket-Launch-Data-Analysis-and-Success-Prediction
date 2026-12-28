@@ -1,48 +1,48 @@
-launch_tag,date,year,organisation,parent_org,rocket,mission,site_code,site_name,country_code,failed,ll2_id
-1958-U01  ,1958-09-26,1958,NRL,NRL,Vanguard,Cloud cover satellite,CC,"Cape Canaveral Air Station, Florida",US,1,
-1959-E01  ,1959-01-21,1959,AFBMD,USAF space and missile commands (USA),Thor Agena A,-,V,"Vandenberg AFB, California",US,0,
-1959-U01  ,1959-06-25,1959,AFBMD,USAF space and missile commands (USA),Thor Agena A,CORONA C-1,V,"Vandenberg AFB, California",US,1,
-1959-E02  ,1959-09-24,1959,AFBMD,USAF space and missile commands (USA),Atlas C Able,Able IVA,CC,"Cape Canaveral Air Station, Florida",US,0,
-1960-U01  ,1960-04-15,1960,RVSN,Soviet / Russian military space forces,Vostok-L 8K72,E-3 No. 1,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,
-1963-E01  ,1963-07-10,1963,RVSN,Soviet / Russian military space forces,Vostok 8A92,Zenit-2 No. 12,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,0,
-1964-U03  ,1964-04-21,1964,AFSSD,USAF space and missile commands (USA),Thor Ablestar,Transit VBN-3,V,"Vandenberg AFB, California",US,1,
-1966-U06  ,1966-08-25,1966,MSFC,NASA (USA),Uprated Saturn I,Apollo CM-011,CC,"Cape Canaveral Air Station, Florida",US,0,
-1968-E01  ,1968-07-15,1968,RVSN,Soviet / Russian military space forces,Proton-K/D,-,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,0,
-1969-U03  ,1969-01-25,1969,RVSN,Soviet / Russian military space forces,Tsiklon-2A,US-A No. 5? reactor,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,
-1970-U02  ,1970-06-12,1970,ELDO,Arianespace / ESA (Europe),Europa I,STV 7,WOO,"Woomera Instrumented Range, Woomera, South Australia",AU,1,
-1970-U03  ,1970-11-30,1970,LERC,NASA (USA),Atlas SLV-3C Centaur,OAO B,CC,"Cape Canaveral Air Station, Florida",US,1,
-1973-U01  ,1973-04-25,1973,RVSN,Soviet / Russian military space forces,Tsiklon-2,US-A,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,
-1973-U02  ,1973-05-21,1973,CNES,CNES,Diamant B,D-5B,CSG,"Centre Spatial Guyanais, Kourou, Guyane Francaise",GUF,1,
-1973-E01  ,1973-06-26,1973,RVSN,Soviet / Russian military space forces,Kosmos 11K65M,Tselina-OM,NIIP-53,"53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,",SU,0,
-1979-U01  ,1979-10-12,1979,RVSN,Soviet / Russian military space forces,Soyuz-U,Zenit-6,NIIP-53,"53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,",SU,1,
-1980-E01  ,1980-03-18,1980,RVSN,Soviet / Russian military space forces,Vostok 8A92M,-,NIIP-53,"53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,",SU,0,
-1980-U01  ,1980-12-09,1980,AFSD,USAF space and missile commands (USA),Atlas E/MSD,PARCAE 4,VS,"South Vandenberg AFB, California",US,1,
-1987-U01  ,1987-05-15,1987,UNKS,Soviet / Russian military space forces,Energiya,Skif-DM TsM,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,
-1995-U01  ,1995-01-15,1995,ISAS,"JAXA (Japan, incl. NASDA, ISAS, MHI)",Mu-3S-II,EXPRESS,KASC,"Kagoshima Space Center, Kagoshima, Kyushu, Nippon",J,1,
-2000-U01  ,2000-02-10,2000,ISAS,"JAXA (Japan, incl. NASDA, ISAS, MHI)",M-V,ASTRO E,KASC,"Kagoshima Space Center, Kagoshima, Kyushu, Nippon",J,1,
-2001-U01  ,2001-09-21,2001,OSCC,Northrop Grumman / Orbital Sciences (USA),Taurus 2110,Warfighter-1,V,"Vandenberg AFB, California",US,1,
-2003-E01  ,2003-08-22,2003,AEB,AEB,VLS-1,-,ALCA,"CLA, Alcantara Space Center",BR,0,
-2003-U01  ,2003-09-16,2003,PLA2AC,PLA2AC,KT-1,KT-1 Test Payload,TYSC,Taiyuan weixing fashe zhongxin,CN,1,
-2015-U01  ,2015-02-11,2015,ESA/AE,Arianespace / ESA (Europe),Vega,IXV,CSG,"Centre Spatial Guyanais, Kourou, Guyane Francaise",GUF,0,
-2016-E01  ,2016-09-01,2016,SPX,SpaceX (USA),Falcon 9,Amos 6,CC,"Cape Canaveral Air Station, Florida",US,0,
-2019-E01  ,2019-08-29,2019,IRSA,IRSA,Safir,-,SEM,"Semnan missile launch site, Iran",IR,0,
-2020-U01  ,2020-11-17,2020,AE,Arianespace / ESA (Europe),Vega,SEOSAT-Ingenio,CSG,"Centre Spatial Guyanais, Kourou, Guyane Francaise",GUF,1,
-2021-U01  ,2021-07-27,2021,CALT,CASC (China),Chang Zheng 2C,DF-ZF,TYSC?,,,0,
-2022-U02  ,2022-08-07,2022,ISRO,ISRO (India),SSLV,EOS-02,SHAR,"Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India",IN,1,
-2024-U03  ,2024-06-06,2024,SPX,SpaceX (USA),Starship V1.0,Ship 29,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2024-U04  ,2024-10-13,2024,SPX,SpaceX (USA),Starship V1.0,Ship 30,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2024-U06  ,2024-11-19,2024,SPX,SpaceX (USA),Starship V1.0,Ship 31,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2025-E01  ,2025-03-01,2025,EXPACE,EXPACE,Kuaizhou-1A,Unknown,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,
-2025-U01  ,2025-04-29,2025,FFLY,FFLY,Firefly Alpha,LM-400 Tech Demo,VSFB,"Vandenberg Space Force Base, California",US,1,
-2025-U02  ,2025-05-27,2025,SPX,SpaceX (USA),Starship V2,Ship 35,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2025-U03  ,2025-08-26,2025,SPX,SpaceX (USA),Starship V2,Ship 37,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2025-U04  ,2025-10-13,2025,SPX,SpaceX (USA),Starship V2,Ship 38,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2025-U05  ,2025-11-10,2025,XIDO,XIDO,Gushenxing 1,Jixing Gaofen 04C,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,1,
-2025-U06  ,2025-12-22,2025,JAXA,"JAXA (Japan, incl. NASDA, ISAS, MHI)",H3-22S,QZS 5,TNSC,"Tanegashima Space Center, Tanegashima, Nippon",J,1,
-2026-U02  ,2026-05-22,2026,SPX,SpaceX (USA),Starship V3,Ship 39,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2026-E01  ,2026-05-29,2026,BLOR,BLOR,New Glenn 7x2,-,CC,"Cape Canaveral Air Station, Florida",US,0,
-2026-130 ,2026-06-11,2026,RLABU,Rocket Lab (USA/NZ),HASTE,MACH-TB?,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0,
-2026-U03  ,2026-06-23,2026,SPX,SpaceX (USA),Falcon 9,Starfall Demo,CC,"Cape Canaveral Air Station, Florida",US,0,
-2026-U04  ,2026-07-24,2026,SPX,SpaceX (USA),Starship V3,Ship 40,STB,"Starbase, Boca Chica Beach, Texas",US,0,
-2026-U05  ,2026-09-01,2026,XIDO,XIDO,Zhishenxing-1,-,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,
-HASTE | Blizzard,2026-12-16,2026,RLABN,Rocket Lab (USA/NZ),HASTE,Blizzard,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0,
+launch_tag,date,year,organisation,parent_org,rocket,mission,site_code,site_name,country_code,failed,ll2_id,flight_profile
+1958-U01  ,1958-09-26,1958,NRL,NRL,Vanguard,Cloud cover satellite,CC,"Cape Canaveral Air Station, Florida",US,1,,orbital
+1959-E01  ,1959-01-21,1959,AFBMD,USAF space and missile commands (USA),Thor Agena A,-,V,"Vandenberg AFB, California",US,0,,orbital
+1959-U01  ,1959-06-25,1959,AFBMD,USAF space and missile commands (USA),Thor Agena A,CORONA C-1,V,"Vandenberg AFB, California",US,1,,orbital
+1959-E02  ,1959-09-24,1959,AFBMD,USAF space and missile commands (USA),Atlas C Able,Able IVA,CC,"Cape Canaveral Air Station, Florida",US,0,,orbital
+1960-U01  ,1960-04-15,1960,RVSN,Soviet / Russian military space forces,Vostok-L 8K72,E-3 No. 1,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,,orbital
+1963-E01  ,1963-07-10,1963,RVSN,Soviet / Russian military space forces,Vostok 8A92,Zenit-2 No. 12,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,0,,orbital
+1964-U03  ,1964-04-21,1964,AFSSD,USAF space and missile commands (USA),Thor Ablestar,Transit VBN-3,V,"Vandenberg AFB, California",US,1,,orbital
+1966-U06  ,1966-08-25,1966,MSFC,NASA (USA),Uprated Saturn I,Apollo CM-011,CC,"Cape Canaveral Air Station, Florida",US,0,,orbital
+1968-E01  ,1968-07-15,1968,RVSN,Soviet / Russian military space forces,Proton-K/D,-,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,0,,orbital
+1969-U03  ,1969-01-25,1969,RVSN,Soviet / Russian military space forces,Tsiklon-2A,US-A No. 5? reactor,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,,orbital
+1970-U02  ,1970-06-12,1970,ELDO,Arianespace / ESA (Europe),Europa I,STV 7,WOO,"Woomera Instrumented Range, Woomera, South Australia",AU,1,,orbital
+1970-U03  ,1970-11-30,1970,LERC,NASA (USA),Atlas SLV-3C Centaur,OAO B,CC,"Cape Canaveral Air Station, Florida",US,1,,orbital
+1973-U01  ,1973-04-25,1973,RVSN,Soviet / Russian military space forces,Tsiklon-2,US-A,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,,orbital
+1973-U02  ,1973-05-21,1973,CNES,CNES,Diamant B,D-5B,CSG,"Centre Spatial Guyanais, Kourou, Guyane Francaise",GUF,1,,orbital
+1973-E01  ,1973-06-26,1973,RVSN,Soviet / Russian military space forces,Kosmos 11K65M,Tselina-OM,NIIP-53,"53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,",SU,0,,orbital
+1979-U01  ,1979-10-12,1979,RVSN,Soviet / Russian military space forces,Soyuz-U,Zenit-6,NIIP-53,"53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,",SU,1,,orbital
+1980-E01  ,1980-03-18,1980,RVSN,Soviet / Russian military space forces,Vostok 8A92M,-,NIIP-53,"53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,",SU,0,,orbital
+1980-U01  ,1980-12-09,1980,AFSD,USAF space and missile commands (USA),Atlas E/MSD,PARCAE 4,VS,"South Vandenberg AFB, California",US,1,,orbital
+1987-U01  ,1987-05-15,1987,UNKS,Soviet / Russian military space forces,Energiya,Skif-DM TsM,NIIP-5,"NIIP-5, Baykonur, Kazakstan",SU,1,,orbital
+1995-U01  ,1995-01-15,1995,ISAS,"JAXA (Japan, incl. NASDA, ISAS, MHI)",Mu-3S-II,EXPRESS,KASC,"Kagoshima Space Center, Kagoshima, Kyushu, Nippon",J,1,,orbital
+2000-U01  ,2000-02-10,2000,ISAS,"JAXA (Japan, incl. NASDA, ISAS, MHI)",M-V,ASTRO E,KASC,"Kagoshima Space Center, Kagoshima, Kyushu, Nippon",J,1,,orbital
+2001-U01  ,2001-09-21,2001,OSCC,Northrop Grumman / Orbital Sciences (USA),Taurus 2110,Warfighter-1,V,"Vandenberg AFB, California",US,1,,orbital
+2003-E01  ,2003-08-22,2003,AEB,AEB,VLS-1,-,ALCA,"CLA, Alcantara Space Center",BR,0,,orbital
+2003-U01  ,2003-09-16,2003,PLA2AC,PLA2AC,KT-1,KT-1 Test Payload,TYSC,Taiyuan weixing fashe zhongxin,CN,1,,orbital
+2015-U01  ,2015-02-11,2015,ESA/AE,Arianespace / ESA (Europe),Vega,IXV,CSG,"Centre Spatial Guyanais, Kourou, Guyane Francaise",GUF,0,,orbital
+2016-E01  ,2016-09-01,2016,SPX,SpaceX (USA),Falcon 9,Amos 6,CC,"Cape Canaveral Air Station, Florida",US,0,,orbital
+2019-E01  ,2019-08-29,2019,IRSA,IRSA,Safir,-,SEM,"Semnan missile launch site, Iran",IR,0,,orbital
+2020-U01  ,2020-11-17,2020,AE,Arianespace / ESA (Europe),Vega,SEOSAT-Ingenio,CSG,"Centre Spatial Guyanais, Kourou, Guyane Francaise",GUF,1,,orbital
+2021-U01  ,2021-07-27,2021,CALT,CASC (China),Chang Zheng 2C,DF-ZF,TYSC?,,,0,,orbital
+2022-U02  ,2022-08-07,2022,ISRO,ISRO (India),SSLV,EOS-02,SHAR,"Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India",IN,1,,orbital
+2024-U03  ,2024-06-06,2024,SPX,SpaceX (USA),Starship V1.0,Ship 29,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2024-U04  ,2024-10-13,2024,SPX,SpaceX (USA),Starship V1.0,Ship 30,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2024-U06  ,2024-11-19,2024,SPX,SpaceX (USA),Starship V1.0,Ship 31,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2025-E01  ,2025-03-01,2025,EXPACE,EXPACE,Kuaizhou-1A,Unknown,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,,orbital
+2025-U01  ,2025-04-29,2025,FFLY,FFLY,Firefly Alpha,LM-400 Tech Demo,VSFB,"Vandenberg Space Force Base, California",US,1,,orbital
+2025-U02  ,2025-05-27,2025,SPX,SpaceX (USA),Starship V2,Ship 35,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2025-U03  ,2025-08-26,2025,SPX,SpaceX (USA),Starship V2,Ship 37,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2025-U04  ,2025-10-13,2025,SPX,SpaceX (USA),Starship V2,Ship 38,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2025-U05  ,2025-11-10,2025,XIDO,XIDO,Gushenxing 1,Jixing Gaofen 04C,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,1,,orbital
+2025-U06  ,2025-12-22,2025,JAXA,"JAXA (Japan, incl. NASDA, ISAS, MHI)",H3-22S,QZS 5,TNSC,"Tanegashima Space Center, Tanegashima, Nippon",J,1,,orbital
+2026-U02  ,2026-05-22,2026,SPX,SpaceX (USA),Starship V3,Ship 39,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2026-E01  ,2026-05-29,2026,BLOR,BLOR,New Glenn 7x2,-,CC,"Cape Canaveral Air Station, Florida",US,0,,orbital
+2026-130 ,2026-06-11,2026,RLABU,Rocket Lab (USA/NZ),HASTE,MACH-TB?,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0,,suborbital
+2026-U03  ,2026-06-23,2026,SPX,SpaceX (USA),Falcon 9,Starfall Demo,CC,"Cape Canaveral Air Station, Florida",US,0,,orbital
+2026-U04  ,2026-07-24,2026,SPX,SpaceX (USA),Starship V3,Ship 40,STB,"Starbase, Boca Chica Beach, Texas",US,0,,orbital
+2026-U05  ,2026-09-01,2026,XIDO,XIDO,Zhishenxing-1,-,JQ,"Jiuquan Space Center, Nei Monggol Zizhiqu, China",CN,0,,orbital
+HASTE | Blizzard,2026-12-16,2026,RLABN,Rocket Lab (USA/NZ),HASTE,Blizzard,MARS,"Mid-Atlantic Regional Spaceport, Wallops Island, Virginia",US,0,,suborbital

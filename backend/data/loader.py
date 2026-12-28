@@ -14,6 +14,7 @@ import pandas as pd
 from backend.config import (
     DATA_RAW_DIR,
     LAUNCHES_CLEAN_PATH,
+    LAUNCHES_NON_ORBITAL_PATH,
     LAUNCH_CSV_PATH,
     SAMPLE_LAUNCHES_PATH,
 )
@@ -172,9 +173,18 @@ def get_dataset() -> tuple[pd.DataFrame, dict[str, Any]]:
     return df, meta
 
 
+@lru_cache(maxsize=1)
+def get_non_orbital_dataset() -> pd.DataFrame:
+    """Load and cache suborbital/experimental launches from launches_non_orbital.csv."""
+    if not LAUNCHES_NON_ORBITAL_PATH.exists():
+        return pd.DataFrame()
+    return load_launches_clean_csv(LAUNCHES_NON_ORBITAL_PATH)
+
+
 def reload_dataset() -> tuple[pd.DataFrame, dict[str, Any]]:
     """Clear the cached DataFrame and reload from disk."""
     get_dataset.cache_clear()
+    get_non_orbital_dataset.cache_clear()
     return get_dataset()
 
 

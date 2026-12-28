@@ -8,7 +8,9 @@ from typing import Any
 from fastapi import APIRouter, Query
 from fastapi.responses import Response
 
-from backend.data.loader import filter_launches, get_dataset, org_summary_row
+import pandas as pd
+
+from backend.data.loader import filter_launches, get_dataset, get_non_orbital_dataset, org_summary_row
 from backend.schemas import (
     ApiResponse,
     CompareResponse,
@@ -38,7 +40,11 @@ def _ds_meta(meta: dict[str, Any]) -> dict[str, Any]:
 @router.get("/stats/summary", response_model=StatsSummaryResponse)
 def stats_summary(include_suborbital: bool = Query(default=False)) -> StatsSummaryResponse:
     df, meta = get_dataset()
-    if not include_suborbital and "flight_profile" in df.columns:
+    if include_suborbital:
+        non_orb = get_non_orbital_dataset()
+        if not non_orb.empty:
+            df = pd.concat([df, non_orb], ignore_index=True)
+    elif "flight_profile" in df.columns:
         df = df[df["flight_profile"] != "suborbital"]
     return StatsSummaryResponse(
         data={
@@ -68,7 +74,11 @@ def history_launches(
     include_suborbital: bool = Query(default=False),
 ) -> HistoryLaunchesResponse | Response:
     df, meta = get_dataset()
-    if not include_suborbital and "flight_profile" in df.columns:
+    if include_suborbital:
+        non_orb = get_non_orbital_dataset()
+        if not non_orb.empty:
+            df = pd.concat([df, non_orb], ignore_index=True)
+    elif "flight_profile" in df.columns:
         df = df[df["flight_profile"] != "suborbital"]
     sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, category=category, q=q)
     ordered = sub.sort_values("date", ascending=False)
@@ -119,7 +129,11 @@ def launches_per_year(
     include_suborbital: bool = Query(default=False),
 ) -> LaunchesPerYearResponse:
     df, meta = get_dataset()
-    if not include_suborbital and "flight_profile" in df.columns:
+    if include_suborbital:
+        non_orb = get_non_orbital_dataset()
+        if not non_orb.empty:
+            df = pd.concat([df, non_orb], ignore_index=True)
+    elif "flight_profile" in df.columns:
         df = df[df["flight_profile"] != "suborbital"]
     sub = filter_launches(df, y0=y0, y1=y1, country=country, org=org, outcome=outcome, q=q)
     if sub.empty:
