@@ -140,14 +140,13 @@ class TestMapPad:
     def test_unmapped_pads_still_return_none(self):
         assert map_pad("Unknown Pad") is None
         assert map_pad("Space One Launch Pad") is None
-        assert map_pad("Launch Complex 3 (LC-3/LA-1)") is None
         # "Yellow Sea (launch location 6)" is now mapped to ECS; test a truly unmapped pad instead.
         assert map_pad("Generic Offshore Platform") is None
         assert map_pad(None) is None
         assert map_pad("") is None
 
     def test_table_has_verified_pads(self):
-        assert len(PAD_ALIASES) == 16
+        assert len(PAD_ALIASES) == 18
 
 
 class TestMapStatus:
