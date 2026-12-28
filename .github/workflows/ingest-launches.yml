@@ -36,10 +36,10 @@ jobs:
 
       - name: Commit updated CSV if changed
         run: |
-          if [ -n "$(git status --porcelain data/launches_clean.csv)" ]; then
+          if [ -n "$(git status --porcelain data/launches_clean.csv data/launches_non_orbital.csv data/ingest_rejects.csv)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/launches_clean.csv
+            git add data/launches_clean.csv data/launches_non_orbital.csv data/ingest_rejects.csv
             git commit -m "chore: auto-ingest deduplicated LL2 launches"
             git push
           else
