@@ -1,7 +1,16 @@
 {
-  "fetched_at": "2026-12-27T20:52:03Z",
+  "fetched_at": "2026-12-28T12:44:16Z",
   "note": "Fetched from Launch Library 2",
   "data": [
+    {
+      "name": "Vega-C | IRIDE 1",
+      "provider": "Avio S.p.A",
+      "rocket": "Vega-C",
+      "pad": "Ariane Launch Area 1 (ELV)",
+      "orbit": "LEO",
+      "status": "Deployed",
+      "net": "2026-12-28T09:44:25Z"
+    },
     {
       "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
       "provider": "Rocket Lab",
@@ -100,15 +109,6 @@
       "orbit": "LEO",
       "status": "Success",
       "net": "2026-12-19T11:18:00Z"
-    },
-    {
-      "name": "Long March 6A | Yaogan 50-05",
-      "provider": "China Aerospace Science and Technology Corporation",
-      "rocket": "Long March 6A",
-      "pad": "Launch Complex 9A",
-      "orbit": "LEO",
-      "status": "Success",
-      "net": "2026-12-18T17:12:00Z"
     }
   ]
 }

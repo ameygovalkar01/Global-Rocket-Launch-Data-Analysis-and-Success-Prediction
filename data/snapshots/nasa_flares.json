@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T20:52:05Z",
+  "fetched_at": "2026-12-28T12:44:18Z",
   "note": "Fetched from NASA DONKI",
   "data": [
     {
@@ -31,16 +31,6 @@
       "class": "M1.1",
       "net": "2026-12-02T15:08Z",
       "region": "AR14588"
-    },
-    {
-      "class": "C3.9",
-      "net": "2026-11-27T18:49Z",
-      "region": "AR14584"
-    },
-    {
-      "class": "C1.6",
-      "net": "2026-11-27T14:13Z",
-      "region": "AR14584"
     }
   ]
 }

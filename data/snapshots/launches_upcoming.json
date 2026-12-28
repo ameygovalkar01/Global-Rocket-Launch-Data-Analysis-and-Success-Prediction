@@ -1,25 +1,7 @@
 {
-  "fetched_at": "2026-12-27T20:52:02Z",
+  "fetched_at": "2026-12-28T12:44:16Z",
   "note": "Fetched from Launch Library 2",
   "data": [
-    {
-      "name": "Falcon 9 Block 5 | Starlink Group 15-21",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 4E",
-      "orbit": "LEO",
-      "status": "Success",
-      "net": "2026-12-26T22:28:02Z"
-    },
-    {
-      "name": "Smart Dragon 3 | Geely Constellation Group 07",
-      "provider": "China Rocket Co. Ltd.",
-      "rocket": "Smart Dragon 3",
-      "pad": "Haiyang offshore launch location",
-      "orbit": "LEO",
-      "status": "Success",
-      "net": "2026-12-27T00:51:00Z"
-    },
     {
       "name": "Electron | The Fast And The Curious (BlackSky Gen-3 7)",
       "provider": "Rocket Lab",
@@ -35,7 +17,7 @@
       "rocket": "Vega-C",
       "pad": "Ariane Launch Area 1 (ELV)",
       "orbit": "LEO",
-      "status": "Go",
+      "status": "Deployed",
       "net": "2026-12-28T09:44:25Z"
     },
     {
@@ -142,6 +124,24 @@
       "provider": "Indian Space Research Organization",
       "rocket": "SSLV",
       "pad": "Satish Dhawan Space Centre First Launch Pad",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2027-01-31T00:00:00Z"
+    },
+    {
+      "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
+      "provider": "SpaceX",
+      "rocket": "Starship",
+      "pad": "Launch Complex 39A Starship Pad",
+      "orbit": "LEO",
+      "status": "TBD",
+      "net": "2027-01-31T00:00:00Z"
+    },
+    {
+      "name": "Astra Rocket 4 | Maiden Flight",
+      "provider": "Astra Space",
+      "rocket": "Astra Rocket 4",
+      "pad": "Unknown Pad",
       "orbit": "LEO",
       "status": "TBD",
       "net": "2027-01-31T00:00:00Z"

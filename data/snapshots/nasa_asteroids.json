@@ -1,55 +1,7 @@
 {
-  "fetched_at": "2026-12-27T20:52:05Z",
+  "fetched_at": "2026-12-28T12:44:18Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "2020 AF2",
-      "date": "2026-12-27",
-      "diameter_m": 49,
-      "velocity_kmh": 27922,
-      "miss_km": 17224365,
-      "hazardous": false
-    },
-    {
-      "name": "393569 (2003 JC13",
-      "date": "2026-12-27",
-      "diameter_m": 375,
-      "velocity_kmh": 26785,
-      "miss_km": 25100799,
-      "hazardous": false
-    },
-    {
-      "name": "2012 UE34",
-      "date": "2026-12-27",
-      "diameter_m": 94,
-      "velocity_kmh": 13519,
-      "miss_km": 37067825,
-      "hazardous": false
-    },
-    {
-      "name": "2019 AX11",
-      "date": "2026-12-27",
-      "diameter_m": 43,
-      "velocity_kmh": 66551,
-      "miss_km": 37321321,
-      "hazardous": false
-    },
-    {
-      "name": "2015 UG51",
-      "date": "2026-12-27",
-      "diameter_m": 30,
-      "velocity_kmh": 27145,
-      "miss_km": 48744694,
-      "hazardous": false
-    },
-    {
-      "name": "2010 BB3",
-      "date": "2026-12-27",
-      "diameter_m": 385,
-      "velocity_kmh": 16162,
-      "miss_km": 57827837,
-      "hazardous": false
-    },
     {
       "name": "2015 XN",
       "date": "2026-12-28",
@@ -96,6 +48,54 @@
       "diameter_m": 143,
       "velocity_kmh": 24153,
       "miss_km": 67747418,
+      "hazardous": false
+    },
+    {
+      "name": "2009 SW171",
+      "date": "2026-12-28",
+      "diameter_m": 26,
+      "velocity_kmh": 25999,
+      "miss_km": 73327704,
+      "hazardous": false
+    },
+    {
+      "name": "2004 EU22",
+      "date": "2026-12-29",
+      "diameter_m": 71,
+      "velocity_kmh": 39923,
+      "miss_km": 43967185,
+      "hazardous": false
+    },
+    {
+      "name": "2017 TH2",
+      "date": "2026-12-29",
+      "diameter_m": 7,
+      "velocity_kmh": 21935,
+      "miss_km": 61958611,
+      "hazardous": false
+    },
+    {
+      "name": "2019 KG2",
+      "date": "2026-12-29",
+      "diameter_m": 28,
+      "velocity_kmh": 85786,
+      "miss_km": 71401543,
+      "hazardous": false
+    },
+    {
+      "name": "5693 (1993 EA",
+      "date": "2026-12-30",
+      "diameter_m": 1895,
+      "velocity_kmh": 61990,
+      "miss_km": 7939188,
+      "hazardous": true
+    },
+    {
+      "name": "2016 AG65",
+      "date": "2026-12-30",
+      "diameter_m": 90,
+      "velocity_kmh": 11792,
+      "miss_km": 43982562,
       "hazardous": false
     }
   ]
