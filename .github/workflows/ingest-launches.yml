@@ -29,17 +29,23 @@ jobs:
           pip install pytest
 
       - name: Run ingest
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m backend.scripts.ingest_launches --apply
 
       - name: Run tests
         run: pytest backend/tests
 
-      - name: Commit updated CSV if changed
+      - name: Commit updated files if changed
         run: |
-          if [ -n "$(git status --porcelain data/launches_clean.csv data/launches_non_orbital.csv data/ingest_rejects.csv)" ]; then
+          FILES="data/launches_clean.csv data/launches_non_orbital.csv data/ingest_rejects.csv"
+          for f in data/llm_aliases_cache.json; do
+            if [ -f "$f" ]; then FILES="$FILES $f"; fi
+          done
+          if [ -n "$(git status --porcelain $FILES)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/launches_clean.csv data/launches_non_orbital.csv data/ingest_rejects.csv
+            git add $FILES
             git commit -m "chore: auto-ingest deduplicated LL2 launches"
             git push
           else

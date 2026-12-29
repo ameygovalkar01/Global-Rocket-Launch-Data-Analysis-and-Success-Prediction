@@ -34,6 +34,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from backend.config import DATA_DIR, DATA_SNAPSHOTS_DIR
+from backend.data.llm_resolver import propose_alias
 from backend.data.aliases import (
     map_provider,
     map_rocket,
@@ -50,13 +51,59 @@ BACKUPS_DIR = DATA_DIR / "backups"
 RECENT = DATA_SNAPSHOTS_DIR / "launches_recent.json"
 UPCOMING = DATA_SNAPSHOTS_DIR / "launches_upcoming.json"
 
+REJECT_FIELDNAMES = [
+    "original_name",
+    "provider",
+    "rocket",
+    "pad",
+    "status",
+    "net",
+    "country_code",
+    "reject_reason",
+]
+
+
+def _reject_key(row: dict) -> tuple[str, str]:
+    name = (row.get("original_name") or row.get("name") or "").strip()
+    net = (row.get("net") or "").strip()
+    return (name, net)
+
+
+def _load_existing_rejects(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with open(path, "r", newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
 
 def _load_snapshots() -> list[dict]:
-    """Load all launch records from both snapshot JSON files."""
+    """Load all launch records from snapshots plus unresolved rejects for retry."""
     data = []
+    seen: set[tuple[str, str]] = set()
     for path in (RECENT, UPCOMING):
         with open(path, encoding="utf-8") as fh:
-            data.extend(json.load(fh).get("data", []))
+            for item in json.load(fh).get("data", []):
+                data.append(item)
+                seen.add(((item.get("name") or "").strip(), (item.get("net") or "").strip()))
+
+    for r in _load_existing_rejects(REJECTS_CSV):
+        key = _reject_key(r)
+        if not key[0] or not key[1] or key in seen:
+            continue
+        if r.get("status") in {"", "bounced"}:
+            continue
+        data.append({
+            "name": r["original_name"],
+            "provider": r.get("provider", ""),
+            "rocket": r.get("rocket", ""),
+            "pad": r.get("pad", ""),
+            "status": r.get("status", ""),
+            "net": r.get("net", ""),
+            "country_code": r.get("country_code", ""),
+        })
+        seen.add(key)
+
     return data
 
 
@@ -67,6 +114,7 @@ def _is_final_status(status: str | None) -> bool:
     return normalize_name(status) in {
         normalize_name("Success"),
         normalize_name("Launch Successful"),
+        normalize_name("Deployed"),
         normalize_name("Failure"),
         normalize_name("Partial Failure"),
     }
@@ -360,6 +408,8 @@ def main(argv: list[str] | None = None) -> int:
                     "rocket": rocket_raw or "",
                     "pad": pad_raw or "",
                     "status": "",
+                    "net": net_raw or "",
+                    "country_code": item.get("country_code") or "",
                     "reject_reason": "missing status",
                 })
                 continue
@@ -371,6 +421,8 @@ def main(argv: list[str] | None = None) -> int:
                     "rocket": rocket_raw or "",
                     "pad": pad_raw or "",
                     "status": status_raw or "",
+                    "net": net_raw or "",
+                    "country_code": item.get("country_code") or "",
                     "reject_reason": f"invalid net={net_raw!r}",
                 })
                 continue
@@ -419,6 +471,31 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     reject_reasons.append(f"provider={provider_raw!r} (rocket also unmapped)")
 
+            # Rescue 3: LLM-assisted alias resolution (proposes, code decides)
+            if p is None or r is None or pa is None:
+                from backend.data.aliases import PAD_ALIASES, PROVIDER_ALIASES, ROCKET_ALIASES
+                ctx = {"provider": provider_raw, "rocket": rocket_raw, "pad": pad_raw, "country_code": item.get("country_code")}
+                if r is None and rocket_raw:
+                    cand, msg = propose_alias("rocket", rocket_raw, sorted(set(ROCKET_ALIASES.values())), ctx)
+                    if cand:
+                        r = cand
+                        print(f"  [LLM] rocket {rocket_raw!r} -> {cand!r} ({msg})")
+                    elif msg:
+                        reject_reasons.append(f"rocket_llm={msg}")
+                if p is None and provider_raw:
+                    cand, msg = propose_alias("provider", provider_raw, sorted(set(PROVIDER_ALIASES.values())), ctx)
+                    if cand:
+                        p = cand
+                        print(f"  [LLM] provider {provider_raw!r} -> {cand!r} ({msg})")
+                if pa is None and pad_raw:
+                    pad_map = {code: val for code, *val in ((v[0], v[1], v[2]) for v in PAD_ALIASES.values())}
+                    cand, msg = propose_alias("pad", pad_raw, sorted(pad_map.keys()), ctx)
+                    if cand:
+                        pa = (cand, pad_map[cand][0], pad_map[cand][1])
+                        print(f"  [LLM] pad {pad_raw!r} -> {cand!r} ({msg})")
+                    elif msg:
+                        reject_reasons.append(f"pad_llm={msg}")
+
             # Now handle remaining None providers
             if p is None:
                 reject_reasons.append(f"provider={provider_raw!r}")
@@ -438,6 +515,8 @@ def main(argv: list[str] | None = None) -> int:
                     "rocket": rocket_raw or "",
                     "pad": pad_raw or "",
                     "status": status_raw or "",
+                    "net": net_raw or "",
+                    "country_code": item.get("country_code") or "",
                     "reject_reason": "; ".join(reject_reasons),
                 })
             else:
@@ -464,6 +543,8 @@ def main(argv: list[str] | None = None) -> int:
                     "rocket": item.get("rocket") or "",
                     "pad": item.get("pad") or "",
                     "status": item.get("status") or "",
+                    "net": net_raw or "",
+                    "country_code": item.get("country_code") or "",
                     "reject_reason": f"invalid net={net_raw!r}",
                 })
             else:
@@ -553,6 +634,8 @@ def main(argv: list[str] | None = None) -> int:
                 "rocket": r.get("rocket", ""),
                 "pad": r.get("site_code", ""),
                 "status": "bounced",
+                "net": r.get("date") or "",
+                "country_code": "",
                 "reject_reason": f"unknown parent_org={p_org!r} (add alias to lookups.py)",
             })
             bounced += 1
@@ -575,13 +658,24 @@ def main(argv: list[str] | None = None) -> int:
             for r in non_orbital_rows:
                 nw.writerow(r)
 
-    # Write rejects CSV
+    # Merge & write persistent rejects CSV
     REJECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    reject_fieldnames = ["original_name", "provider", "rocket", "pad", "status", "reject_reason"]
+    resolved_keys = {
+        ((r.get("launch_tag") or "").strip(), (r.get("date") or "").strip())
+        for r in orbital_rows
+    }
+    merged: dict[tuple[str, str], dict] = {}
+    for old_r in _load_existing_rejects(REJECTS_CSV):
+        k = _reject_key(old_r)
+        if k not in resolved_keys:
+            merged[k] = old_r
+    for new_r in rejected:
+        merged[_reject_key(new_r)] = new_r
+    final_rejects = list(merged.values())
     with open(REJECTS_CSV, "w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=reject_fieldnames)
+        writer = csv.DictWriter(fh, fieldnames=REJECT_FIELDNAMES, extrasaction="ignore")
         writer.writeheader()
-        for r in rejected:
+        for r in final_rejects:
             writer.writerow(r)
 
     print(f"Ingested {len(orbital_rows)} mapped launches into data/launches_clean.csv")

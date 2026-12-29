@@ -160,7 +160,7 @@ def test_ll2_v230_launches_with_mock_fixture(monkeypatch):
                 "net": "2026-12-12T10:00:00Z",
                 "launch_service_provider": {"name": "SpaceX"},
                 "rocket": {"configuration": {"name": "Falcon 9"}},
-                "pad": {"name": "Cape Canaveral SLC-40"},
+                "pad": {"name": "Cape Canaveral SLC-40", "location": {"country": {"alpha_3_code": "USA"}}},
                 "mission": {"orbit": {"abbrev": "LEO"}},
             }
         ]
@@ -182,6 +182,7 @@ def test_ll2_v230_launches_with_mock_fixture(monkeypatch):
             "provider": "SpaceX",
             "rocket": "Falcon 9",
             "pad": "Cape Canaveral SLC-40",
+            "country_code": "USA",
             "orbit": "LEO",
             "status": "Go",
             "net": "2026-12-12T10:00:00Z",

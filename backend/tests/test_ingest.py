@@ -227,3 +227,38 @@ class TestIngestMainRules:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+def test_deployed_is_a_final_success():
+    from backend.data.aliases import map_status
+    from backend.scripts.ingest_launches import _is_final_status
+
+    assert _is_final_status("Deployed")
+    assert map_status("Deployed") == 0
+
+
+def test_load_snapshots_retries_saved_rejects(tmp_path, monkeypatch):
+    import json
+    from backend.scripts import ingest_launches
+
+    recent = tmp_path / "recent.json"
+    upcoming = tmp_path / "upcoming.json"
+    rejects = tmp_path / "ingest_rejects.csv"
+
+    recent.write_text(json.dumps({"data": []}), encoding="utf-8")
+    upcoming.write_text(json.dumps({"data": []}), encoding="utf-8")
+    rejects.write_text(
+        "original_name,provider,rocket,pad,status,net,country_code,reject_reason\n"
+        "Old Rocket | Test Sat,TestOrg,TestRocket,TestPad,Success,2026-12-01T00:00:00Z,USA,unmapped\n",
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(ingest_launches, "RECENT", recent)
+    monkeypatch.setattr(ingest_launches, "UPCOMING", upcoming)
+    monkeypatch.setattr(ingest_launches, "REJECTS_CSV", rejects)
+
+    items = ingest_launches._load_snapshots()
+    assert len(items) == 1
+    assert items[0]["name"] == "Old Rocket | Test Sat"
+    assert items[0]["net"] == "2026-12-01T00:00:00Z"
+    assert items[0]["country_code"] == "USA"

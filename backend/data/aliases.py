@@ -138,6 +138,7 @@ def map_pad(name: str | None) -> tuple[str, str, str] | None:
 STATUS_ALIASES: dict[str, int] = {
     normalize_name("Success"): 0,
     normalize_name("Launch Successful"): 0,
+    normalize_name("Deployed"): 0,
     normalize_name("Failure"): 1,
     normalize_name("Partial Failure"): 1,
 }

@@ -1,0 +1,2874 @@
+{
+  "A51": {
+    "country": "US",
+    "name": "Groom Lake Air Force Base, Area 51, Nevada"
+  },
+  "AAAF": {
+    "country": "US",
+    "name": "Alamagordo Army Air Field"
+  },
+  "ABER": {
+    "country": "UK",
+    "name": "Aberporth Range"
+  },
+  "AFMDC": {
+    "country": "US",
+    "name": "AFMDC, Air Force Missile Development Center, Holloman Air Force Base"
+  },
+  "AFMTC": {
+    "country": "US",
+    "name": "AFMTC, Air Force Missile Test Center"
+  },
+  "AGINSK": {
+    "country": "SU",
+    "name": "Aginskiy Test Range (247 MP Tsugol)"
+  },
+  "AKHT": {
+    "country": "BG",
+    "name": "Akhtopol Meteorological Rocket Station"
+  },
+  "AKT": {
+    "country": "J",
+    "name": "Akita Rocket Range (ATC)"
+  },
+  "ALAYQ": {
+    "country": "CN",
+    "name": "Alashan Youqi airport"
+  },
+  "ALCA": {
+    "country": "BR",
+    "name": "CLA, Alcantara Space Center"
+  },
+  "ALEYSK": {
+    "country": "SU",
+    "name": "Aleysk missile site, Russia"
+  },
+  "ALIBEY": {
+    "country": "UA",
+    "name": "Alibey Test Range, Odessa, Ukraine"
+  },
+  "ALJAWF": {
+    "country": "YE",
+    "name": "Zolfhaghar launch sites in Al Jawf"
+  },
+  "ALNASR": {
+    "country": "SY",
+    "name": "Al Nasriyah missile base, Syria"
+  },
+  "ALSAFIR": {
+    "country": "SY",
+    "name": "Syrian missile base, Al Safir, Aleppo, Syria (Base at Al Safir)"
+  },
+  "ALSULAY": {
+    "country": "SA",
+    "name": "Al Sulayil missile base, Saudi Arabia"
+  },
+  "ALT": {
+    "country": "US",
+    "name": "Altus AFB"
+  },
+  "AMAR": {
+    "country": "IQ",
+    "name": "Al 'Amarah (Al-Fakkah) missile launch site"
+  },
+  "AMR": {
+    "country": "US",
+    "name": "Atlantic Missile Range Drop Zone, N Atlantic Ocean"
+  },
+  "AMX": {
+    "country": "AM",
+    "name": "Unknown Iskander launch site, Armenia"
+  },
+  "ANBAR": {
+    "country": "IQ",
+    "name": "Al-Anbar base, Al-Anbar province, Iraq"
+  },
+  "AND": {
+    "country": "N",
+    "name": "Andoya Rocket Range, Andoy, Nordland, Norge"
+  },
+  "ANHU": {
+    "country": "KR",
+    "name": "Anhueng, Taean missile site, Ch'ungch'ong Namdo, Korea"
+  },
+  "ANNA": {
+    "country": "AU",
+    "name": "Anna Plains, Western Australia"
+  },
+  "ANT": {
+    "country": "AG",
+    "name": "Antigua Air Force Station"
+  },
+  "ANTIM": {
+    "country": "US",
+    "name": "Meteo Rocket Ship Launch Area, 180E 0N (AntiMeridian), Pacific Ocean"
+  },
+  "AONC": {
+    "country": "US",
+    "name": "USS Turner, Aegis NTW test launch area, 150 km off N Carolina"
+  },
+  "APBS": {
+    "country": "LUNA",
+    "name": "Chang'e-6 Zhuolu Qi, Apollo Basin South"
+  },
+  "APC": {
+    "country": "LUNA",
+    "name": "KT No. 408, Luna-20 Site, Apollonius C, Mare Undarum B3"
+  },
+  "ARBSEA": {
+    "country": "US",
+    "name": "US Navy interceptor launch point, Aegis ships, Arabian Sea"
+  },
+  "ARNHEM": {
+    "country": "AU",
+    "name": "Arnhem Space Centre, Nhulunbuy, Northern Territory"
+  },
+  "ASC": {
+    "country": "SH",
+    "name": "Ascension Island, Atlantic Ocean"
+  },
+  "ASHU": {
+    "country": "SU",
+    "name": "Ashuluk, Rossiya"
+  },
+  "ASKTH": {
+    "country": "NL",
+    "name": "Artillerie Schietkamp, t'Harde"
+  },
+  "ASX": {
+    "country": "CA",
+    "name": "Atlantic Spaceport Complex (ASX)"
+  },
+  "AUR": {
+    "country": "MH",
+    "name": "Aur Atoll launch site"
+  },
+  "BALKH": {
+    "country": "SU",
+    "name": "Sary Shagan Antimissile Test Center (NIIP-A, GNIIP-10), Balkash"
+  },
+  "BARB": {
+    "country": "BB",
+    "name": "Barbados, Windward Islands"
+  },
+  "BARK": {
+    "country": "US",
+    "name": "Barksdale AFB"
+  },
+  "BART": {
+    "country": "US",
+    "name": "Barter Island, Alaska"
+  },
+  "BCB": {
+    "country": "US",
+    "name": "Texas Launch Site, Boca Chica Beach, Texas"
+  },
+  "BEALE": {
+    "country": "US",
+    "name": "Beale AFB, California"
+  },
+  "BEJ": {
+    "country": "IR",
+    "name": "Bandar-e-Jask, Hormozgan"
+  },
+  "BELA": {
+    "country": "SU",
+    "name": "White Sea Launch Area, Beloye More, Archangel'sk Oblast'"
+  },
+  "BERM": {
+    "country": "BM",
+    "name": "NASA Bermuda, Kindley AFB, Coopers Island, Bermuda"
+  },
+  "BERSH": {
+    "country": "SU",
+    "name": "Bershet missile base, Russia"
+  },
+  "BFJL": {
+    "country": "SU",
+    "name": "Franz Josef Land Launch Area, Barentsovo More"
+  },
+  "BFL": {
+    "country": "NZ",
+    "name": "Birdling's Flat, Canterbury Plains, New Zealand"
+  },
+  "BHOT": {
+    "country": "CN",
+    "name": "Bayan Hot test range"
+  },
+  "BIK": {
+    "country": "MH",
+    "name": "Pacific Proving Grounds, Bikini Island, Pacific Ocean"
+  },
+  "BLA": {
+    "country": "SU",
+    "name": "Barents Launch Area, Barentsovo More, Murmansk Oblast'  (Os. Kildin)"
+  },
+  "BLAN": {
+    "country": "US",
+    "name": "Black Mesa, Blanding, Utah"
+  },
+  "BLRUS": {
+    "country": "RU",
+    "name": "Belarus missile launch sites in Russian invasion of Ukraine"
+  },
+  "BOHAI": {
+    "country": "CN",
+    "name": "Bohai launch area  (Some Yellow Sea launches may also be here)"
+  },
+  "BOWEN": {
+    "country": "AU",
+    "name": "Bowen Orbital Spaceport, Queensland"
+  },
+  "BRET": {
+    "country": "F",
+    "name": "Zone de lancement SNLE, Golfe de Gascogne, Bretagne"
+  },
+  "BRETA": {
+    "country": "F",
+    "name": "Zone de lancement SNLE, Baie d'Audierne"
+  },
+  "BROCK": {
+    "country": "US",
+    "name": "Black Rock Desert, Nevada"
+  },
+  "CANSO": {
+    "country": "CA",
+    "name": "Maritime Launch Services Spaceport, Canso, Nova Scotia"
+  },
+  "CARD": {
+    "country": "F",
+    "name": "Le Cardonnet, Montpelier, France"
+  },
+  "CARN": {
+    "country": "AU",
+    "name": "Carnarvon, Western Australia"
+  },
+  "CARN2": {
+    "country": "AU",
+    "name": "Carnarvon north site, Western Australia"
+  },
+  "CASS": {
+    "country": "BR",
+    "name": "Cassino, Rio Grande Do Sul, Brasil"
+  },
+  "CAZ": {
+    "country": "F",
+    "name": "Base aerienne 120, Cazaux, Nouvelle-Aquitaine"
+  },
+  "CC": {
+    "country": "US",
+    "name": "Cape Canaveral Air Station, Florida"
+  },
+  "CCA": {
+    "country": "US",
+    "name": "Cape Canaveral Air Force Station, Eastern Test Range"
+  },
+  "CCAFS": {
+    "country": "US",
+    "name": "Cape Canaveral Air Force Station, Eastern Test Range"
+  },
+  "CCAFS1": {
+    "country": "US",
+    "name": "Cape Canaveral Air Force Station, Eastern Test Range"
+  },
+  "CCMTA": {
+    "country": "US",
+    "name": "Cape Canaveral Missile Test Annex, Air Force Missile Test Center"
+  },
+  "CCOD": {
+    "country": "US",
+    "name": "Terrier intercept test area off US Atlantic coast (RI/Mass?)"
+  },
+  "CCSFS": {
+    "country": "US",
+    "name": "Cape Canaveral Space Force Station, Eastern Test Range"
+  },
+  "CCSP": {
+    "country": "US",
+    "name": "Cape Canaveral Spaceport"
+  },
+  "CEL": {
+    "country": "F",
+    "name": "Centre d'Essais de Landes, Biscarosse, Landes, France"
+  },
+  "CELAT": {
+    "country": "AR",
+    "name": "CELPA Atlantica, Mar Chiquita, Buenos Aires, Argentina"
+  },
+  "CELM": {
+    "country": "F",
+    "name": "Centre d'Essais de Lancement de Missiles  (former CEL)"
+  },
+  "CELPA": {
+    "country": "AR",
+    "name": "Centro de Ensayo y Lanzamiento de Proyectiles Autopropulsados"
+  },
+  "CELS": {
+    "country": "UK",
+    "name": "Celtic Sea Spaceport Cornwall Drop Zones"
+  },
+  "CEM": {
+    "country": "F",
+    "name": "Centre d'Essais de la Mediterranee, Ile du Levant, Var, France"
+  },
+  "CERES": {
+    "country": "F",
+    "name": "Centre d'Essais et de Recherches d'Engins Speciaux, Ile du Levant, Var"
+  },
+  "CHAB": {
+    "country": "IR",
+    "name": "Chabahar Space Center"
+  },
+  "CHAC": {
+    "country": "AR",
+    "name": "Las Palmas, Chaco, Argentina"
+  },
+  "CHAN": {
+    "country": "IN",
+    "name": "Integrated Test Range, Balasore Range, Chandipur-On-Sea, Orissa, India"
+  },
+  "CHDONG": {
+    "country": "KP",
+    "name": "Chong dong (Samsok) missile launch point"
+  },
+  "CHEL": {
+    "country": "SU",
+    "name": "SP-5 Tactical missile site, Chelkar, Aktyubinsk"
+  },
+  "CHI": {
+    "country": "PE",
+    "name": "Chilca Launch Range, Lima, Peru"
+  },
+  "CHIHA": {
+    "country": "KP",
+    "name": "Chiha-ri, Ich'on, Kangwon do, Choson"
+  },
+  "CHIOHE": {
+    "country": "TW",
+    "name": "Chio He air base, Pingtung, Formosa (Taiwan)   [== JP?]"
+  },
+  "CHM": {
+    "country": "SU",
+    "name": "Chernoye More (Black Sea) submarine test launch area"
+  },
+  "CHUX": {
+    "country": "CN",
+    "name": "808/402 Brigade Missile Base, Chuxiong, Yunnan province"
+  },
+  "CHWA": {
+    "country": "KP",
+    "name": "Chunghwa (Junghwa) county"
+  },
+  "CKAFS": {
+    "country": "US",
+    "name": "Cape Kennedy Air Force Station, Eastern Test Range"
+  },
+  "CLBI": {
+    "country": "BR",
+    "name": "Centro de Lancamento da Barreira do Inferno, Natal, Rio Grande N, Brasil"
+  },
+  "COLDLK": {
+    "country": "CA",
+    "name": "Cold Lake Air Weapons Range, Alberta (meteorological rockets)"
+  },
+  "CORO": {
+    "country": "SR",
+    "name": "Coronie, Surinam"
+  },
+  "CP": {
+    "country": "CA",
+    "name": "Cape Parry, PIN Main DEW, Inuvik Region, Northwest Territory, Canada"
+  },
+  "CRC": {
+    "country": "CA",
+    "name": "Camp Rocket Camp, Concordia University, Matoush Airport CRS7, Quebec"
+  },
+  "CRI23": {
+    "country": "LUNA",
+    "name": "KT No. 410, Luna-23 Site, Mare Crisium, Mare Undarum A3"
+  },
+  "CRI24": {
+    "country": "LUNA",
+    "name": "KT No. 413, Luna-24 Site, Mare Crisium, Mare Undarum B1"
+  },
+  "CSB": {
+    "country": "US",
+    "name": "Site D3, Cape San Blas, Eglin AFB, Florida"
+  },
+  "CSG": {
+    "country": "GUF",
+    "name": "Centre Spatial Guyanais, Kourou, Guyane Francaise"
+  },
+  "CUD": {
+    "country": "US",
+    "name": "Cuddeback Dry Lake drop zone, California"
+  },
+  "CUX": {
+    "country": "D",
+    "name": "Cuxhaven, Niedersachsen, Deutschland"
+  },
+  "CYCL": {
+    "country": "GR",
+    "name": "NAMFI target launch site: either Ftena, Pachia or Makra"
+  },
+  "DAQA": {
+    "country": "CN",
+    "name": "412 Brigade Missile Base, Da Qaidam, Qinghai province"
+  },
+  "DAT": {
+    "country": "US",
+    "name": "Datil, New Mexico"
+  },
+  "DBAY": {
+    "country": "LB",
+    "name": "Dbayeh launch site, LRS"
+  },
+  "DDL": {
+    "country": "US",
+    "name": "RW00/18, Delamar Dry Lake, Nevada"
+  },
+  "DDU": {
+    "country": "TF",
+    "name": "Dumont d'Urville, Terre Adelie"
+  },
+  "DEK": {
+    "country": "IR",
+    "name": "Dasht-E-Kabir, Iran (Khatami Air Base?)"
+  },
+  "DELING": {
+    "country": "CN",
+    "name": "414 Brigade Missile Base, Delingha, Qinghai province"
+  },
+  "DENGSH": {
+    "country": "CN",
+    "name": "410 Brigate Missile Base, Dengshahe, Liaoning province"
+  },
+  "DEREC": {
+    "country": "TR",
+    "name": "Derecik missile base"
+  },
+  "DERZH": {
+    "country": "SU",
+    "name": "Derzhavinsk missile site, Russia"
+  },
+  "DES": {
+    "country": "LUNA",
+    "name": "LM 11 Descent Stage, Descartes Base, Descartes Plain, Theophilus D2"
+  },
+  "DEVER": {
+    "country": "EG",
+    "name": "Deversoir Air Base"
+  },
+  "DGAEML": {
+    "country": "F",
+    "name": "DGA Essais de missiles, Site Landes, Biscarosse, Landes, France"
+  },
+  "DOMFB": {
+    "country": "US",
+    "name": "DOMINIC/FRIGATE BIRD launch point, Pacific Ocean"
+  },
+  "DONGR": {
+    "country": "KP",
+    "name": "Dongrim (Tongrim), N Pyongan Prov."
+  },
+  "DRAWP": {
+    "country": "PL",
+    "name": "Centrum Szkolenia Wojsk Ladowych Drawsko"
+  },
+  "DROV": {
+    "country": "RU",
+    "name": "Drovyanaya, Chitinsk oblast'"
+  },
+  "DYESS": {
+    "country": "US",
+    "name": "Dyess AFB, Texas"
+  },
+  "EAFB": {
+    "country": "US",
+    "name": "Edwards AFB, California"
+  },
+  "EAO": {
+    "country": "RU",
+    "name": "Iskander mobile launch site, Everyskaya avtonomnaya oblast"
+  },
+  "ECS": {
+    "country": "CN",
+    "name": "East China Sea launch zone"
+  },
+  "EGL": {
+    "country": "US",
+    "name": "Santa Rosa Island, Eglin AFB, Florida"
+  },
+  "ELAR": {
+    "country": "E",
+    "name": "Estacion de sondeos atmosfericos de El Arenosillo, Huelva, Espana"
+  },
+  "ELLS": {
+    "country": "US",
+    "name": "Ellsworth AFB"
+  },
+  "ELM": {
+    "country": "US",
+    "name": "Elmendorf AFB"
+  },
+  "EMBA": {
+    "country": "KZ",
+    "name": "Emba test range, Kazakshtan"
+  },
+  "EMED": {
+    "country": "US",
+    "name": "Eastern Mediterranean Sea"
+  },
+  "ENW": {
+    "country": "TTPI",
+    "name": "EPG (Eniwetok Proving Grounds), Eniwetok (Enewetak) Atoll, Marshall Is."
+  },
+  "EQUOD": {
+    "country": "CA",
+    "name": "East Quoddy, Nova Scotia"
+  },
+  "ESR": {
+    "country": "S",
+    "name": "ESRANGE, Kiruna"
+  },
+  "ETLAQ": {
+    "country": "OM",
+    "name": "Etlaq Spaceport"
+  },
+  "ETR": {
+    "country": "US",
+    "name": "Eastern Test Range, Atlantic Ocean"
+  },
+  "EUNYUL": {
+    "country": "KP",
+    "name": "Scud launch site near Eunyul, N Hwanghae Prov."
+  },
+  "FAR": {
+    "country": "US",
+    "name": "Friends of Amateur Rocketry, Randsburg, California"
+  },
+  "FC": {
+    "country": "CA",
+    "name": "Churchill Research Range, Fort Churchill, Manitoba, Canada"
+  },
+  "FEC": {
+    "country": "LUNA",
+    "name": "KT No. 406, Luna-16 Site, Mare Fecunditatis, Langrenus A2"
+  },
+  "FENGR": {
+    "country": "CN",
+    "name": "51St Base, Fengrun, Tangshan, Hebei province"
+  },
+  "FMR": {
+    "country": "LUNA",
+    "name": "LM 8 Descent Stage, Fra Mauro Base, Fra Mauro, Montes Riphaeus B1"
+  },
+  "FTB": {
+    "country": "US",
+    "name": "Hueco Range, Fort Bliss, Texas"
+  },
+  "FW": {
+    "country": "US",
+    "name": "Fort Wingate Depot Activity, New Mexico"
+  },
+  "FWAK": {
+    "country": "US",
+    "name": "Ft Wainwright, Alaska"
+  },
+  "FXM": {
+    "country": "CA",
+    "name": "FOX-MAIN DEW site, Hall Beach, Nunavut, Canada"
+  },
+  "GAN": {
+    "country": "MV",
+    "name": "Gan Island, Addu Atoll, Maldives, Indian Ocean"
+  },
+  "GANC": {
+    "country": "ESCN",
+    "name": "Base Aerea de Gando, Gran Canaria"
+  },
+  "GANGN": {
+    "country": "KR",
+    "name": "Gangneung Airbase, South Korea"
+  },
+  "GARM": {
+    "country": "IR",
+    "name": "Garmsar Missile Test Range"
+  },
+  "GF": {
+    "country": "US",
+    "name": "Grand Forks AFB"
+  },
+  "GFX": {
+    "country": "US",
+    "name": "Grand Forks AFB or other B-52/SRAM base"
+  },
+  "GIK-1": {
+    "country": "RU",
+    "name": "1-y Gosudarstvenniy Ispitatelniy Kosmodrom MO RF"
+  },
+  "GIK-2": {
+    "country": "RU",
+    "name": "GIK-2, Svobodniy, Amurskaya Oblast', Rossiya"
+  },
+  "GIK-5": {
+    "country": "RU",
+    "name": "GIK-5, Baykonur, Kazakstan"
+  },
+  "GILB": {
+    "country": "US",
+    "name": "Gilson Butte, Utah"
+  },
+  "GILLAM": {
+    "country": "CA",
+    "name": "Gillam, Manitoba"
+  },
+  "GIOIA": {
+    "country": "I",
+    "name": "Jupiter sites, Gioia del Colle, Italy"
+  },
+  "GIP-53": {
+    "country": "RU",
+    "name": "GIP-53, Plesetsk, Rossiya"
+  },
+  "GMI": {
+    "country": "NZ",
+    "name": "Great Mercury Island"
+  },
+  "GMS60A": {
+    "country": "SU",
+    "name": "Voeykov Expedition 1, 1960 (SU015559)"
+  },
+  "GMS60B": {
+    "country": "SU",
+    "name": "Voeykov Expedition 2, 1960 (SU000044)"
+  },
+  "GMS60C": {
+    "country": "SU",
+    "name": "Sholalskiy Expedition 1, 1960 (SU016716)"
+  },
+  "GMS65A": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 2, 1965"
+  },
+  "GMS65B": {
+    "country": "SU",
+    "name": "Voeykov Expedition 3, 1965"
+  },
+  "GMS66A": {
+    "country": "SU",
+    "name": "Shokalskiy? Expedition 3, 1966-67"
+  },
+  "GMS66B": {
+    "country": "SU",
+    "name": "Voeykov? Expedition 4, 1966-67"
+  },
+  "GMS67A": {
+    "country": "SU",
+    "name": "Voeykov Expedition 5, 1967 (SU008398)"
+  },
+  "GMS68A": {
+    "country": "SU",
+    "name": "Vise Expedition 1, 1968 (SU008482)"
+  },
+  "GMS68B": {
+    "country": "SU",
+    "name": "Shirshov? Expedition 1, 1968"
+  },
+  "GMS69A": {
+    "country": "SU",
+    "name": "Voeykov Expedition 6, 1968-69 (SU000260)"
+  },
+  "GMS69B": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 4, 1968-69 (SU000266)"
+  },
+  "GMS69C": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 5, 1969 (SU10335)"
+  },
+  "GMS69D": {
+    "country": "SU",
+    "name": "Zubov Expedition 1, 1969"
+  },
+  "GMS69E": {
+    "country": "SU",
+    "name": "Zubov Expedition 2, 1969"
+  },
+  "GMS69F": {
+    "country": "SU",
+    "name": "Voeykov Expedition 7, 1969 (SU000215)"
+  },
+  "GMS70A": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 7, 1970 (SU000275)"
+  },
+  "GMS70B": {
+    "country": "SU",
+    "name": "Vize Expedition 2, 1970 (SU023005)"
+  },
+  "GMS70C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 2, 1970-71 (SU000315)"
+  },
+  "GMS70D": {
+    "country": "SU",
+    "name": "Voeykov Expedition 9, 1970 (SU000292)"
+  },
+  "GMS70E": {
+    "country": "SU",
+    "name": "Korolev Expedition 1, 1970-71 (SU000303)"
+  },
+  "GMS70F": {
+    "country": "SU",
+    "name": "Voeykov Expedition 8, 1970 (SU000345)"
+  },
+  "GMS70G": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 6, 1970 (SU000324)"
+  },
+  "GMS71A": {
+    "country": "SU",
+    "name": "Shirshov Expedition 3, 1971 (SU000302)"
+  },
+  "GMS71B": {
+    "country": "SU",
+    "name": "Zubov Expedition 3, 1971-2 (SU007384)"
+  },
+  "GMS72A": {
+    "country": "SU",
+    "name": "Shirshov Expedition 4, 1972 (SU000396)"
+  },
+  "GMS72B": {
+    "country": "SU",
+    "name": "Korolev Expedition 2, 1972 (SU016724)"
+  },
+  "GMS72C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 5, 1972 (SU000407)"
+  },
+  "GMS72D": {
+    "country": "SU",
+    "name": "Shirshov Expedition 6, 1972-73 (SU000483)"
+  },
+  "GMS73A": {
+    "country": "SU",
+    "name": "Korolev Expedition 3, 1973 (SU000419, SU010379, SU014957)"
+  },
+  "GMS73B": {
+    "country": "SU",
+    "name": "Voeykov Expedition 10, 1973 (SU000433)"
+  },
+  "GMS73C": {
+    "country": "SU",
+    "name": "Vize Expedition 3, 1973 (SU008487)"
+  },
+  "GMS73D": {
+    "country": "SU",
+    "name": "Korolev Expedition 4, 1973"
+  },
+  "GMS73E": {
+    "country": "SU",
+    "name": "Voeykov Expedition 11, 1973 (SU000434)"
+  },
+  "GMS73F": {
+    "country": "SU",
+    "name": "Shirshov Expedition 7, 1973-74"
+  },
+  "GMS74A": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 8, 1974 (SU014166)"
+  },
+  "GMS74B": {
+    "country": "SU",
+    "name": "Korolev Expedition 5, 1974 (SU000456)"
+  },
+  "GMS74C": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 9, 1974"
+  },
+  "GMS74D": {
+    "country": "SU",
+    "name": "Korolev Expedition 6, 1974"
+  },
+  "GMS74E": {
+    "country": "SU",
+    "name": "Shirshov Expedition 8, 1974-75 (SU000512)"
+  },
+  "GMS75A": {
+    "country": "SU",
+    "name": "Shirshov Expedition 9, 1975"
+  },
+  "GMS75B": {
+    "country": "SU",
+    "name": "Korolev Expedition 7, 1975"
+  },
+  "GMS75C": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 10, 1975 (SU016727)"
+  },
+  "GMS75D": {
+    "country": "SU",
+    "name": "Zubov Expedition 4, 1975 (SU017861)"
+  },
+  "GMS75E": {
+    "country": "SU",
+    "name": "Shirshov Expedition 10, 1975"
+  },
+  "GMS75F": {
+    "country": "SU",
+    "name": "Zubov Expedition 5, 1975-76 (SU015701)"
+  },
+  "GMS76A": {
+    "country": "SU",
+    "name": "Shirshov Expedition 11, 1976"
+  },
+  "GMS76B": {
+    "country": "SU",
+    "name": "Volna Expedition 1, 1976 (SU016684)"
+  },
+  "GMS76C": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 11, 1976 (SU008417)"
+  },
+  "GMS76D": {
+    "country": "SU",
+    "name": "Ushakov Expedition 1, 1976 (SU000526/097314)"
+  },
+  "GMS76E": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 12, 1976 (SU012456)"
+  },
+  "GMS76F": {
+    "country": "SU",
+    "name": "Vize Expedition 4, 1976 (SU008672)"
+  },
+  "GMS76G": {
+    "country": "SU",
+    "name": "Ushakov Expedition 2, 1976 (SU00628)"
+  },
+  "GMS76H": {
+    "country": "SU",
+    "name": "Priliv Expedition 1, 1976-77 (SU017379)"
+  },
+  "GMS76J": {
+    "country": "SU",
+    "name": "Shirshov Expedition 12, 1976-77 (SU097117)"
+  },
+  "GMS76K": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 13, 1976 (SU014141)"
+  },
+  "GMS77A": {
+    "country": "SU",
+    "name": "Korolev Expedition 8, 1977"
+  },
+  "GMS77B": {
+    "country": "SU",
+    "name": "Krenkel Expedition 1, 1977 (SU010079)"
+  },
+  "GMS77C": {
+    "country": "SU",
+    "name": "Korolev Expedition 9, 1977 (SU010400)"
+  },
+  "GMS77D": {
+    "country": "SU",
+    "name": "Volna Expedition 2, 1977 (SU016686)"
+  },
+  "GMS77E": {
+    "country": "SU",
+    "name": "Ushakov Expedition 3, 1977 (SU015113)"
+  },
+  "GMS77F": {
+    "country": "SU",
+    "name": "Vize Expedition 5, 1977"
+  },
+  "GMS77G": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 14, 1977 (SU097317)"
+  },
+  "GMS77H": {
+    "country": "SU",
+    "name": "Korolev Expedition 10, 1977"
+  },
+  "GMS77J": {
+    "country": "SU",
+    "name": "Krenkel Expedition 2, 1977 (SU000617)"
+  },
+  "GMS77K": {
+    "country": "SU",
+    "name": "Ushakov Expedition 4, 1977 (SU000614)"
+  },
+  "GMS77L": {
+    "country": "SU",
+    "name": "Korolev Expedition 11, 1977-78"
+  },
+  "GMS77M": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 15, 1977-78 (SU017909)"
+  },
+  "GMS77N": {
+    "country": "SU",
+    "name": "Krenkel Expedition 3, 1977 (SU000618)"
+  },
+  "GMS77P": {
+    "country": "SU",
+    "name": "Musson Expedition 1, 1977 (SU000630)"
+  },
+  "GMS78A": {
+    "country": "SU",
+    "name": "Vize Expedition 6, 1978 (SU017921)"
+  },
+  "GMS78B": {
+    "country": "SU",
+    "name": "Volna Expedition 3, 1978 (SU016932)"
+  },
+  "GMS78C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 13, 1978 (SU008422)"
+  },
+  "GMS78D": {
+    "country": "SU",
+    "name": "Ushakov Expedition 6, 1978"
+  },
+  "GMS78E": {
+    "country": "SU",
+    "name": "Korolev Expedition 12, 1978"
+  },
+  "GMS78F": {
+    "country": "SU",
+    "name": "Musson Expedition 2, 1978 (SU007211)"
+  },
+  "GMS78G": {
+    "country": "SU",
+    "name": "Krenkel Expedition 4, 1978 (SU000618)"
+  },
+  "GMS78H": {
+    "country": "SU",
+    "name": "Ushakov Expedition 5, 1978 (SU000657)"
+  },
+  "GMS78J": {
+    "country": "SU",
+    "name": "Musson Expedition 3, 1978 (SU007213)"
+  },
+  "GMS79A": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 16, 1979 (SU000529)"
+  },
+  "GMS79B": {
+    "country": "SU",
+    "name": "Shirshov Expedition 14, 1979 (SU000732)"
+  },
+  "GMS79C": {
+    "country": "SU",
+    "name": "Korolev Expedition 14, 1979 (SU000709)"
+  },
+  "GMS79D": {
+    "country": "SU",
+    "name": "Priliv Expedition 2, 1979"
+  },
+  "GMS79E": {
+    "country": "SU",
+    "name": "Musson Expedition 5, 1979"
+  },
+  "GMS79F": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 17, 1979 (SU017938/40)"
+  },
+  "GMS79G": {
+    "country": "SU",
+    "name": "Ushakov Expedition 7, 1979"
+  },
+  "GMS79H": {
+    "country": "SU",
+    "name": "Shokalskiy Expedition 18, 1979-80 (SU097146)"
+  },
+  "GMS79J": {
+    "country": "SU",
+    "name": "Korolev Expedition 15, 1979-80 (SU000710)"
+  },
+  "GMS79K": {
+    "country": "SU",
+    "name": "Volna Expedition 4, 1980 (SU097147)"
+  },
+  "GMS79L": {
+    "country": "SU",
+    "name": "Korolev Expedition 13, 1979"
+  },
+  "GMS79M": {
+    "country": "SU",
+    "name": "Krenkel Expedition 5, 1979 (SU000699)"
+  },
+  "GMS79N": {
+    "country": "SU",
+    "name": "Krenkel Expedition 6, 1979 (SU000674)"
+  },
+  "GMS79P": {
+    "country": "SU",
+    "name": "Krenkel Expedition 7, 1979 (SU007218)"
+  },
+  "GMS79Q": {
+    "country": "SU",
+    "name": "Krenkel Expedition 8, 1979 (SU007219)"
+  },
+  "GMS79R": {
+    "country": "SU",
+    "name": "Musson Expedition 4, 1979"
+  },
+  "GMS80A": {
+    "country": "SU",
+    "name": "Passat Expedition 1, 1980 (SU000722)"
+  },
+  "GMS80B": {
+    "country": "SU",
+    "name": "Shirshov Expedition 15, 1980 (SU097155)"
+  },
+  "GMS80C": {
+    "country": "SU",
+    "name": "Zubov Expedition 6, 1980 Apr-Jul (SU008499)"
+  },
+  "GMS80D": {
+    "country": "SU",
+    "name": "Priliv Expedition 3, 1980 (SU000728)"
+  },
+  "GMS80E": {
+    "country": "SU",
+    "name": "Korolev Expedition 16, 1980"
+  },
+  "GMS80F": {
+    "country": "SU",
+    "name": "Shirshov Expedition 16, 1980 (SU007155)"
+  },
+  "GMS80G": {
+    "country": "SU",
+    "name": "Ushakov Expedition 8, 1980 (SU000734)"
+  },
+  "GMS80H": {
+    "country": "SU",
+    "name": "Krenkel Expedition 9, 1980"
+  },
+  "GMS80J": {
+    "country": "SU",
+    "name": "Bugaev Expedition 1, 1980 (SU010225)"
+  },
+  "GMS81A": {
+    "country": "SU",
+    "name": "Volna Expedition 5, 1981 (SU009598)"
+  },
+  "GMS81B": {
+    "country": "SU",
+    "name": "Priliv Expedition 4, 1981 (SU010430/31)"
+  },
+  "GMS81C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 17, 1981 (SU001350)"
+  },
+  "GMS81D": {
+    "country": "SU",
+    "name": "Zubov Expedition 7, 1981 May-Aug (SU022747)"
+  },
+  "GMS81E": {
+    "country": "SU",
+    "name": "Korolev Expedition 17, 1981 (SU010433)"
+  },
+  "GMS81F": {
+    "country": "SU",
+    "name": "Krenkel Expedition 10, 1981 (SU010128)"
+  },
+  "GMS81G": {
+    "country": "SU",
+    "name": "Krenkel Expedition 11, 1981 (SU010230)"
+  },
+  "GMS81H": {
+    "country": "SU",
+    "name": "Musson Expedition 6, 1981 (SU012109)"
+  },
+  "GMS81J": {
+    "country": "SU",
+    "name": "Bugaev Expedition 2, 1981 (SU010136)"
+  },
+  "GMS81K": {
+    "country": "SU",
+    "name": "Bugaev Expedition 3, 1981 (SU010233)"
+  },
+  "GMS82A": {
+    "country": "SU",
+    "name": "Vize Expedition 7, 1982 (SU008509)"
+  },
+  "GMS82B": {
+    "country": "SU",
+    "name": "Korolev Expedition 18, 1982"
+  },
+  "GMS82C": {
+    "country": "SU",
+    "name": "Musson Expedition 8, 1982 (SU007540)"
+  },
+  "GMS82D": {
+    "country": "SU",
+    "name": "Shirshov Expedition 18, 1982 (SU007064/65)"
+  },
+  "GMS82E": {
+    "country": "SU",
+    "name": "Voeykov Expedition 12, 1982"
+  },
+  "GMS82F": {
+    "country": "SU",
+    "name": "Krenkel Expedition 12, 1982 (SU010154)"
+  },
+  "GMS82G": {
+    "country": "SU",
+    "name": "Musson Expedition 7, 1982 (SU000602)"
+  },
+  "GMS82H": {
+    "country": "SU",
+    "name": "Passat Expedition 2, 1982 (SU001365)"
+  },
+  "GMS82J": {
+    "country": "SU",
+    "name": "Passat Expedition 3, 1982"
+  },
+  "GMS82K": {
+    "country": "SU",
+    "name": "Bugaev Expedition 4, 1982 (SU010239)"
+  },
+  "GMS83A": {
+    "country": "SU",
+    "name": "Korolev Expedition 19, 1983 (SU097181)"
+  },
+  "GMS83B": {
+    "country": "SU",
+    "name": "Vize Expedition 8, 1983"
+  },
+  "GMS83C": {
+    "country": "SU",
+    "name": "Voeykov Expedition 13, 1983"
+  },
+  "GMS83D": {
+    "country": "SU",
+    "name": "Shirshov Expedition 19, 1983"
+  },
+  "GMS83E": {
+    "country": "SU",
+    "name": "Krenkel Expedition 13, 1983 (SU007026)"
+  },
+  "GMS83F": {
+    "country": "SU",
+    "name": "Musson Expedition 9, 1983 (SU007042)"
+  },
+  "GMS83G": {
+    "country": "SU",
+    "name": "Musson Expedition 10, 1983 (SU007042)"
+  },
+  "GMS83H": {
+    "country": "SU",
+    "name": "Bugaev Expedition 5, 1983 (SU007027)"
+  },
+  "GMS85A": {
+    "country": "SU",
+    "name": "Zubov Expedition 8, 1985"
+  },
+  "GMS85B": {
+    "country": "SU",
+    "name": "Zubov Expedition 9,1985"
+  },
+  "GMS85C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 20, 1985-86"
+  },
+  "GMS85D": {
+    "country": "SU",
+    "name": "Krenkel Expedition 14, 1985 (SU010253)"
+  },
+  "GMS85E": {
+    "country": "SU",
+    "name": "Musson Expedition 11, 1985 (SU007410)"
+  },
+  "GMS86A": {
+    "country": "SU",
+    "name": "Shirshov Expedition 21, 1986"
+  },
+  "GMS86B": {
+    "country": "SU",
+    "name": "Vize Expedition 9, 1986"
+  },
+  "GMS86C": {
+    "country": "SU",
+    "name": "Voeykov Expedition 14, 1986"
+  },
+  "GMS86D": {
+    "country": "SU",
+    "name": "Zubov Expedition 10, 1986"
+  },
+  "GMS86E": {
+    "country": "SU",
+    "name": "Ushakov Expedition 9, 1986"
+  },
+  "GMS86F": {
+    "country": "SU",
+    "name": "Krenkel Expedition 15, 1986"
+  },
+  "GMS86G": {
+    "country": "SU",
+    "name": "Passat Expedition 4, 1986 (SU153122)"
+  },
+  "GMS87A": {
+    "country": "SU",
+    "name": "Priliv Expedition 5, 1987"
+  },
+  "GMS87B": {
+    "country": "SU",
+    "name": "Shirshov Expedition 22, 1987"
+  },
+  "GMS87C": {
+    "country": "SU",
+    "name": "Korolev Expedition 20, 1987"
+  },
+  "GMS87D": {
+    "country": "SU",
+    "name": "Voeykov Expedition 15, 1987"
+  },
+  "GMS87E": {
+    "country": "SU",
+    "name": "Zubov Expedition 11, 1987"
+  },
+  "GMS87F": {
+    "country": "SU",
+    "name": "Shirshov Expedition 23, 1987 (SU097224)"
+  },
+  "GMS87G": {
+    "country": "SU",
+    "name": "Priliv Expedition 6, 1987-88 (SU016756)"
+  },
+  "GMS87H": {
+    "country": "SU",
+    "name": "Ushakov Expedition 10, 1987 (SU010268)"
+  },
+  "GMS87J": {
+    "country": "SU",
+    "name": "Krenkel Expedition 16, 1987 (SU010265)"
+  },
+  "GMS87K": {
+    "country": "SU",
+    "name": "Krenkel Expedition 17, 1987"
+  },
+  "GMS87L": {
+    "country": "SU",
+    "name": "Krenkel Expedition 18, 1987 (SU010267)"
+  },
+  "GMS87M": {
+    "country": "SU",
+    "name": "Musson Expedition 12, 1987 (SU007554)"
+  },
+  "GMS87N": {
+    "country": "SU",
+    "name": "Bugaev Expedition 6, 1987 (SU010263)"
+  },
+  "GMS87P": {
+    "country": "SU",
+    "name": "Bugaev Expedition 7, 1987 (SU007364)"
+  },
+  "GMS88A": {
+    "country": "SU",
+    "name": "Shirshiv Expedition 24, 1988"
+  },
+  "GMS88B": {
+    "country": "SU",
+    "name": "Priliv Expedition 7, 1988 (SU015533)"
+  },
+  "GMS88C": {
+    "country": "SU",
+    "name": "Vize Expedition 10, 1988"
+  },
+  "GMS88D": {
+    "country": "SU",
+    "name": "Priliv Expedition 8, 1988-89 (SU015539)"
+  },
+  "GMS88E": {
+    "country": "SU",
+    "name": "Ushakov Expedition 11, 1988"
+  },
+  "GMS88F": {
+    "country": "SU",
+    "name": "Ushakov Expedition 12, 1988 (SU008535)"
+  },
+  "GMS88G": {
+    "country": "SU",
+    "name": "Ushakov Expedition 13, 1988"
+  },
+  "GMS88H": {
+    "country": "SU",
+    "name": "Passat Expedition 5, 1988 (SU008536)"
+  },
+  "GMS88J": {
+    "country": "SU",
+    "name": "Passat Expedition 6, 1988 (SU011600)"
+  },
+  "GMS89A": {
+    "country": "SU",
+    "name": "Korolev Expedition 21, 1988-89"
+  },
+  "GMS89B": {
+    "country": "SU",
+    "name": "Zubov Expedition 12, 1989 (SU023022)"
+  },
+  "GMS89C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 25, 1989"
+  },
+  "GMS89D": {
+    "country": "SU",
+    "name": "Ushakov Expedition 14, 1989"
+  },
+  "GMS89E": {
+    "country": "SU",
+    "name": "Krenkel Expedition 19, 1989"
+  },
+  "GMS89F": {
+    "country": "SU",
+    "name": "Musson Expedition 13, 1989"
+  },
+  "GMS89G": {
+    "country": "SU",
+    "name": "Passat Expedition 7, 1989"
+  },
+  "GMS89H": {
+    "country": "SU",
+    "name": "Passat Expedition 8, 1989"
+  },
+  "GMS89J": {
+    "country": "SU",
+    "name": "Bugaev Expedition 8, 1989"
+  },
+  "GMS90A": {
+    "country": "SU",
+    "name": "Priliv Expedition 9, 1990 (SU015548/110331)"
+  },
+  "GMS90B": {
+    "country": "SU",
+    "name": "Passat Expedition 9, 1990 (99141925)"
+  },
+  "GMS90C": {
+    "country": "SU",
+    "name": "Shirshov Expedition 26, 1990 (SU016766)"
+  },
+  "GMS90D": {
+    "country": "SU",
+    "name": "Zubov Expedition 13, 1990"
+  },
+  "GMS90E": {
+    "country": "SU",
+    "name": "Passat Expedition 10, 1990"
+  },
+  "GMS90F": {
+    "country": "SU",
+    "name": "Bugaev Expedition 9, 1990 (SU012248)"
+  },
+  "GMS90G": {
+    "country": "SU",
+    "name": "Ushakov Expedition 15, 1989"
+  },
+  "GMS90H": {
+    "country": "SU",
+    "name": "Krenkel Expedition 20, 1990"
+  },
+  "GMS91A": {
+    "country": "SU",
+    "name": "Zubov Expedition 14, 1991"
+  },
+  "GNIIP": {
+    "country": "RU",
+    "name": "GNIIP, Plesetsk, Rossiya"
+  },
+  "GNIIP1": {
+    "country": "RU",
+    "name": "GNIIP, Plesetsk, Rossiya"
+  },
+  "GNIIPV": {
+    "country": "RU",
+    "name": "GNIIP, VKS section, Plesetsk, Rossiya"
+  },
+  "GONGYI": {
+    "country": "CN",
+    "name": "Space Pioneer Gongyi Static Test Site"
+  },
+  "GOSEONG": {
+    "country": "KR",
+    "name": "Goseong, South Korea"
+  },
+  "GRLC": {
+    "country": "US",
+    "name": "Green River, Utah"
+  },
+  "GRLY": {
+    "country": "US",
+    "name": "Fort Greely, Alaska"
+  },
+  "GRSEA": {
+    "country": "SU",
+    "name": "Greenland Sea Launch Area for Soviet submarines"
+  },
+  "GTI": {
+    "country": "TC",
+    "name": "Grand Turk Auxiliary AFB, Grand Turk Island"
+  },
+  "GTsMP-4": {
+    "country": "SU",
+    "name": "GTsMP-4 MO RF, Znamensk (Kapustin Yar), Rossiya"
+  },
+  "GTsP-4": {
+    "country": "SU",
+    "name": "GTsP-4, Kapustin Yar, Volgograd, Rossiya"
+  },
+  "GUAM": {
+    "country": "GU",
+    "name": "Northwest Field, Guam, Marianas Islands"
+  },
+  "GUAMA": {
+    "country": "GU",
+    "name": "Andersen Air Force Base, Guam, Marianas Islands"
+  },
+  "HAD": {
+    "country": "LUNA",
+    "name": "LM 10 Descent Stage, Hadley Base, Montes Apenninus, Montes Apenninus B4"
+  },
+  "HADC": {
+    "country": "US",
+    "name": "Holloman Air Development Center, New Mexico"
+  },
+  "HAI": {
+    "country": "CN",
+    "name": "Haikou Space Center, Hainan"
+  },
+  "HAIY": {
+    "country": "CN",
+    "name": "Haiyang test site, Shandong"
+  },
+  "HAMA": {
+    "country": "SY",
+    "name": "Hama missile base, Syria"
+  },
+  "HAMH": {
+    "country": "KP",
+    "name": "Hamhung, S Hamyong Prov, North Korea"
+  },
+  "HAMI": {
+    "country": "CN",
+    "name": "Hami missile base, Xinjiang"
+  },
+  "HAMJ": {
+    "country": "KP",
+    "name": "Hamju, S Hamyong Prov, North Korea"
+  },
+  "HAMNC": {
+    "country": "US",
+    "name": "Hampstead, North Carolina, 1 mi W of Topsail Beach"
+  },
+  "HARBIN": {
+    "country": "CN",
+    "name": "Harbin missile test site, Heilongjiang, Manchuria, China"
+  },
+  "HCSLS": {
+    "country": "CN",
+    "name": "Hainan Shangye Hangtian Fashe Chang (Hainan Commercial Space Launch Site)"
+  },
+  "HH": {
+    "country": "US",
+    "name": "RW14/32, Hidden Hills Dry Lake, California"
+  },
+  "HHAI": {
+    "country": "CN",
+    "name": "Huang Hai CZ-11 launch zone"
+  },
+  "HICK": {
+    "country": "US",
+    "name": "Joint Base Pearl Harbor-Hickam, Honolulu"
+  },
+  "HKR": {
+    "country": "DR",
+    "name": "Heidekraut, Tucheler Heide, Deutschland (now Polska)"
+  },
+  "HLG": {
+    "country": "PL",
+    "name": "Truppenubungsplatz Heidelager, Blizna, Krakow, Polska"
+  },
+  "HMG": {
+    "country": "DZ",
+    "name": "Centre Interarmees d'Essais d'Engins Speciaux (CIEES), Algerie"
+  },
+  "HUANGL": {
+    "country": "CN",
+    "name": "806th Brigade missile base, Huanglong, Shaanxi province"
+  },
+  "HULU": {
+    "country": "CN",
+    "name": "Huludao Shipyard test site"
+  },
+  "HVP": {
+    "country": "DR",
+    "name": "Heersversuchsstelle Peenemunde, Usedom, Rostock, Mecklenburg-Vorpommern"
+  },
+  "HWJU": {
+    "country": "KP",
+    "name": "Scud launch site near Hwangju, N Hwanghae Prov."
+  },
+  "HYD": {
+    "country": "US",
+    "name": "Hydra-Iris Launch Zone, Pacific Ocean"
+  },
+  "HYDS": {
+    "country": "US",
+    "name": "USN HYDRA launch zones"
+  },
+  "INSP": {
+    "country": "US",
+    "name": "Indian Springs Air Force Base, Nevada"
+  },
+  "IOLZ": {
+    "country": "SU",
+    "name": "Meteo Rocket Ship Launch Area, Indian Ocean"
+  },
+  "IQ160": {
+    "country": "IQ",
+    "name": "Kilometer 160, Ar Ramadi, Al Ambar, Iraq"
+  },
+  "IQAN": {
+    "country": "IQ",
+    "name": "Al Nikheb (Al Nuqaub)"
+  },
+  "IQBA": {
+    "country": "IQ",
+    "name": "Mobile launchers in Basra region"
+  },
+  "IQH3": {
+    "country": "IQ",
+    "name": "H3 (al-Wallid) Airbase, Al Anbar"
+  },
+  "IQKK": {
+    "country": "IQ",
+    "name": "Kirkuk region, Iraq"
+  },
+  "IQNJ": {
+    "country": "IQ",
+    "name": "Mobile launcher, S of An Najaf"
+  },
+  "IQSA": {
+    "country": "IQ",
+    "name": "Saddam Air Base"
+  },
+  "IQTA": {
+    "country": "IQ",
+    "name": "Tall' Afar Air Base"
+  },
+  "IQUQ": {
+    "country": "IQ",
+    "name": "Umm Qasr (Um Qassir)"
+  },
+  "IRAN": {
+    "country": "IR",
+    "name": "Mobile launchers in Iran?"
+  },
+  "IRAQ": {
+    "country": "IQ",
+    "name": "Mobile launchers in Iraq"
+  },
+  "IRAQ-A": {
+    "country": "IQ",
+    "name": "Mobile launchers in Iraq, near Al Amarah"
+  },
+  "IRAQ-W": {
+    "country": "IQ",
+    "name": "Mobile launchers in Iraq, western launch area"
+  },
+  "IRKURD": {
+    "country": "IR",
+    "name": "Missile base, Kurdistan province, Iran"
+  },
+  "IRW": {
+    "country": "US",
+    "name": "Leach Spring, Camp Irwin, California"
+  },
+  "IXC": {
+    "country": "MX",
+    "name": "Santiago Ixcuintla, Nayarit, Mexico"
+  },
+  "JANGY": {
+    "country": "KP",
+    "name": "Jangyon (Changyon), S Hwanghae prov."
+  },
+  "JARV": {
+    "country": "US",
+    "name": "Viking/Project Reach, NW of Jarvis Island, Pacific Ocean"
+  },
+  "JEJU": {
+    "country": "KR",
+    "name": "Barge launch site, Jungmun, Jeju I."
+  },
+  "JHAM": {
+    "country": "EG",
+    "name": "Jabal Hamzah"
+  },
+  "JHIM": {
+    "country": "IQ",
+    "name": "Jebel Himreen, Iraq"
+  },
+  "JI": {
+    "country": "UM67",
+    "name": "Johnston Island"
+  },
+  "JIAN": {
+    "country": "CN",
+    "name": "802 Brigade missile base, Jianshui (Ching-yu), Yunnan province"
+  },
+  "JIANGG": {
+    "country": "CN",
+    "name": "Jianggezhuang Submarine Base"
+  },
+  "JILAN": {
+    "country": "CN",
+    "name": "Jilantai Missile Test Ground, Nei Monggol province"
+  },
+  "JINGYU": {
+    "country": "CN",
+    "name": "Jingyu missile base 28, Jingyu, Jilin province"
+  },
+  "JINZH": {
+    "country": "CN",
+    "name": "Jinzhou missile base, Liaoning province"
+  },
+  "JLRPG": {
+    "country": "US",
+    "name": "Joint Long Range Proving Ground"
+  },
+  "JP": {
+    "country": "TW",
+    "name": "Jiu Peng air base 7, Pingtung, Formosa"
+  },
+  "JQ": {
+    "country": "CN",
+    "name": "Jiuquan Space Center, Nei Monggol Zizhiqu, China"
+  },
+  "JUA": {
+    "country": "US",
+    "name": "Sierra de Juarez, Baja California"
+  },
+  "KAECH": {
+    "country": "KP",
+    "name": "Kaechon, Pyongan Namdo"
+  },
+  "KAES": {
+    "country": "KP",
+    "name": "Kaesong, North Hwanghae Prov."
+  },
+  "KANSK": {
+    "country": "RU",
+    "name": "Kansk, Krasnoyarsk region"
+  },
+  "KARA": {
+    "country": "SU",
+    "name": "Kara (Karsk) Sea launch area for VMF submarines"
+  },
+  "KARK": {
+    "country": "NZ",
+    "name": "Cape Karikari, North Island, New Zealand"
+  },
+  "KART": {
+    "country": "SU",
+    "name": "Kartaly missile base"
+  },
+  "KARY": {
+    "country": "GR",
+    "name": "Nissaki-Karystos, Evvoia, Hellas"
+  },
+  "KASC": {
+    "country": "J",
+    "name": "Kagoshima Space Center, Kagoshima, Kyushu, Nippon"
+  },
+  "KATTAK": {
+    "country": "SU",
+    "name": "Kattakurgan missile base, Samarkand region"
+  },
+  "KAU": {
+    "country": "US",
+    "name": "Kauai Test Facility (KTF), Barking Sands, Kauai"
+  },
+  "KER": {
+    "country": "TF",
+    "name": "Kerguelen Range, Port-Aux-Francais, Kerguelen Island"
+  },
+  "KERM": {
+    "country": "IR",
+    "name": "Bakhtaran/Kermanshah Air Base, Iran"
+  },
+  "KEW": {
+    "country": "US",
+    "name": "Keweenaw Rocket Launch Site (KRLS), Michigan"
+  },
+  "KII": {
+    "country": "J",
+    "name": "Spaceport Kii, Kanagawa"
+  },
+  "KITT": {
+    "country": "KP",
+    "name": "Kittaeryong (Gitdaeryung), Anbyun, Gangwon Province (Kangwon-do)"
+  },
+  "KLA": {
+    "country": "KI",
+    "name": "Sea Launch Kiritimati Launch Area, Pacific Ocean"
+  },
+  "KLC": {
+    "country": "US",
+    "name": "Kodiak Launch Complex, Kodiak Island, Alaska"
+  },
+  "KMR": {
+    "country": "TTPI",
+    "name": "US Army Kwajalein Atoll (USAKA), Marshall Islands"
+  },
+  "KOD": {
+    "country": "US",
+    "name": "Pacific Spaceport Complex, Kodiak, Alaska"
+  },
+  "KOKSAN": {
+    "country": "KP",
+    "name": "Koksan, North Hwanghae"
+  },
+  "KOON": {
+    "country": "AU",
+    "name": "Southern Launch Koonibba launch site"
+  },
+  "KOR": {
+    "country": "GR",
+    "name": "Koroni, Peloponnisos, Hellas (beach launch area)"
+  },
+  "KOSTR": {
+    "country": "SU",
+    "name": "Kostroma missile base, Russia"
+  },
+  "KRAS": {
+    "country": "SU",
+    "name": "Krasnoyarsk missile site, Russia"
+  },
+  "KRASK": {
+    "country": "RU",
+    "name": "Krasnodar Krai region missile launch sites in Russian invasion of Ukraine"
+  },
+  "KRON": {
+    "country": "S",
+    "name": "Kronogard (Jokkmokk/Vidsel), Norrbottens Lan, Sverige"
+  },
+  "KSC": {
+    "country": "US",
+    "name": "NASA John F. Kennedy Space Center, Florida"
+  },
+  "KSCU": {
+    "country": "J",
+    "name": "Uchinoura Space Center, Kagoshima, Japan"
+  },
+  "KUSONG": {
+    "country": "KP",
+    "name": "Musudan launch site, Banghyon Airport, Kusong City, N Pyongan Prov."
+  },
+  "LAIWU": {
+    "country": "CN",
+    "name": "822 Brigade missile base, Laiwu, Shangdong province"
+  },
+  "LANC": {
+    "country": "AU",
+    "name": "Lancelin, Perth, W. Australia"
+  },
+  "LANG": {
+    "country": "IS",
+    "name": "Skyrora Micro launch site, Langanes Peninsula, Iceland"
+  },
+  "LAOG": {
+    "country": "CN",
+    "name": "Laogang sounding rocket site, Shanghai Shi, Zhongguo"
+  },
+  "LAP": {
+    "country": "ID",
+    "name": "STASPRO, Pameungpeuk site, Cilauteurum, Lembe I, Garut, Jawa Barat"
+  },
+  "LEBA": {
+    "country": "PL",
+    "name": "Leba (Ustka), Slupsk, Pomerania, Polska"
+  },
+  "LEPI": {
+    "country": "CN",
+    "name": "Leping missile base, Jianxi, China"
+  },
+  "LIT": {
+    "country": "LUNA",
+    "name": "LM 12 Descent Stage, Taurus-Littrow Base, Littrow Valley, Macrobius B1"
+  },
+  "LOMN": {
+    "country": "LUNA",
+    "name": "Chang'e-5 Zhuolu Qi, Louville Omega North region, Oceanus Procellarum"
+  },
+  "LOPNOR": {
+    "country": "CN",
+    "name": "Lop Nor Airbase, Xinjiang"
+  },
+  "LROCK": {
+    "country": "US",
+    "name": "Little Rock Air Force Base, Arkansas"
+  },
+  "LRPG": {
+    "country": "US",
+    "name": "Long Range Proving Ground"
+  },
+  "MAHIA": {
+    "country": "NZ",
+    "name": "Rocket Lab Launch Complex 1, Onenui Station, Mahia Peninsula"
+  },
+  "MAKAT": {
+    "country": "KZ",
+    "name": "Makat tactical missile base, Atyrau, Kazakstan"
+  },
+  "MAKHCH": {
+    "country": "SU",
+    "name": "Makhachkala missile base, Makhachkala, Dagestan"
+  },
+  "MARS": {
+    "country": "US",
+    "name": "Mid-Atlantic Regional Spaceport, Wallops Island, Virginia"
+  },
+  "MASHH": {
+    "country": "IR",
+    "name": "14th Tactical Air Base, Mashhad"
+  },
+  "MATI": {
+    "country": "US",
+    "name": "Matagorda Island, Texas"
+  },
+  "MATZ": {
+    "country": "ARV",
+    "name": "Base Aerea Teniente Benjamin Matienzo, Nunatak Larsen, Antarctica"
+  },
+  "MCM": {
+    "country": "NZRD",
+    "name": "McMurdo Station, Ross Ice Shelf, New Zealand Antarctic Territory"
+  },
+  "MER": {
+    "country": "AR",
+    "name": "Villa Reynolds Air Base, Mercedes, San Luis province, Argentina"
+  },
+  "MHV": {
+    "country": "US",
+    "name": "Mojave Spaceport, California"
+  },
+  "MID": {
+    "country": "US",
+    "name": "Air drop zone in mid Pacific"
+  },
+  "MINAKH": {
+    "country": "SY",
+    "name": "Syrian missile base, Minakh, N of Halab/Alleppo, Syria (Base at Al Safir)"
+  },
+  "MINIA": {
+    "country": "SU",
+    "name": "Meteo Rocket Ship Launch Area, Minia Seamount region, N Atlantic Ocean"
+  },
+  "MLD": {
+    "country": "AAT",
+    "name": "Molodezhnaya, Enderby Land, Australian Antarctic Territory"
+  },
+  "MRL": {
+    "country": "N",
+    "name": "Marka Range, Lista, Norway"
+  },
+  "MRNV": {
+    "country": "US",
+    "name": "Mercury, Nevada"
+  },
+  "MTWHITE": {
+    "country": "NZ",
+    "name": "Mt White Station, Canterbury, New Zealand"
+  },
+  "MUD": {
+    "country": "US",
+    "name": "Mud Lake, Nevada"
+  },
+  "MUPYONG": {
+    "country": "KP",
+    "name": "Mupyong-ni, Chagang province"
+  },
+  "NAMFI": {
+    "country": "GR",
+    "name": "NATO Missile Firing Installation (NAMFI)"
+  },
+  "NAMPO": {
+    "country": "KP",
+    "name": "Scud launch site near Nampo, South Pyongan Prov. (Pyong'annam-do)"
+  },
+  "NAOLA": {
+    "country": "SU",
+    "name": "VMF launch area in North Atlantic, location unknown (coords a guess)"
+  },
+  "NAOTS": {
+    "country": "US",
+    "name": "Naval Air Ordnance Test Station, Chincoteague, Virginia"
+  },
+  "NARO": {
+    "country": "KR",
+    "name": "Naro Space Center (Naro Uju Senteo),Oenaro I,GoHeung, Jeollanam-do,Korea"
+  },
+  "NASA64": {
+    "country": "US",
+    "name": "1964 Croatan MRF Expedition"
+  },
+  "NASA65": {
+    "country": "US",
+    "name": "1965 Croatan MRF Expedition"
+  },
+  "NATC": {
+    "country": "US",
+    "name": "Naval Air Test Center, Patuxent River, Maryland"
+  },
+  "NEGEV": {
+    "country": "IL",
+    "name": "Negev Desert test site, Hadarom Hanegev, Israel"
+  },
+  "NEHAI": {
+    "country": "CN",
+    "name": "NE Hainan missile launch point"
+  },
+  "NEN": {
+    "country": "SU",
+    "name": "GTsMP?, Nenoksa Test Range, Rossiya"
+  },
+  "NER": {
+    "country": "SU",
+    "name": "Meteo Rocket Ship Launch Area, Ninety East Ridge region, Indian Ocean"
+  },
+  "NEWQ": {
+    "country": "UK",
+    "name": "Cornwall Airport Newquay"
+  },
+  "NIIJ": {
+    "country": "J",
+    "name": "Niijima, Nippon"
+  },
+  "NIIP-5": {
+    "country": "SU",
+    "name": "NIIP-5, Baykonur, Kazakstan"
+  },
+  "NIIP-53": {
+    "country": "SU",
+    "name": "53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon,"
+  },
+  "NINGBO": {
+    "country": "CN",
+    "name": "Ninbgo missile base, Zhejiang province"
+  },
+  "NOSSET": {
+    "country": "RU",
+    "name": "North Ossetia? Possible Iskander launch point"
+  },
+  "NOTS": {
+    "country": "US",
+    "name": "Naval Ordnance Test Station, China Lake, California"
+  },
+  "NOUA": {
+    "country": "MR",
+    "name": "Nouadhibou, Dakhlet Nouadhibou, Mauritanie"
+  },
+  "NOVOSY": {
+    "country": "SU",
+    "name": "Novosysoyevka missile base"
+  },
+  "NPOLE": {
+    "country": "RU",
+    "name": "North polar submarine launch area"
+  },
+  "NPOR1": {
+    "country": "US",
+    "name": "Pacific Ocean Launch Site for Alaska intercept tests"
+  },
+  "NSWRM": {
+    "country": "AU",
+    "name": "NSW Rocketry Launch Site, Mulalley, New South Wales"
+  },
+  "NSWRW": {
+    "country": "AU",
+    "name": "NSW Rocketry Launch Site, Whalan, New South Wales"
+  },
+  "NTAG": {
+    "country": "SU",
+    "name": "Nizhniy Tagil missile base, Russia  (Verhknaya Salda)"
+  },
+  "NTRURO": {
+    "country": "US",
+    "name": "North Truro Air Force Station"
+  },
+  "NTS": {
+    "country": "US",
+    "name": "Nevada Test Site"
+  },
+  "NWSLA": {
+    "country": "SU",
+    "name": "Norwegian Sea Launch Area"
+  },
+  "NZEM": {
+    "country": "SU",
+    "name": "Novaya Zemlya test site"
+  },
+  "OBA": {
+    "country": "J",
+    "name": "Obuchi (Obachi?), Aomori, Honshu, Nippon"
+  },
+  "OCEAN": {
+    "country": "EARTH",
+    "name": "Ocean launch sites"
+  },
+  "OJP": {
+    "country": "SU",
+    "name": "Meteo Rocket Ship Launch Area, Ontong Java Plateau region, SW Pacific Ocean"
+  },
+  "OK": {
+    "country": "SU",
+    "name": "Ostrov Kheysa, Zemlya Frantsa-Iosifa"
+  },
+  "OMLA": {
+    "country": "SU",
+    "name": "Okhotsk Launch Area, Okhotskoye More"
+  },
+  "OMSK": {
+    "country": "SU",
+    "name": "Omsk missile base, Russia"
+  },
+  "ORDZH": {
+    "country": "SU",
+    "name": "Ordzhonikidze missile base, Ordzhonikidze (Vladikavkaz), S Ossetia"
+  },
+  "OTB": {
+    "country": "ZA",
+    "name": "Overberg Toersbaan, Arniston, Waenhuiskrans, Western Cape, South Africa"
+  },
+  "PA": {
+    "country": "US",
+    "name": "Naval Missile Facility, Point Arguello, California"
+  },
+  "PALB": {
+    "country": "IL",
+    "name": "Israeli Air Force Test Range, Palmachim Beach, Israel"
+  },
+  "PAVL": {
+    "country": "SU",
+    "name": "PMZ Pavlograd test site, Ukraine"
+  },
+  "PBA": {
+    "country": "US",
+    "name": "Point Barrow, Alaska"
+  },
+  "PBLA": {
+    "country": "US",
+    "name": "Port Bienville Launch Area, Gulf of Mexico"
+  },
+  "PDI": {
+    "country": "AR",
+    "name": "Puente del Inca, Mendoza, Argentina"
+  },
+  "PF": {
+    "country": "US",
+    "name": "Poker Flat Research Range, Ft Wainwright, Alaska"
+  },
+  "PGULF": {
+    "country": "US",
+    "name": "US Navy interceptor launch point, Aegis ships, Persian Gulf"
+  },
+  "PHLDZ": {
+    "country": "US",
+    "name": "SENIOR BOWL, Philippines drop zone"
+  },
+  "PISQ": {
+    "country": "I",
+    "name": "Poligono Sperimentale e di Addestramento Interforze del Salto di Quirra"
+  },
+  "PLATT": {
+    "country": "US",
+    "name": "Plattsburgh AFB, NY"
+  },
+  "PLATX": {
+    "country": "US",
+    "name": "Plattsburgh AFB or other FB-111 base"
+  },
+  "PM": {
+    "country": "US",
+    "name": "Naval Missile and Astronautics Center, Point Mugu, California"
+  },
+  "PMFA": {
+    "country": "US",
+    "name": "POMFLANT, Polaris Missile Facility, Atlantic"
+  },
+  "PMFP": {
+    "country": "US",
+    "name": "POMFPAC,  Polaris Missile Facility, Pacific"
+  },
+  "POLA": {
+    "country": "SU",
+    "name": "Pacific Ocean Launch Area for Soviet/Russian submarines (unknown, guess)"
+  },
+  "POLA58": {
+    "country": "SU",
+    "name": "R-11 launch point in 1958 (Pacific, but location unknown)"
+  },
+  "PORC1": {
+    "country": "US",
+    "name": "Central Pacific Ocean air launch site"
+  },
+  "PORNE1": {
+    "country": "US",
+    "name": "NE Pacific Ocean ship launch site"
+  },
+  "PRC-T1": {
+    "country": "CN",
+    "name": "Ganzhou missile base, Brigade 616"
+  },
+  "PRC-T2": {
+    "country": "CN",
+    "name": "Wenzhou missile base, Zhejiang"
+  },
+  "PRC-T3": {
+    "country": "CN",
+    "name": "Fuan? missile base"
+  },
+  "PRIM": {
+    "country": "CA",
+    "name": "Primrose Lake, Alberta"
+  },
+  "PSCA": {
+    "country": "US",
+    "name": "Pacific Spaceport Complex Alaska, Kodiak Island, Alaska"
+  },
+  "PTRO": {
+    "country": "PW",
+    "name": "Palau International Airport (PTRO)"
+  },
+  "PUKCH": {
+    "country": "KP",
+    "name": "Pukchang airfield, Sunchon, Pyongan-namdo"
+  },
+  "PYONGS": {
+    "country": "KP",
+    "name": "Pyongsong region"
+  },
+  "QOM": {
+    "country": "IR",
+    "name": "Qom test site, Markazi, Iran"
+  },
+  "RAMEY": {
+    "country": "PR",
+    "name": "Ramey AFB, Aguadilla, Puerto Rico"
+  },
+  "RARO": {
+    "country": "CK",
+    "name": "Rutaki, Rarotonga, Cook Islands, Pacific Ocean"
+  },
+  "REG": {
+    "country": "DZ",
+    "name": "Reggane, Algerie"
+  },
+  "RES": {
+    "country": "CA",
+    "name": "Resolute Bay, Magnetic N Pole Station, Cornwallis I., Nunavut, Canada"
+  },
+  "RI": {
+    "country": "US",
+    "name": "Ninigret State Park (Charlestown NAS), Charlestown, Rhode Island"
+  },
+  "RIZE": {
+    "country": "TR",
+    "name": "Rize-Artvin Havalimani"
+  },
+  "RLAKE": {
+    "country": "CA",
+    "name": "Red Lake, Chukuni Range, Ontario, Canada"
+  },
+  "ROBI": {
+    "country": "US",
+    "name": "Robins AFB, Georgia"
+  },
+  "ROTH": {
+    "country": "BAT",
+    "name": "Rothera, British Antarctic Territory"
+  },
+  "RRV": {
+    "country": "US",
+    "name": "Railroad Valley Lake drop zone, Nevada"
+  },
+  "RSLS": {
+    "country": "AU",
+    "name": "Red Sands Launch Site, White Cliffs, New South Wales"
+  },
+  "RYO": {
+    "country": "J",
+    "name": "Ryori, Sanrikucho, Japan"
+  },
+  "RYOKPO": {
+    "country": "KP",
+    "name": "Ryokpo County launch site, Pyongyang, CMIK"
+  },
+  "RYONPO": {
+    "country": "KP",
+    "name": "Ryonpo, Hamju County"
+  },
+  "SADAH": {
+    "country": "YE",
+    "name": "Sa'dah (Saa'da), Yemen and Dammaj Valley area"
+  },
+  "SAIN": {
+    "country": "MN",
+    "name": "Sainshand meteorological rocket station"
+  },
+  "SALKH": {
+    "country": "SU",
+    "name": "Salekhard R-12 missile base, Polyarniy"
+  },
+  "SANAA": {
+    "country": "YE",
+    "name": "Sana'a, Yemen"
+  },
+  "SANDY": {
+    "country": "US",
+    "name": "USS Midway, Operation Sandy 1947 \"250 NM mi SE Bermuda\""
+  },
+  "SCL": {
+    "country": "US",
+    "name": "San Clemente Island, Pacific Missile Range, California"
+  },
+  "SCS": {
+    "country": "CN",
+    "name": "Sub launch site, South China Sea"
+  },
+  "SDOTM": {
+    "country": "IL",
+    "name": "Sdot HaElah (Sdot Micha) Airbase"
+  },
+  "SDQ": {
+    "country": "I",
+    "name": "Salto di Quirra (San Lorenzo), Perdas de Fogu, Sardegna"
+  },
+  "SDSC": {
+    "country": "IN",
+    "name": "Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India"
+  },
+  "SEBA": {
+    "country": "LY",
+    "name": "Seba Oasis, Sabha?, Camp Tawiwa, Jarmash, Libya"
+  },
+  "SEM": {
+    "country": "IR",
+    "name": "Semnan missile launch site, Iran"
+  },
+  "SEMX": {
+    "country": "IR",
+    "name": "Unknown mobile launch sites in Semnan province, poss. near Shahrud"
+  },
+  "SEND": {
+    "country": "CA",
+    "name": "Southend, Saskatchewan, Canada"
+  },
+  "SENDAI": {
+    "country": "J",
+    "name": "Sendai, Japan"
+  },
+  "SERRE": {
+    "country": "AR",
+    "name": "Poligono de Salinas Grandes, Serrezuela, Cordoba"
+  },
+  "SFO": {
+    "country": "US",
+    "name": "San Francisco International Airport (SFO)"
+  },
+  "SGAV": {
+    "country": "RU",
+    "name": "Sovetskaya Gavan, Rossiya"
+  },
+  "SHABA": {
+    "country": "ZR",
+    "name": "Shaba North, Kapani Tonneo, Shaba, Zaire"
+  },
+  "SHAH": {
+    "country": "IR",
+    "name": "Shahroud Missile Test Site, Iran"
+  },
+  "SHAHR": {
+    "country": "IR",
+    "name": "Imam Reza Space Ctr, Damghan (Shahroud), Iran (Dasht-E-Kabir?)"
+  },
+  "SHAR": {
+    "country": "IN",
+    "name": "Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India"
+  },
+  "SHEM": {
+    "country": "US",
+    "name": "Eareckson Air Station, Shemya Island, Alaska"
+  },
+  "SHER": {
+    "country": "PCZ",
+    "name": "Fort Sherman, Panama Canal Zone"
+  },
+  "SHIJ": {
+    "country": "CN",
+    "name": "Shijiedu sounding rocket site, Anhui Province"
+  },
+  "SHIRS": {
+    "country": "IR",
+    "name": "South Shiraz Missile Base"
+  },
+  "SHWH": {
+    "country": "KP",
+    "name": "Kwail? Launch site in S Hwanghae Province"
+  },
+  "SIL": {
+    "country": "US",
+    "name": "Silver Lake 1 drop zone, California"
+  },
+  "SIMLA": {
+    "country": "SU",
+    "name": "Simushir Island launch area, Pacific Ocean"
+  },
+  "SIMSH": {
+    "country": "RU",
+    "name": "Simushir Island submarine launch area"
+  },
+  "SINOP": {
+    "country": "TR",
+    "name": "Sinop missile test site, Turkey"
+  },
+  "SINPO": {
+    "country": "KP",
+    "name": "Shinpo Shipyard, S Hamgyong Prov (Hamgyong-namdo), North Korea"
+  },
+  "SIP": {
+    "country": "AQ",
+    "name": "Siple Station, Ellsworth Land, Antarctica"
+  },
+  "SMLC": {
+    "country": "KE",
+    "name": "San Marco Launch Complex, Formosa Bay, Kenya"
+  },
+  "SNI": {
+    "country": "US",
+    "name": "San Nicolas Island, Pacific Missile Range, California"
+  },
+  "SOHAE": {
+    "country": "KP",
+    "name": "Sohae Launch Site, Tongch'ang-dong, Pyongang-bukdo (N Pyongan Prov), N Korea"
+  },
+  "SOM": {
+    "country": "PK",
+    "name": "Sonmiani Range, Sonmiani Beach, Baluchistan, Pakistan"
+  },
+  "SOMAP": {
+    "country": "SU",
+    "name": "Meteo Rocket Ship Launch Area, Somali Abyssal Plain, Indian Ocean"
+  },
+  "SONCH": {
+    "country": "KP",
+    "name": "Sonchon, N Pyongan Prov."
+  },
+  "SONDOK": {
+    "country": "KP",
+    "name": "Sondok, S Hamyong Prov"
+  },
+  "SOZEK": {
+    "country": "SU",
+    "name": "Sary Ozek missile base, Kazakhstan"
+  },
+  "SPAM": {
+    "country": "US",
+    "name": "Spaceport America, New Mexico (9MN9)"
+  },
+  "SPFL": {
+    "country": "US",
+    "name": "Spaceport Florida, Cape Canaveral"
+  },
+  "SPFLA": {
+    "country": "US",
+    "name": "Space Florida, Cape Canaveral"
+  },
+  "SPXMCG": {
+    "country": "US",
+    "name": "SpaceX McGregor Test Site"
+  },
+  "SRL": {
+    "country": "US",
+    "name": "Smith Ranch Lake drop zone, Nevada"
+  },
+  "SRMSC": {
+    "country": "US",
+    "name": "Stanley R. Mickelson Safeguard Complex (SRMSC)"
+  },
+  "SSG": {
+    "country": "GL",
+    "name": "Sonde Stromfjord, Kangerlussuaq, Kalaallit Nunaat (Gronland)"
+  },
+  "STANNA": {
+    "country": "SU",
+    "name": "St Anna Trench, Arctic Ocean"
+  },
+  "STB": {
+    "country": "US",
+    "name": "Starbase, Boca Chica Beach, Texas"
+  },
+  "SUIP": {
+    "country": "F",
+    "name": "Camp de Suippes, Marne, France"
+  },
+  "SUIST": {
+    "country": "UK",
+    "name": "Royal Artillery Guided Weapons Range, South Uist, Hebrides"
+  },
+  "SUKCH": {
+    "country": "KP",
+    "name": "Sukchon County launch site, South Pyongan Prov. (Pyong'annam-do), CMIK"
+  },
+  "SUNAN": {
+    "country": "KP",
+    "name": "Sunan Airport, Pyonyang"
+  },
+  "SV3": {
+    "country": "LUNA",
+    "name": "LM6 Descent Stage, Surveyor 3 Site, Mare Insularum, Montes Riphaeus A2"
+  },
+  "SVAL": {
+    "country": "N",
+    "name": "SvalRak, Ny Alesund, Svalbard, Spitsbergen"
+  },
+  "SVER": {
+    "country": "SU",
+    "name": "Sverdlovsk air defence base"
+  },
+  "SVOB": {
+    "country": "RU",
+    "name": "Svobodniy, Amurskaya Oblast', Rossiya"
+  },
+  "SWRS": {
+    "country": "US",
+    "name": "SouthWest Regional Spaceport (Spaceport America) New Mexico"
+  },
+  "SYRIA": {
+    "country": "SY",
+    "name": "Syrian missile base, unknown, N of Halab/Alleppo?, Syria"
+  },
+  "SYW": {
+    "country": "DML",
+    "name": "Syowa (Showa) Base, East Ongul I., Queen Maud Land, Antarctica"
+  },
+  "TABRIZ": {
+    "country": "IR",
+    "name": "Tabriz Missile Base S"
+  },
+  "TAEG": {
+    "country": "KP",
+    "name": "Taegwan Kun missile launch site"
+  },
+  "TAES": {
+    "country": "KP",
+    "name": "T'aesong-ho missile launch site"
+  },
+  "TAIKI": {
+    "country": "J",
+    "name": "Interstellar Technologies Test Site, Taiki, Hokkaido"
+  },
+  "TART": {
+    "country": "AR",
+    "name": "Tartagal, Salta, Argentina"
+  },
+  "TATS": {
+    "country": "SU",
+    "name": "Tatishchevo ICBM base, Russia"
+  },
+  "TERLS": {
+    "country": "IN",
+    "name": "Thumba Equatorial Rocket Launch Station, Trivandrum, Kerala, India"
+  },
+  "TEYK": {
+    "country": "SU",
+    "name": "Teykovo Missile Base, Russia"
+  },
+  "THIR": {
+    "country": "IN",
+    "name": "Thiruvidanthai, Chennai"
+  },
+  "THU": {
+    "country": "GL",
+    "name": "Thule AFB, Halvo, Kalaallit Nunaat"
+  },
+  "THUTH": {
+    "country": "YE",
+    "name": "Tussen Huthen, Yemen"
+  },
+  "TIKSI": {
+    "country": "RU",
+    "name": "Tiksi Hydrometeorological Observatory"
+  },
+  "TILLA": {
+    "country": "PK",
+    "name": "Tilla Firing Range, Malute, Jhelum region, Punjab, Pakistan"
+  },
+  "TNSC": {
+    "country": "J",
+    "name": "Tanegashima Space Center, Tanegashima, Nippon"
+  },
+  "TONGC": {
+    "country": "KP",
+    "name": "Tongchon, Gangwon Province (Kangwon-do)"
+  },
+  "TONGH": {
+    "country": "KP",
+    "name": "Tonghae SLG, Musudan-ri, Hwadae-gun, Hamgyong Pukdo, Choson"
+  },
+  "TONGHUA": {
+    "country": "CN",
+    "name": "406 Brigade Missile Base, Tonghua, Jilin Province"
+  },
+  "TORT": {
+    "country": "PR",
+    "name": "Camp Tortuguero, Vega Baja, Arecibo, Puerto Rico"
+  },
+  "TRAN": {
+    "country": "LUNA",
+    "name": "LM 5 DS, Tranquility Base, Mare Tranquillitatis, Julius Caesar C4"
+  },
+  "TRIP": {
+    "country": "LY",
+    "name": "Tripoli missile base, Tripoli, Libya"
+  },
+  "TTR": {
+    "country": "US",
+    "name": "Tonopah Test Range, Nevada"
+  },
+  "TYSC": {
+    "country": "CN",
+    "name": "Taiyuan weixing fashe zhongxin"
+  },
+  "TYUM": {
+    "country": "SU",
+    "name": "Tyumen' missile base, Russia"
+  },
+  "UIJU": {
+    "country": "KP",
+    "name": "Uiju launch location, N Pyongan province, N Korea"
+  },
+  "UKR1": {
+    "country": "UA",
+    "name": "ATACMS launch location, Ukraine"
+  },
+  "UNK": {
+    "country": "EARTH",
+    "name": "Unknown Site"
+  },
+  "UNKGULF": {
+    "country": "US",
+    "name": "Unknown PrSM launch location, Persian Gulf"
+  },
+  "UNKPL": {
+    "country": "SU",
+    "name": "Unknown Soviet/Russian submarine launch area"
+  },
+  "UNKV2": {
+    "country": "DR",
+    "name": "Unknown V2 WWII launch site, Europe"
+  },
+  "URDA": {
+    "country": "SU",
+    "name": "Tactical launch site, Urda, Kazakhstan"
+  },
+  "URUM": {
+    "country": "CN",
+    "name": "Korla Missile Test Center, Launch site near Urumqi, China"
+  },
+  "USC": {
+    "country": "J",
+    "name": "Uchinoura Space Center, Kagoshima (formerly Kagoshima)"
+  },
+  "USN49A": {
+    "country": "US",
+    "name": "APL Aerobee cruise"
+  },
+  "USN50A": {
+    "country": "US",
+    "name": "USS Norton Sound, 1950 Bering Sea expedition"
+  },
+  "USN52A": {
+    "country": "US",
+    "name": "Eastwind 1952 Arctic expedition"
+  },
+  "USN53A": {
+    "country": "US",
+    "name": "USS Staten Island, 1953 Arctic expedition (Operation MUSHRAT)"
+  },
+  "USN53B": {
+    "country": "US",
+    "name": "USS Eastwind, 1953 Arctic expedition"
+  },
+  "USN54A": {
+    "country": "US",
+    "name": "USS Eastwind, 1954 Arctic expedition"
+  },
+  "USN55A": {
+    "country": "US",
+    "name": "USS Staten Island, 1955 Arctic expedition"
+  },
+  "USN56A": {
+    "country": "US",
+    "name": "1956 NRL Cruise (Operation San Diego High)"
+  },
+  "USN56B": {
+    "country": "US",
+    "name": "USS Rushmore U. Michigan Cruise 1956"
+  },
+  "USN57A": {
+    "country": "US",
+    "name": "1957 NRL USS Plymouth Rock Cruise, Atlantic Ocean"
+  },
+  "USN57B": {
+    "country": "US",
+    "name": "1957 NRL USS Glacier cruise, Atlantic and Pacific Oceans"
+  },
+  "USN58A": {
+    "country": "US",
+    "name": "USS Warrington, TF88 Argus cruise from Virginia to S Atlantic"
+  },
+  "USN58B": {
+    "country": "US",
+    "name": "USS Norton Sound, 1958 Argus expedition"
+  },
+  "USN58C": {
+    "country": "US",
+    "name": "1958 Point Defiance Expedition, Danger Is., Pacific Ocean"
+  },
+  "USN65A": {
+    "country": "US",
+    "name": "USNS Wheeling, 1965 Hydra-Iris SAA expedition"
+  },
+  "USN66A": {
+    "country": "US",
+    "name": "Ship Sierra point, Feb 1966 [Unknown USN vessel maybe Range Rec.]"
+  },
+  "USTKA": {
+    "country": "PL",
+    "name": "Centralny Poligon Sil Powietrzynch"
+  },
+  "UZHUR": {
+    "country": "SU",
+    "name": "Uzhur missile site, Russia"
+  },
+  "V": {
+    "country": "US",
+    "name": "Vandenberg AFB, California"
+  },
+  "V2BURG": {
+    "country": "DR",
+    "name": "V-2 launch area, Burgsteinfurt"
+  },
+  "V2ENS": {
+    "country": "DR",
+    "name": "V-2 launch area, Enschede, Nederlanden"
+  },
+  "V2EUS": {
+    "country": "DR",
+    "name": "V-2 launch area, Euskirchen, Deutschland"
+  },
+  "V2HAAG": {
+    "country": "DR",
+    "name": "V-2 launch area near Den Haag-Wassenaar"
+  },
+  "V2HACH": {
+    "country": "DR",
+    "name": "V-2 launch area near Hachenburg/Montaburg"
+  },
+  "V2HELL": {
+    "country": "DR",
+    "name": "V-2 launch area at Hellendoorn/Eelerberg"
+  },
+  "V2HERM": {
+    "country": "DR",
+    "name": "V-2 launch area at Hermeskeil"
+  },
+  "V2HOUF": {
+    "country": "DR",
+    "name": "V-2 launch areas, Houffalize, Belgium"
+  },
+  "V2MERZ": {
+    "country": "DR",
+    "name": "V-2 launch area, Merzig, N of Saar"
+  },
+  "V2REM": {
+    "country": "DR",
+    "name": "V-2 launch area, Remscheid"
+  },
+  "V2STAV": {
+    "country": "DR",
+    "name": "V-2 launch area, Stavorem, Friesland"
+  },
+  "V2VIEL": {
+    "country": "DR",
+    "name": "V-2 launch areas, Fraiture, Vielsalm, Ardennes"
+  },
+  "V2VUGHT": {
+    "country": "DR",
+    "name": "V-2 launch area, Beukenhorst mansion, Vught, Nederlanden"
+  },
+  "V2WAL": {
+    "country": "DR",
+    "name": "V-2 launch area, Serooskerke, Walcheren, Holland"
+  },
+  "V2ZWOL": {
+    "country": "DR",
+    "name": "V-2 launch area, Zwolle-Hellendoorn-Enschede"
+  },
+  "VCM": {
+    "country": "ARV",
+    "name": "Vicecomodoro Marambio Station, Seymour I, Graham Land, Antarctica"
+  },
+  "VERNON": {
+    "country": "F",
+    "name": "Vernon, Eure, France"
+  },
+  "VIK": {
+    "country": "IS",
+    "name": "Vik, Myrdalsandir, Island"
+  },
+  "VISKH": {
+    "country": "IN",
+    "name": "DRDO-ENESTIEL Naval Sci/Tech Lab, Visakhapatnam, Andhra Pradesh"
+  },
+  "VLAD": {
+    "country": "SU",
+    "name": "Vladimirovka Poligon"
+  },
+  "VNC": {
+    "country": "US",
+    "name": "Venice Municipal Airport, Florida"
+  },
+  "VOLR": {
+    "country": "RU",
+    "name": "Volga region missile launch sites in Russian invasion of Ukraine"
+  },
+  "VORK": {
+    "country": "SU",
+    "name": "Vorkuta Sovetskiy, R-12 missile deployment"
+  },
+  "VOST": {
+    "country": "RU",
+    "name": "Vostochniy, Svobodniy, Amurskaya Oblast', Rossiya"
+  },
+  "VS": {
+    "country": "US",
+    "name": "South Vandenberg AFB, California"
+  },
+  "VSFB": {
+    "country": "US",
+    "name": "Vandenberg Space Force Base, California"
+  },
+  "VSFBS": {
+    "country": "US",
+    "name": "South Base, Vandenberg Space Force Base, California"
+  },
+  "WAKE": {
+    "country": "UM79",
+    "name": "Wake Island"
+  },
+  "WC": {
+    "country": "BS",
+    "name": "Walker Cay, Bahama Islands"
+  },
+  "WEN": {
+    "country": "CN",
+    "name": "Wenchang Space Center, Hainan"
+  },
+  "WI": {
+    "country": "US",
+    "name": "Wallops Flight Facility, Wallops Island, Virginia"
+  },
+  "WIMB": {
+    "country": "US",
+    "name": "Wallops Island Main Base, NASA Wallops Flight Facility, Chincoteague, Virginia"
+  },
+  "WLK": {
+    "country": "US",
+    "name": "Walker AFB, Roswell, New Mexico"
+  },
+  "WONSAN": {
+    "country": "KP",
+    "name": "Kalma Airport, Wonsan/Kittaeryong (Gitdaeryung), Kangwon-do"
+  },
+  "WOO": {
+    "country": "AU",
+    "name": "Woomera Instrumented Range, Woomera, South Australia"
+  },
+  "WS": {
+    "country": "US",
+    "name": "White Sands Missile Range, New Mexico"
+  },
+  "WTEX": {
+    "country": "US",
+    "name": "Blue Origin, West Texas Launch Site, Corn Ranch"
+  },
+  "WTR": {
+    "country": "US",
+    "name": "SLBM and Air Launch Area, Western Test Range, Pacific Ocean"
+  },
+  "WURT": {
+    "country": "US",
+    "name": "Wurtsmith AFB"
+  },
+  "WWAY": {
+    "country": "AU",
+    "name": "Whalers Way Orbital Launch Complex, South Australia"
+  },
+  "XSC": {
+    "country": "CN",
+    "name": "Xichang Space Center (Songlin), Sichuan, China"
+  },
+  "YAS": {
+    "country": "RU",
+    "name": "Yasniy site, Dombarovskiy Air Base, Orensburgskaya Oblast', Rossiya"
+  },
+  "YDK": {
+    "country": "KP",
+    "name": "Yangdok, Pyongan Namdo"
+  },
+  "YEL": {
+    "country": "CN",
+    "name": "Yellow Sea launch area"
+  },
+  "YEMEN": {
+    "country": "YE",
+    "name": "Various locations in Yemen"
+  },
+  "YJ": {
+    "country": "CN",
+    "name": "Yangjiang launch area"
+  },
+  "YONGH": {
+    "country": "KP",
+    "name": "Yonghung, S Hamyong Prov, North Korea"
+  },
+  "YSNYA": {
+    "country": "RU",
+    "name": "Yasnaya missile base, Chita Oblast"
+  },
+  "YUK": {
+    "country": "US",
+    "name": "Fort Yukon, Alaska"
+  },
+  "YUMA": {
+    "country": "US",
+    "name": "Yuma Proving Ground, Arizona"
+  },
+  "YUMEN": {
+    "country": "CN",
+    "name": "Yumen Missile Base, China"
+  },
+  "YURYA": {
+    "country": "SU",
+    "name": "Yurya missile site, Russia"
+  },
+  "ZINGST": {
+    "country": "DD",
+    "name": "Zingst Range, MMR-06 pad, DDR"
+  }
+}

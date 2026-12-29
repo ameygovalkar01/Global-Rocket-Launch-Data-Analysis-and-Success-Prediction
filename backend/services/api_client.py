@@ -358,7 +358,9 @@ async def call_external(
 def map_ll2_launch(item: dict[str, Any]) -> dict[str, Any]:
     provider = (item.get("launch_service_provider") or {}).get("name") or "Unknown"
     rocket = ((item.get("rocket") or {}).get("configuration") or {}).get("name") or "Unknown"
-    pad = (item.get("pad") or {}).get("name") or "Unknown"
+    pad_obj = item.get("pad") or {}
+    pad = pad_obj.get("name") or "Unknown"
+    country = (pad_obj.get("location") or {}).get("country") or pad_obj.get("country") or {}
     orbit = ((item.get("mission") or {}).get("orbit") or {}).get("abbrev") or ""
     status_obj = item.get("status") or {}
     abbrev = status_obj.get("abbrev") or status_obj.get("name") or "TBD"
@@ -367,6 +369,7 @@ def map_ll2_launch(item: dict[str, Any]) -> dict[str, Any]:
         "provider": str(provider),
         "rocket": str(rocket),
         "pad": str(pad),
+        "country_code": str(country.get("alpha_3_code") or ""),
         "orbit": str(orbit),
         "status": str(abbrev),
         "net": str(item.get("net") or utc_iso()),
