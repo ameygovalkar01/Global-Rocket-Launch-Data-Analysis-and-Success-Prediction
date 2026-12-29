@@ -487,6 +487,8 @@ def main(argv: list[str] | None = None) -> int:
                     if cand:
                         p = cand
                         print(f"  [LLM] provider {provider_raw!r} -> {cand!r} ({msg})")
+                    elif msg:
+                        reject_reasons.append(f"provider_llm={msg}")
                 if pa is None and pad_raw:
                     pad_map = {code: val for code, *val in ((v[0], v[1], v[2]) for v in PAD_ALIASES.values())}
                     cand, msg = propose_alias("pad", pad_raw, sorted(pad_map.keys()), ctx)
@@ -550,6 +552,10 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 # Add launch_tag and date from the item
                 mapped.append({**mapped_launch, "launch_tag": item.get("name", ""), "date": net_raw})
+
+    # Keys as saved in the rejects file (full net), taken before dedup so that
+    # launches already in the clean CSV are cleared too.
+    mapped_keys = {_reject_key({"original_name": m["launch_tag"], "net": m["date"]}) for m in mapped}
 
     existing_rows = _read_existing_launches_csv_path(CLEAN_CSV)
     mapped_deduped = _dedup_launches(existing_rows, mapped)
@@ -660,10 +666,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # Merge & write persistent rejects CSV
     REJECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    resolved_keys = {
-        ((r.get("launch_tag") or "").strip(), (r.get("date") or "").strip())
-        for r in orbital_rows
-    }
+    bounced_names = {r["original_name"].strip() for r in rejected if r["status"] == "bounced"}
+    resolved_keys = {k for k in mapped_keys if k[0] not in bounced_names}
     merged: dict[tuple[str, str], dict] = {}
     for old_r in _load_existing_rejects(REJECTS_CSV):
         k = _reject_key(old_r)

@@ -262,3 +262,38 @@ def test_load_snapshots_retries_saved_rejects(tmp_path, monkeypatch):
     assert items[0]["name"] == "Old Rocket | Test Sat"
     assert items[0]["net"] == "2026-12-01T00:00:00Z"
     assert items[0]["country_code"] == "USA"
+
+
+def test_retried_reject_is_cleared_once_ingested(monkeypatch, tmp_path):
+    import csv
+    import json
+
+    from backend.data.aliases import PAD_ALIASES
+    from backend.scripts import ingest_launches as ing
+
+    snapshot = tmp_path / "snapshot.json"
+    snapshot.write_text(json.dumps({"data": []}), encoding="utf-8")
+    clean = tmp_path / "clean.csv"
+    clean.write_text(ing.CLEAN_CSV.read_text(encoding="utf-8"), encoding="utf-8")
+    rejects = tmp_path / "rejects.csv"
+    pad = next(k for k, v in PAD_ALIASES.items() if v[0] == "CC")
+    rejects.write_text(
+        ",".join(ing.REJECT_FIELDNAMES)
+        + f"\nFalcon 9 | RETRY TEST,SpaceX,Falcon 9,{pad},Success,2019-01-02T01:02:03Z,USA,old\n",
+        encoding="utf-8",
+    )
+    for name, value in {
+        "RECENT": snapshot,
+        "UPCOMING": snapshot,
+        "CLEAN_CSV": clean,
+        "REJECTS_CSV": rejects,
+        "NON_ORBITAL_CSV": tmp_path / "non_orbital.csv",
+        "BACKUPS_DIR": tmp_path / "backups",
+    }.items():
+        monkeypatch.setattr(ing, name, value)
+
+    ing.main(["--apply"])
+
+    assert "RETRY TEST" in clean.read_text(encoding="utf-8")
+    with open(rejects, newline="", encoding="utf-8") as fh:
+        assert list(csv.DictReader(fh)) == []
