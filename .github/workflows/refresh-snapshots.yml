@@ -2,7 +2,7 @@ name: Refresh External API Snapshots
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 jobs:
