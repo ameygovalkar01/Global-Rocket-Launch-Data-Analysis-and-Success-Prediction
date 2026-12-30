@@ -1,87 +1,7 @@
 {
-  "fetched_at": "2026-12-28T12:44:18Z",
+  "fetched_at": "2026-12-30T10:47:15Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "2015 XN",
-      "date": "2026-12-28",
-      "diameter_m": 65,
-      "velocity_kmh": 16690,
-      "miss_km": 19628957,
-      "hazardous": false
-    },
-    {
-      "name": "2020 AM",
-      "date": "2026-12-28",
-      "diameter_m": 49,
-      "velocity_kmh": 10181,
-      "miss_km": 25429328,
-      "hazardous": false
-    },
-    {
-      "name": "2018 YC2",
-      "date": "2026-12-28",
-      "diameter_m": 124,
-      "velocity_kmh": 149438,
-      "miss_km": 25486312,
-      "hazardous": false
-    },
-    {
-      "name": "2019 UT9",
-      "date": "2026-12-28",
-      "diameter_m": 839,
-      "velocity_kmh": 68287,
-      "miss_km": 39377797,
-      "hazardous": false
-    },
-    {
-      "name": "2015 PP291",
-      "date": "2026-12-28",
-      "diameter_m": 945,
-      "velocity_kmh": 76966,
-      "miss_km": 55820658,
-      "hazardous": false
-    },
-    {
-      "name": "2008 FS6",
-      "date": "2026-12-28",
-      "diameter_m": 143,
-      "velocity_kmh": 24153,
-      "miss_km": 67747418,
-      "hazardous": false
-    },
-    {
-      "name": "2009 SW171",
-      "date": "2026-12-28",
-      "diameter_m": 26,
-      "velocity_kmh": 25999,
-      "miss_km": 73327704,
-      "hazardous": false
-    },
-    {
-      "name": "2004 EU22",
-      "date": "2026-12-29",
-      "diameter_m": 71,
-      "velocity_kmh": 39923,
-      "miss_km": 43967185,
-      "hazardous": false
-    },
-    {
-      "name": "2017 TH2",
-      "date": "2026-12-29",
-      "diameter_m": 7,
-      "velocity_kmh": 21935,
-      "miss_km": 61958611,
-      "hazardous": false
-    },
-    {
-      "name": "2019 KG2",
-      "date": "2026-12-29",
-      "diameter_m": 28,
-      "velocity_kmh": 85786,
-      "miss_km": 71401543,
-      "hazardous": false
-    },
     {
       "name": "5693 (1993 EA",
       "date": "2026-12-30",
@@ -96,6 +16,86 @@
       "diameter_m": 90,
       "velocity_kmh": 11792,
       "miss_km": 43982562,
+      "hazardous": false
+    },
+    {
+      "name": "2016 AO9",
+      "date": "2026-12-31",
+      "diameter_m": 149,
+      "velocity_kmh": 87408,
+      "miss_km": 35820112,
+      "hazardous": false
+    },
+    {
+      "name": "2015 NG13",
+      "date": "2026-12-31",
+      "diameter_m": 45,
+      "velocity_kmh": 37696,
+      "miss_km": 47426684,
+      "hazardous": false
+    },
+    {
+      "name": "2017 DB",
+      "date": "2026-12-31",
+      "diameter_m": 17,
+      "velocity_kmh": 23331,
+      "miss_km": 53699516,
+      "hazardous": false
+    },
+    {
+      "name": "2014 UN114",
+      "date": "2026-12-31",
+      "diameter_m": 54,
+      "velocity_kmh": 67011,
+      "miss_km": 68514610,
+      "hazardous": false
+    },
+    {
+      "name": "2008 BX2",
+      "date": "2027-01-01",
+      "diameter_m": 82,
+      "velocity_kmh": 45686,
+      "miss_km": 16596667,
+      "hazardous": false
+    },
+    {
+      "name": "2004 XO29",
+      "date": "2027-01-01",
+      "diameter_m": 275,
+      "velocity_kmh": 96062,
+      "miss_km": 28424827,
+      "hazardous": false
+    },
+    {
+      "name": "2013 FZ7",
+      "date": "2027-01-01",
+      "diameter_m": 113,
+      "velocity_kmh": 30303,
+      "miss_km": 34546825,
+      "hazardous": false
+    },
+    {
+      "name": "2007 YN56",
+      "date": "2027-01-01",
+      "diameter_m": 108,
+      "velocity_kmh": 74296,
+      "miss_km": 47442277,
+      "hazardous": false
+    },
+    {
+      "name": "163454 (2002 RN129",
+      "date": "2027-01-01",
+      "diameter_m": 648,
+      "velocity_kmh": 68259,
+      "miss_km": 51061712,
+      "hazardous": false
+    },
+    {
+      "name": "2017 EH1",
+      "date": "2027-01-01",
+      "diameter_m": 95,
+      "velocity_kmh": 36633,
+      "miss_km": 54551668,
       "hazardous": false
     }
   ]
