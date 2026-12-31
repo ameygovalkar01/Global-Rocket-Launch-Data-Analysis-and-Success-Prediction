@@ -1,7 +1,17 @@
 {
-  "fetched_at": "2026-12-30T10:47:12Z",
+  "fetched_at": "2026-12-31T10:58:00Z",
   "note": "Fetched from Launch Library 2",
   "data": [
+    {
+      "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 40",
+      "country_code": "USA",
+      "orbit": "LEO",
+      "status": "TBC",
+      "net": "2027-01-07T23:49:00Z"
+    },
     {
       "name": "Falcon 9 Block 5 | USSF-494",
       "provider": "SpaceX",
@@ -10,7 +20,17 @@
       "country_code": "USA",
       "orbit": "LEO",
       "status": "Go",
-      "net": "2027-01-04T00:11:00Z"
+      "net": "2027-01-08T23:02:00Z"
+    },
+    {
+      "name": "Falcon 9 Block 5 | USSF-xxx (\"R-10\")",
+      "provider": "SpaceX",
+      "rocket": "Falcon 9",
+      "pad": "Space Launch Complex 4E",
+      "country_code": "USA",
+      "orbit": "LEO",
+      "status": "TBC",
+      "net": "2027-01-10T02:45:00Z"
     },
     {
       "name": "H3-30 | IGS Optical Time Diversification 1",
@@ -83,16 +103,6 @@
       "net": "2027-01-31T00:00:00Z"
     },
     {
-      "name": "Falcon 9 Block 5 | Amazon Leo (LF-05)",
-      "provider": "SpaceX",
-      "rocket": "Falcon 9",
-      "pad": "Space Launch Complex 40",
-      "country_code": "USA",
-      "orbit": "LEO",
-      "status": "TBD",
-      "net": "2027-01-31T00:00:00Z"
-    },
-    {
       "name": "Falcon 9 Block 5 | Amazon Leo (LF-06)",
       "provider": "SpaceX",
       "rocket": "Falcon 9",
@@ -151,16 +161,6 @@
       "orbit": "LEO",
       "status": "TBD",
       "net": "2027-01-31T00:00:00Z"
-    },
-    {
-      "name": "Epsilon S | Demo Flight",
-      "provider": "Japan Aerospace Exploration Agency",
-      "rocket": "Epsilon S",
-      "pad": "Mu Center",
-      "country_code": "JPN",
-      "orbit": "SSO",
-      "status": "Go",
-      "net": "2027-02-01T03:30:00Z"
     }
   ]
 }

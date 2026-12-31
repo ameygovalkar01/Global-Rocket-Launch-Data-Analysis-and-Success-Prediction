@@ -1,23 +1,7 @@
 {
-  "fetched_at": "2026-12-30T10:47:15Z",
+  "fetched_at": "2026-12-31T10:58:02Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "5693 (1993 EA",
-      "date": "2026-12-30",
-      "diameter_m": 1895,
-      "velocity_kmh": 61990,
-      "miss_km": 7939188,
-      "hazardous": true
-    },
-    {
-      "name": "2016 AG65",
-      "date": "2026-12-30",
-      "diameter_m": 90,
-      "velocity_kmh": 11792,
-      "miss_km": 43982562,
-      "hazardous": false
-    },
     {
       "name": "2016 AO9",
       "date": "2026-12-31",
@@ -96,6 +80,22 @@
       "diameter_m": 95,
       "velocity_kmh": 36633,
       "miss_km": 54551668,
+      "hazardous": false
+    },
+    {
+      "name": "613397 (2006 FE",
+      "date": "2027-01-01",
+      "diameter_m": 375,
+      "velocity_kmh": 51706,
+      "miss_km": 55690930,
+      "hazardous": false
+    },
+    {
+      "name": "2006 FE",
+      "date": "2027-01-01",
+      "diameter_m": 371,
+      "velocity_kmh": 51706,
+      "miss_km": 55690932,
       "hazardous": false
     }
   ]
