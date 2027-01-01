@@ -1,39 +1,7 @@
 {
-  "fetched_at": "2026-12-31T10:58:02Z",
+  "fetched_at": "2027-01-01T11:07:35Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "2016 AO9",
-      "date": "2026-12-31",
-      "diameter_m": 149,
-      "velocity_kmh": 87408,
-      "miss_km": 35820112,
-      "hazardous": false
-    },
-    {
-      "name": "2015 NG13",
-      "date": "2026-12-31",
-      "diameter_m": 45,
-      "velocity_kmh": 37696,
-      "miss_km": 47426684,
-      "hazardous": false
-    },
-    {
-      "name": "2017 DB",
-      "date": "2026-12-31",
-      "diameter_m": 17,
-      "velocity_kmh": 23331,
-      "miss_km": 53699516,
-      "hazardous": false
-    },
-    {
-      "name": "2014 UN114",
-      "date": "2026-12-31",
-      "diameter_m": 54,
-      "velocity_kmh": 67011,
-      "miss_km": 68514610,
-      "hazardous": false
-    },
     {
       "name": "2008 BX2",
       "date": "2027-01-01",
@@ -96,6 +64,38 @@
       "diameter_m": 371,
       "velocity_kmh": 51706,
       "miss_km": 55690932,
+      "hazardous": false
+    },
+    {
+      "name": "2019 AJ8",
+      "date": "2027-01-01",
+      "diameter_m": 97,
+      "velocity_kmh": 52806,
+      "miss_km": 55852195,
+      "hazardous": false
+    },
+    {
+      "name": "2019 WR6",
+      "date": "2027-01-01",
+      "diameter_m": 215,
+      "velocity_kmh": 57020,
+      "miss_km": 66951903,
+      "hazardous": false
+    },
+    {
+      "name": "2015 XV169",
+      "date": "2027-01-01",
+      "diameter_m": 271,
+      "velocity_kmh": 64532,
+      "miss_km": 68203279,
+      "hazardous": false
+    },
+    {
+      "name": "2019 YP3",
+      "date": "2027-01-02",
+      "diameter_m": 31,
+      "velocity_kmh": 43204,
+      "miss_km": 7844568,
       "hazardous": false
     }
   ]

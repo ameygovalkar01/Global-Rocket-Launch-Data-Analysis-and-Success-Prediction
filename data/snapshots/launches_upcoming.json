@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T10:58:00Z",
+  "fetched_at": "2027-01-01T11:07:34Z",
   "note": "Fetched from Launch Library 2",
   "data": [
     {
@@ -9,8 +9,8 @@
       "pad": "Space Launch Complex 40",
       "country_code": "USA",
       "orbit": "LEO",
-      "status": "TBC",
-      "net": "2027-01-07T23:49:00Z"
+      "status": "Go",
+      "net": "2027-01-07T23:59:00Z"
     },
     {
       "name": "Falcon 9 Block 5 | USSF-494",
