@@ -1,101 +1,101 @@
 {
-  "fetched_at": "2027-01-01T11:07:35Z",
+  "fetched_at": "2027-01-02T10:25:41Z",
   "note": "Fetched from NASA NeoWs",
   "data": [
-    {
-      "name": "2008 BX2",
-      "date": "2027-01-01",
-      "diameter_m": 82,
-      "velocity_kmh": 45686,
-      "miss_km": 16596667,
-      "hazardous": false
-    },
-    {
-      "name": "2004 XO29",
-      "date": "2027-01-01",
-      "diameter_m": 275,
-      "velocity_kmh": 96062,
-      "miss_km": 28424827,
-      "hazardous": false
-    },
-    {
-      "name": "2013 FZ7",
-      "date": "2027-01-01",
-      "diameter_m": 113,
-      "velocity_kmh": 30303,
-      "miss_km": 34546825,
-      "hazardous": false
-    },
-    {
-      "name": "2007 YN56",
-      "date": "2027-01-01",
-      "diameter_m": 108,
-      "velocity_kmh": 74296,
-      "miss_km": 47442277,
-      "hazardous": false
-    },
-    {
-      "name": "163454 (2002 RN129",
-      "date": "2027-01-01",
-      "diameter_m": 648,
-      "velocity_kmh": 68259,
-      "miss_km": 51061712,
-      "hazardous": false
-    },
-    {
-      "name": "2017 EH1",
-      "date": "2027-01-01",
-      "diameter_m": 95,
-      "velocity_kmh": 36633,
-      "miss_km": 54551668,
-      "hazardous": false
-    },
-    {
-      "name": "613397 (2006 FE",
-      "date": "2027-01-01",
-      "diameter_m": 375,
-      "velocity_kmh": 51706,
-      "miss_km": 55690930,
-      "hazardous": false
-    },
-    {
-      "name": "2006 FE",
-      "date": "2027-01-01",
-      "diameter_m": 371,
-      "velocity_kmh": 51706,
-      "miss_km": 55690932,
-      "hazardous": false
-    },
-    {
-      "name": "2019 AJ8",
-      "date": "2027-01-01",
-      "diameter_m": 97,
-      "velocity_kmh": 52806,
-      "miss_km": 55852195,
-      "hazardous": false
-    },
-    {
-      "name": "2019 WR6",
-      "date": "2027-01-01",
-      "diameter_m": 215,
-      "velocity_kmh": 57020,
-      "miss_km": 66951903,
-      "hazardous": false
-    },
-    {
-      "name": "2015 XV169",
-      "date": "2027-01-01",
-      "diameter_m": 271,
-      "velocity_kmh": 64532,
-      "miss_km": 68203279,
-      "hazardous": false
-    },
     {
       "name": "2019 YP3",
       "date": "2027-01-02",
       "diameter_m": 31,
       "velocity_kmh": 43204,
       "miss_km": 7844568,
+      "hazardous": false
+    },
+    {
+      "name": "2018 PK24",
+      "date": "2027-01-02",
+      "diameter_m": 186,
+      "velocity_kmh": 58638,
+      "miss_km": 46896185,
+      "hazardous": true
+    },
+    {
+      "name": "2018 LG4",
+      "date": "2027-01-02",
+      "diameter_m": 17,
+      "velocity_kmh": 39756,
+      "miss_km": 48409782,
+      "hazardous": false
+    },
+    {
+      "name": "152561 (1991 RB",
+      "date": "2027-01-02",
+      "diameter_m": 651,
+      "velocity_kmh": 35579,
+      "miss_km": 54230210,
+      "hazardous": true
+    },
+    {
+      "name": "2017 BH3",
+      "date": "2027-01-02",
+      "diameter_m": 62,
+      "velocity_kmh": 22045,
+      "miss_km": 55077418,
+      "hazardous": false
+    },
+    {
+      "name": "2011 YG6",
+      "date": "2027-01-02",
+      "diameter_m": 260,
+      "velocity_kmh": 92790,
+      "miss_km": 63305533,
+      "hazardous": true
+    },
+    {
+      "name": "2010 AF",
+      "date": "2027-01-03",
+      "diameter_m": 43,
+      "velocity_kmh": 47599,
+      "miss_km": 16561903,
+      "hazardous": false
+    },
+    {
+      "name": "2015 YD10",
+      "date": "2027-01-03",
+      "diameter_m": 75,
+      "velocity_kmh": 46806,
+      "miss_km": 21124485,
+      "hazardous": false
+    },
+    {
+      "name": "2019 AY3",
+      "date": "2027-01-04",
+      "diameter_m": 74,
+      "velocity_kmh": 71974,
+      "miss_km": 7640726,
+      "hazardous": false
+    },
+    {
+      "name": "2017 AE3",
+      "date": "2027-01-04",
+      "diameter_m": 179,
+      "velocity_kmh": 80019,
+      "miss_km": 17903037,
+      "hazardous": true
+    },
+    {
+      "name": "2018 YK2",
+      "date": "2027-01-04",
+      "diameter_m": 119,
+      "velocity_kmh": 67901,
+      "miss_km": 25188068,
+      "hazardous": false
+    },
+    {
+      "name": "2007 RA20",
+      "date": "2027-01-04",
+      "diameter_m": 424,
+      "velocity_kmh": 48317,
+      "miss_km": 28595249,
       "hazardous": false
     }
   ]

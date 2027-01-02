@@ -1,7 +1,17 @@
 {
-  "fetched_at": "2027-01-01T11:07:35Z",
+  "fetched_at": "2027-01-02T10:25:41Z",
   "note": "Fetched from NASA DONKI",
   "data": [
+    {
+      "class": "C8.5",
+      "net": "2027-01-01T23:30Z",
+      "region": "AR14602"
+    },
+    {
+      "class": "C2.6",
+      "net": "2027-01-01T08:11Z",
+      "region": "AR14600"
+    },
     {
       "class": "C2.2",
       "net": "2026-12-31T23:05Z",
@@ -50,11 +60,6 @@
     {
       "class": "M1.0",
       "net": "2026-12-03T05:20Z",
-      "region": "AR14588"
-    },
-    {
-      "class": "M1.1",
-      "net": "2026-12-02T15:08Z",
       "region": "AR14588"
     }
   ]
